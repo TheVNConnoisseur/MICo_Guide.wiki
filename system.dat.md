@@ -19,7 +19,7 @@ _**WinMain**_
 ```
 wsprintfA(FileName, "%s\\system.dat", "");
 SystemDatFileHandler = CreateFileA(FileName, 0x80000000, 1u, 0, 3u, 0x80u, 0);
-if ( SystemDatFileHandler == (HANDLE)-1 )     // if system.dat file is missing, throw error message
+if ( SystemDatFileHandler == (HANDLE)-1 )
 {
   MessageBoxA(0, &FailureReadInitializationFile, Default, 0);
   return 0;
