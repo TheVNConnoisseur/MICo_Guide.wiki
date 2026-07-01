@@ -266,6 +266,30 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ### Close game ``Jump`` label
 
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: following the explanation in [Close game ``Seen`` number](#close-game-seen-number), the game also needs to know the name of the label to jump to from the .sdt file in order to know exactly what to show to the user. The game will consider the first null byte to be the end of the string.
+
+### Activate full screen mode ``Seen`` number
+
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what place from the Seen file set in [Close game ``Seen`` number](#close-game-seen-number). For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
+- **Purpose**: the explanation from [Close game ``Seen`` number](#close-game-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
+
+### Activate full screen mode ``Jump`` label
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
+
+### Activate windowed screen mode ``Seen`` number
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the explanation from [Activate full screen mode ``Seen`` number](#activate-full-screen-mode-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
+
+### Activate windowed screen mode ``Jump`` label
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the explanation from [Activate full screen mode ``Jump`` label](#activate-full-screen-mode-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
