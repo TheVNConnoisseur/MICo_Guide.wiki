@@ -253,3 +253,8 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | :---: | :---: |
 | 1  | MessageBox |
 | Anything else  | Official window |
+
+### Byte to skip
+
+- **Length:** 1 byte
+
