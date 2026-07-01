@@ -224,3 +224,32 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .am2 files. The game will consider the first null byte to be the end of the string.
+
+### Unused data folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: it is unused, but it would fulfill the same role as the other folder names. The game will consider the first null byte to be the end of the string.
+
+### Save data folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name to store the save files. The game will consider the first null byte to be the end of the string.
+
+### Main save file name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the file name to store the configuration and general progress of the game. The game will consider the first null byte to be the end of the string.
+
+### Close game with MessageBox
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: when closing the game, the game can either offer to show a standard MessageBox window to ask the user for confirmation to close the game, or show the custom image the game uses to ask the user for confirmation.
+
+| Value  | Outcome |
+| :---: | :---: |
+| 1  | MessageBox |
+| Anything else  | Official window |
