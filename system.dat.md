@@ -177,3 +177,50 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ![](https://github.com/user-attachments/assets/34e1e27b-4b6d-44f2-a49d-b441fd92cccd)
 In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
 
+### obj ID maximum value on initialization
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the biggest ID for any obj that will be accepted on boot. This seems to be used because some images, like the one used to change the game from windowed to fullscreen mode can have value higher than the one accepted here, but at no point this image gets loaded on boot.
+
+### data06 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .sdt files. The game will consider the first null byte to be the end of the string.
+
+### data00 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mg2 files. The game will consider the first null byte to be the end of the string.
+
+### data02 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mal files. The game will consider the first null byte to be the end of the string.
+
+### data05 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the BGM files. The game will consider the first null byte to be the end of the string.
+
+### data03 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the voice files. The game will consider the first null byte to be the end of the string.
+
+### data04 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the sound effect files. The game will consider the first null byte to be the end of the string.
+
+### data01 folder name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .am2 files. The game will consider the first null byte to be the end of the string.
