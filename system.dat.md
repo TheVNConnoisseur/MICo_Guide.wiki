@@ -161,3 +161,19 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Box` slots will be created on boot.
+
+### Size of message log
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of messages the game will store at the same time. A message in this case indicates any piece of dialog said during the story, and if the limit is exceeded, the oldest message in the log will disappear to make space for the latest one, which will be the one displayed outside the message log window.
+
+### Message window obj ID
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the ID that will be used for the messages window, which is necessary for the in-game configuration of configuring the its opacity and color.
+
+![](https://github.com/user-attachments/assets/34e1e27b-4b6d-44f2-a49d-b441fd92cccd)
+In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
+
