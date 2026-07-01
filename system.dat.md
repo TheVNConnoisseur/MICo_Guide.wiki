@@ -280,7 +280,7 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 260 bytes
 - **Type of value:** string
-- **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
+- **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
 
 ### Activate windowed screen mode ``Seen`` number
 
@@ -292,4 +292,18 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 260 bytes
 - **Type of value:** string
-- **Purpose**: the explanation from [Activate full screen mode ``Jump`` label](#activate-full-screen-mode-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
+- **Purpose**: the explanation from [Activate full screen mode ``Jump`` label](#activate-full-screen-mode-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
+
+### Font name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: for all text drawn in-game, the game needs to know the name of the font to be used. The game will consider the first null byte to be the end of the string.
+
+### Fonts
+
+- **Length:** 28 bytes * 50 fonts = 1400 bytes
+- **Type of value:** signed int
+- **Purpose**: for all text drawn in-game, the game creates 50 slots, so that different types of fonts are allowed.
+
+#### Fonts
