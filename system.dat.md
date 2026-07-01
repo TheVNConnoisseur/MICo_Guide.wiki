@@ -37,7 +37,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ### Game identifier
 
 - **Length:** 4 bytes
-- **Type of value:** individual bytes
+- **Type of value:** unsigned byte
 - **Purpose:** the general save file and save states can be interchanged between games, because they only store flags values, so in order to avoid the game from loading saves generated from other games, they include this value in the header in order to let the game know that they are *in theory* valid save files.
 
 ### Game system mode
@@ -45,3 +45,119 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Length:** 4 bytes
 - **Type of value:** unsigned int
 - **Purpose:** unused. Maybe it could be used at a later date for setting up demo versions of the game, but at this point in time, they have never created any.
+
+### Exclusive fullscreen mode
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: it is meant to be used for really old systems, in case that they need the game to be executed in exclusive fullscreen mode.
+
+| Value  | Outcome |
+| :---: | :---: |
+| 0  | Disabled |
+| 1  | Enabled |
+
+### Game locale is English
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: when clicking the game icon in the top bar, a lot of options will show up, like disabling DirectX, and the speed text. If enabled, the game will load the English version of those options, and some MessageBox calls will also have their message translated to English. It is important to note that all debug menus won't be translated to English.
+
+| Value  | Locale language |
+| :---: | :---: |
+| 0  | Japanese |
+| 1  | English |
+
+### Game title
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: on all MessageBox windows and in the main window title, this is what it will appear as the game's name. The game will consider the first null byte to be the end of the string.
+
+### Dat key
+
+- **Length:** 260 bytes
+- **Type of value:** unsigned byte
+- **Purpose**: used for decryption purposes.
+
+### Window width
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: indicates the width of the game's window.
+
+### Window length
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: indicates the length of the game's window.
+
+### Bytes to skip
+
+- **Length:** 2 bytes
+
+### Amount of DI flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `DI` flag slots will be created on boot.
+
+### Amount of DG flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `DG` flag slots will be created on boot.
+
+### Amount of DT flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `DT` flag slots will be created on boot.
+
+### Amount of SI flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `SI` flag slots will be created on boot.
+
+### Amount of SG flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `SG` flag slot will be created on boot.
+
+### Amount of ST flags
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `ST` flag slots will be created on boot.
+
+### Amount of obj slots
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `obj` slots will be created on boot.
+
+### Amount of MSK slots
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `MSK` slots will be created on boot.
+
+### Amount of CGB slots
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `CGB` slots will be created on boot.
+
+### Amount of Button slots
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `Button` slots will be created on boot.
+
+### Amount of Box slots
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: indicates the amount of `Box` slots will be created on boot.
