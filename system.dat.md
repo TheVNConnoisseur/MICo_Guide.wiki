@@ -258,3 +258,14 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 1 byte
 
+### Close game ``Seen`` number
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what scene it should go into. For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
+
+### Close game ``Jump`` label
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-jump-label) is ****not**** set to 1, when closing the game it needs to know to what place from the Seen file set in [Close game ``Seen`` number](url). For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
