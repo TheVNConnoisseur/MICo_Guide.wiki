@@ -1,6 +1,6 @@
 At the date of writing this page, there have been 2 main revisions of the engine. Minor revisions between file formats won't be taken into consideration here, since the game keeps updating these formats in subtle ways.
 
-# Main differences
+## Main differences
 
 | Version number | Data containers | Images | Scripts
 | :---: | :---: | :---: | :---: |
