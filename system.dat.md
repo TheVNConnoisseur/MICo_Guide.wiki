@@ -268,4 +268,4 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what place from the Seen file set in [Close game ``Seen`` number](close-game-seen-number). For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
+- **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what place from the Seen file set in [Close game ``Seen`` number](#close-game-seen-number). For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
