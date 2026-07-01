@@ -13,7 +13,7 @@ Initialize the game system, allowing the developer to modify generic parameters 
 
 # File structure
 
-The file is divided onto three parts, according to to the following IDA decompilation:
+The file is divided into three parts, according to to the following IDA decompilation:
 
 _**WinMain**_
 ```
