@@ -383,5 +383,7 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 50 colors * 3 bytes = 150 bytes
 - **Type of value:** signed bytes
-- **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](url)
+- **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values assigned for each slot.
+
+
 
