@@ -197,62 +197,65 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+### Folder names
 
-### data06 folder name
+#### data06
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .sdt files. The game will consider the first null byte to be the end of the string.
 
-### data00 folder name
+#### data00
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mg2 files. The game will consider the first null byte to be the end of the string.
 
-### data02 folder name
+#### data02
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mal files. The game will consider the first null byte to be the end of the string.
 
-### data05 folder name
+#### data05
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the BGM files. The game will consider the first null byte to be the end of the string.
 
-### data03 folder name
+#### data03
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the voice files. The game will consider the first null byte to be the end of the string.
 
-### data04 folder name
+#### data04
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the sound effect files. The game will consider the first null byte to be the end of the string.
 
-### data01 folder name
+#### data01
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .am2 files. The game will consider the first null byte to be the end of the string.
 
-### Unused data folder name
+#### Unused data folder
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: it is unused, but it would fulfill the same role as the other folder names. The game will consider the first null byte to be the end of the string.
 
-### Save data folder name
+### Save files
+
+#### Save data folder name
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name to store the save files. The game will consider the first null byte to be the end of the string.
 
-### Main save file name
+#### Main save file name
 
 - **Length:** 260 bytes
 - **Type of value:** string
