@@ -264,8 +264,9 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+### Close game process
 
-### Close game with MessageBox
+#### Close game with MessageBox
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -276,17 +277,17 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | 1  | MessageBox |
 | Anything else  | Official window |
 
-### Byte to skip
+#### Byte to skip
 
 - **Length:** 1 byte
 
-### Close game ``Seen`` number
+#### Close game ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what scene it should go into. For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
 
-### Close game ``Jump`` label
+#### Close game ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -295,26 +296,27 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+### Screen mode process
 
-### Activate full screen mode ``Seen`` number
+#### Activate full screen mode ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Close game ``Seen`` number](#close-game-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
 
-### Activate full screen mode ``Jump`` label
+#### Activate full screen mode ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
 
-### Activate windowed screen mode ``Seen`` number
+#### Activate windowed screen mode ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Activate full screen mode ``Seen`` number](#activate-full-screen-mode-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
 
-### Activate windowed screen mode ``Jump`` label
+#### Activate windowed screen mode ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
