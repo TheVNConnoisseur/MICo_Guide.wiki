@@ -429,4 +429,30 @@ The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/a
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
-- **Purpose**: indicates the color in RGB that should have all of the background fill objects that exist.
+- **Purpose**: indicates the color in RGB that will have all of the background fill objects.
+
+#### Background fill: opacity
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: indicates the level of opacity that will have all of the background fill objects.
+
+
+***
+
+### Unused
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: none, it only gets copied onto the main save file when saving the game.
+
+### Unused
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: none, it only gets copied onto the main save file when saving the game.
+
+#### Byte to skip
+
+- **Length:** 1 byte
+
