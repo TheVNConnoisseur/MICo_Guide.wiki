@@ -387,5 +387,25 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** signed bytes
 - **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values assigned for each slot.
 
+#### Character name part: default color
 
+- **Length:** 3 bytes
+- **Type of value:** signed bytes
+- **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values for the characters that do not have any custom color assigned to them.
 
+#### Character name part: enable custom colors
+
+- **Length:** 3 bytes
+- **Type of value:** signed bytes
+- **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this basically controls the status of that function.
+
+| Value  | Status |
+| :---: | :---: |
+| 0  | Disabled |
+| 1  | Enabled |
+
+#### Message part: default color
+
+- **Length:** 3 bytes
+- **Type of value:** signed bytes
+- **Purpose**: like with [Character name part: default color](#message-window-character-name-part-custom-color---character-name), but in this case this applies for the text that holds the current message.
