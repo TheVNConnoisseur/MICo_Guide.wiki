@@ -421,3 +421,12 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+### Background fill
+
+The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that is linked to specific objects within the game, like the Message window and Choice boxes. Why they were decided to be put in there is not known, since they go completely unused. My guess would be that instead of loading actual images for those two objects, one could make them be 1 solid color, reducing the RAM consumption, although it seems kinda pointless nowadays.
+
+#### Background fill: color
+
+- **Length:** 3 bytes
+- **Type of value:** signed bytes
+- **Purpose**: indicates the color in RGB that should have all of the background fill objects that exist.
