@@ -341,3 +341,8 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 - **Purpose**: for the current font slot, indicate the color that the drop shadow will have. It assigns 1 byte per color.
+
+#### Bytes to skip
+
+- **Length:** 4 bytes
+
