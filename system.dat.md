@@ -96,6 +96,10 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 
 - **Length:** 2 bytes
 
+
+***
+
+
 ### Amount of DI flags
 
 - **Length:** 4 bytes
@@ -168,6 +172,10 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of messages the game will store at the same time. A message in this case indicates any piece of dialog said during the story, and if the limit is exceeded, the oldest message in the log will disappear to make space for the latest one, which will be the one displayed outside the message log window.
 
+
+***
+
+
 ### Message window obj ID
 
 - **Length:** 4 bytes
@@ -182,6 +190,10 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the biggest ID for any obj that will be accepted on boot. This seems to be used because some images, like the one used to change the game from windowed to fullscreen mode can have value higher than the one accepted here, but at no point this image gets loaded on boot.
+
+
+***
+
 
 ### data06 folder name
 
@@ -243,6 +255,10 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the file name to store the configuration and general progress of the game. The game will consider the first null byte to be the end of the string.
 
+
+***
+
+
 ### Close game with MessageBox
 
 - **Length:** 1 byte
@@ -270,6 +286,10 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: following the explanation in [Close game ``Seen`` number](#close-game-seen-number), the game also needs to know the name of the label to jump to from the .sdt file in order to know exactly what to show to the user. The game will consider the first null byte to be the end of the string.
 
+
+***
+
+
 ### Activate full screen mode ``Seen`` number
 
 - **Length:** 2 bytes
@@ -293,6 +313,10 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the explanation from [Activate full screen mode ``Jump`` label](#activate-full-screen-mode-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
+
+
+***
+
 
 ### Font name
 
@@ -345,4 +369,8 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 #### Bytes to skip
 
 - **Length:** 4 bytes
+
+
+***
+
 
