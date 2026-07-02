@@ -373,13 +373,15 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
-### Message window (Character name part) custom color - Character name
+### Message window 
+
+#### Character name part: custom color (Character name)
 
 - **Length:** 50 names * 50 bytes = 2500 bytes
 - **Type of value:** string
 - **Purpose**: when a character is speaking, one can assign a custom color to the text that holds its name. This part contains the name of the character that will be assigned to its corresponding RGB values assigned later on. The game will consider the first null byte to be the end of the string.
 
-### Message window (Character name part) custom color - RGB
+#### Character name part: custom color (RGB)
 
 - **Length:** 50 colors * 3 bytes = 150 bytes
 - **Type of value:** signed bytes
