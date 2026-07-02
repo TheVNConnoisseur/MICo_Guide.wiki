@@ -306,4 +306,38 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** signed int
 - **Purpose**: for all text drawn in-game, the game creates 50 slots, so that different types of fonts are allowed.
 
-#### Fonts
+#### Font height
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: for the current font slot, indicate the height of said font.
+
+#### Font width
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: for the current font slot, indicate the width of said font.
+
+#### Font weight
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: for the current font slot, indicate the weight of said font.
+
+#### Drop shadow (horizontal distance from the actual text)
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: for the current font slot, indicate the distance in the X-axis from the drop shadow to the actual text.
+
+#### Drop shadow (vertical distance from the actual text)
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: for the current font slot, indicate the distance in the Y-axis from the drop shadow to the actual text.
+
+#### Drop shadow (RGBA)
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+- **Purpose**: for the current font slot, indicate the color that the drop shadow will have. It assigns 1 byte per color.
