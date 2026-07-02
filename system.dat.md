@@ -99,74 +99,77 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 
 ***
 
+### Flags
 
-### Amount of DI flags
+#### Amount of DI flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DI` flag slots will be created on boot.
 
-### Amount of DG flags
+#### Amount of DG flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DG` flag slots will be created on boot.
 
-### Amount of DT flags
+#### Amount of DT flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DT` flag slots will be created on boot.
 
-### Amount of SI flags
+#### Amount of SI flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SI` flag slots will be created on boot.
 
-### Amount of SG flags
+#### Amount of SG flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SG` flag slot will be created on boot.
 
-### Amount of ST flags
+#### Amount of ST flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `ST` flag slots will be created on boot.
 
-### Amount of obj slots
+### Slots
+
+#### Amount of obj slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `obj` slots will be created on boot.
 
-### Amount of MSK slots
+#### Amount of MSK slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `MSK` slots will be created on boot.
 
-### Amount of CGB slots
+#### Amount of CGB slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `CGB` slots will be created on boot.
 
-### Amount of Button slots
+#### Amount of Button slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Button` slots will be created on boot.
 
-### Amount of Box slots
+#### Amount of Box slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Box` slots will be created on boot.
 
-### Size of message log
+#### Size of message log
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
