@@ -186,7 +186,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Purpose**: indicates the ID that will be used for the messages window, which is necessary for the in-game configuration of configuring the its opacity and color.
 
 ![](https://github.com/user-attachments/assets/34e1e27b-4b6d-44f2-a49d-b441fd92cccd)
-In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
+In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
 
 ### obj ID maximum value on initialization
 
@@ -423,7 +423,7 @@ In this image, the [Rect](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ### Background fill
 
-The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that is linked to specific objects within the game, like the Message window and Choice boxes. Why they were decided to be put in there is not known, since they go completely unused. My guess would be that instead of loading actual images for those two objects, one could make them be 1 solid color, reducing the RAM consumption, although it seems kinda pointless nowadays.
+The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that is linked to specific objects within the game, like the Message window and Choice boxes. Why they were decided to be put in there is not known, since they go completely unused. My guess would be that instead of loading actual images for those two objects, one could make them be 1 solid color, reducing the RAM consumption, although it seems kinda pointless nowadays.
 
 #### Background fill: color
 
@@ -452,7 +452,7 @@ The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/a
 - **Type of value:** signed byte
 - **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
-#### Byte to skip
+### Byte to skip
 
 - **Length:** 1 byte
 
@@ -464,3 +464,59 @@ The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/a
 
 
 ***
+
+
+### Message window
+
+#### Message part: font ID
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: following the explanation given in [Fonts](#fonts), this indicates what font type to use for the dialogue text
+
+
+***
+
+
+#### RECT order: surface for the image
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: while not fully understood, it seems that the engine expects to be given the order of layers for each element in screen, the smaller the number being even further behind the other objects on screen. In this case, we have the Surface created to accommodate the entire Message window.
+
+
+#### RECT order: image
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the image for the Message window itself.
+
+
+#### RECT order: surface for the message text
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the surface that holds the text for the current message.
+
+
+#### RECT order: surface for the character's name text
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the surface that holds the text for the current character's name.
+
+#### RECT order: message text
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the current message text.
+
+#### RECT order: message text
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the current character's name text.
+
+
+***
+
