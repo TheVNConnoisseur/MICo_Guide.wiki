@@ -444,15 +444,23 @@ The game does allow to create a [Rect](learn.microsoft.com/en-us/windows/win32/a
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
-- **Purpose**: none, it only gets copied onto the main save file when saving the game.
+- **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 ### Unused
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
-- **Purpose**: none, it only gets copied onto the main save file when saving the game.
+- **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 #### Byte to skip
 
 - **Length:** 1 byte
 
+### Unused
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: none, it only gets copied onto the main save file when closing the game.
+
+
+***
