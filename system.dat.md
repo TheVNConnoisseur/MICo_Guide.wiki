@@ -683,9 +683,47 @@ case 0x813u:
 - **Purpose**: another property of the same background managed in [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
 
 
-#### Message part: RECT for text (width)
+#### Message part: RECT for text (height)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Message part: font ID](#message-part-font-id).
+
+
+#### Message part: RECT for the background fill (x axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the background fill.
+
+
+#### Message part: RECT for the background fill (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for the background fill (x axis origin)](#message-part-rect-for-the-background-fill-x-axis-origin), but for the y axis.
+
+
+#### Message part: RECT for the background fill (width)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: another property of the same background managed in [Message part: RECT for the background fill (x axis origin)](#message-part-rect-for-the-background-fill-x-axis-origin), but in this case this parameter indicates its width.
+
+
+#### Message part: RECT for the background fill (height)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for the background fill (width)](#message-part-rect-for-the-background-fill-width), but in this case this parameter indicates its height.
+
+
+#### Message part: RECT for image (file name)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: indicates the name of the .mg2 file that corresponds to the background of the message window for the text.
+
+
+***
 
