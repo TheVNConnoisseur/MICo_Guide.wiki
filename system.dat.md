@@ -746,3 +746,108 @@ case 0x813u:
 #### Byte to skip
 
 - **Length:** 1 byte
+
+
+***
+
+#### Character name part: RECT for image (x axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: indicates the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the character name part of the dialogue window should be placed at.
+
+
+#### Character name part: RECT for image (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but for the y axis.
+
+
+#### Character namesage part: RECT for text (x axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
+
+
+#### Character name part: RECT for text (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Character name part: RECT for text (x axis origin)](#character-name-part-rect-for-text-x-axis-origin), but for the y axis.
+
+
+#### Character name part: RECT for text (width)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: another property of the same background managed in [Character name part: RECT for text (x axis origin)](#character-name-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Character name part: font ID](#character-name-part-font-id).
+
+
+#### Character name part: RECT for text (height)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the same as with [Character name part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Character name part: font ID](#message-part-font-id).
+
+
+#### Character name part: RECT for the background fill (x axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the background fill.
+
+
+#### Character name part: RECT for the background fill (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Character name part: RECT for the background fill (x axis origin)](#character-name-part-rect-for-the-background-fill-x-axis-origin), but for the y axis.
+
+
+#### Character name part: RECT for the background fill (width)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: another property of the same background managed in [Character name part: RECT for the background fill (x axis origin)](#character-name-part-rect-for-the-background-fill-x-axis-origin), but in this case this parameter indicates its width.
+
+
+#### Character name part: RECT for the background fill (height)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the same as with [Character name part: RECT for the background fill (width)](#character-name-part-rect-for-the-background-fill-width), but in this case this parameter indicates its height.
+
+
+#### Character name part: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+#### Character name part: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+#### Character name part: unknown
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+#### Character name part: RECT for image (file name)
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: indicates the name of the .mg2 file that corresponds to the background of the character name window for the text. The game will consider the first null byte to be the end of the string.
+
+
+***
+
+
