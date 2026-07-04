@@ -37,7 +37,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ### Game identifier
 
 - **Length:** 4 bytes
-- **Type of value:** unsigned byte
+- **Type of value:** time_t
 - **Purpose:** the general save file and save states can be interchanged between games, because they only store flags values, so in order to avoid the game from loading saves generated from other games, they include this value in the header in order to let the game know that they are *in theory* valid save files.
 
 ### Game system mode
@@ -74,11 +74,11 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** string
 - **Purpose**: on all MessageBox windows and in the main window title, this is what it will appear as the game's name. The game will consider the first null byte to be the end of the string.
 
-### Dat key
+### DAT key
 
 - **Length:** 260 bytes
 - **Type of value:** unsigned byte
-- **Purpose**: used for decryption purposes.
+- **Purpose**: used for decryption purposes, primarily for decrypting the .dat files, but also is used for getting the actual SDT key during runtime.
 
 ### Window width
 
@@ -600,5 +600,24 @@ case 0x813u:
 .text:00682D1B mov     al, [ecx+eax]
 .text:00682D1E test    al, al
 ```
+
+
+***
+
+
+### SDT key
+
+#### SDT key shuffler byte
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: for obfuscation purposes, the game uses this byte to shuffle the first and last byte of the actual SDT key, by using the length of the [Dat key](#dat-key).
+
+
+#### SDT encrypted key
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: the actual key the game to decrypt all .sdt files and to keep debug mode secured.
 
 
