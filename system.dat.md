@@ -679,14 +679,14 @@ case 0x813u:
 #### Message part: RECT for text (width)
 
 - **Length:** 2 bytes
-- **Type of value:** signed short
+- **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
 
 
 #### Message part: RECT for text (height)
 
 - **Length:** 2 bytes
-- **Type of value:** signed short
+- **Type of value:** unsigned short
 - **Purpose**: the same as with [Message part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Message part: font ID](#message-part-font-id).
 
 
@@ -707,14 +707,14 @@ case 0x813u:
 #### Message part: RECT for the background fill (width)
 
 - **Length:** 2 bytes
-- **Type of value:** signed short
+- **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Message part: RECT for the background fill (x axis origin)](#message-part-rect-for-the-background-fill-x-axis-origin), but in this case this parameter indicates its width.
 
 
 #### Message part: RECT for the background fill (height)
 
 - **Length:** 2 bytes
-- **Type of value:** signed short
+- **Type of value:** unsigned short
 - **Purpose**: the same as with [Message part: RECT for the background fill (width)](#message-part-rect-for-the-background-fill-width), but in this case this parameter indicates its height.
 
 
@@ -727,3 +727,22 @@ case 0x813u:
 
 ***
 
+### Character name part
+
+#### Character name part: font ID
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: font ID](#message-part-font-id), but for the name of the current character.
+
+
+#### Character name part: enable the background fill
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: exactly the same as for [Message part: enable the background fill](#message-part-enable-the-background-fill), but applied to the character name. When the current message has no character associated to it, the background fill gets removed from the screen too.
+
+
+#### Byte to skip
+
+- **Length:** 1 byte
