@@ -628,4 +628,53 @@ case 0x813u:
 
 ### Message window
 
-#### 
+#### Message part: enable the background fill
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: the game for some reason allows for a [RECT](learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) to be created alongside certain `obj` in the screen, and each of them are completely independent from the others, and they simply pop up when the `obj` they are linked to are present on screen. This functionality goes completely unused in the game, but regardless, the engine allows to be customize this RECT with some basic parameters.
+
+| Value  | Outcome |
+| :---: | :---: |
+| 0  | Disabled |
+| 1  | Enabled |
+
+
+#### Byte to skip
+
+- **Length:** 1 byte
+
+
+#### Message part: RECT for image x axis origin
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: indicate the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the message part of the dialogue window should be placed at.
+
+
+#### Message part: RECT y axis origin
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT x axis origin](#message-part-rect-for-image-x-axis-origin), but for the y axis.
+
+
+#### Message part: RECT for text x axis origin
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT x axis origin](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
+
+
+#### Message part: RECT for text y axis origin
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for text x axis origin](#message-part-rect-for-text-x-axis-origin), but for the y axis.
+
+
+#### Message part: text width
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: another property of the same background managed in [Message part: RECT for text x axis origin](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
