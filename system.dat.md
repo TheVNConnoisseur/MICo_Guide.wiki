@@ -621,3 +621,11 @@ case 0x813u:
 - **Purpose**: the actual key the game to decrypt all .sdt files and to keep debug mode secured.
 
 
+***
+
+
+## 2nd section
+
+### Message window
+
+#### 
