@@ -648,36 +648,44 @@ case 0x813u:
 ***
 
 
-#### Message part: RECT for image x axis origin
+#### Message part: RECT for image (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: indicate the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the message part of the dialogue window should be placed at.
+- **Purpose**: indicates the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the message part of the dialogue window should be placed at.
 
 
-#### Message part: RECT for image y axis origin
-
-- **Length:** 2 bytes
-- **Type of value:** signed short
-- **Purpose**: the same as with [Message part: RECT for image x axis origin](#message-part-rect-for-image-x-axis-origin), but for the y axis.
-
-
-#### Message part: RECT for text x axis origin
+#### Message part: RECT for image (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: the same as with [Message part: RECT for image x axis origin](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
+- **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but for the y axis.
 
 
-#### Message part: RECT for text y axis origin
-
-- **Length:** 2 bytes
-- **Type of value:** signed short
-- **Purpose**: the same as with [Message part: RECT for text x axis origin](#message-part-rect-for-text-x-axis-origin), but for the y axis.
-
-
-#### Message part: RECT for text width
+#### Message part: RECT for text (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: another property of the same background managed in [Message part: RECT for text x axis origin](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
+- **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
+
+
+#### Message part: RECT for text (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but for the y axis.
+
+
+#### Message part: RECT for text (width)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: another property of the same background managed in [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
+
+
+#### Message part: RECT for text (width)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Message part: font ID](#message-part-font-id).
+
