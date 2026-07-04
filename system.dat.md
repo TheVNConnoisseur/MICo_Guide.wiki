@@ -529,7 +529,7 @@ These boxes are the ones included inside the game for selecting a choice, or a d
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: the game needs to know what'll be the `obj` ID assigned for the first Choice box (the first option the user sees), so this value will determine where it goes.
+- **Purpose**: the game needs to know what is going to be the `obj` ID assigned for the first Choice box (the first option the user sees), mostly for the functions that deal with it.
 
 #### Choice box - Last `obj` ID
 
@@ -540,5 +540,65 @@ These boxes are the ones included inside the game for selecting a choice, or a d
 
 ***
 
-### Audio slots
+### Audio instances
+
+The game delegates all sound functions to a custom DLL called Ayame (apparently is also used on some games by other companies too), which is dropped on the ``%TEMP%`` folder at runtime.
+
+#### Audio instances: total amount
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the total amount of instances that Ayame must create at runtime. Any petition to create a sound slot with an ID bigger than the number stated here will throw an error.
+
+#### Audio instances: BGM
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the instance ID given to the currently played BGM track.
+
+#### Audio instances: voice
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the instance ID given to the currently played voice file.
+
+#### Audio instances: unused
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: this variable comes out unused. It only ends up writing at the end of the main save file the amount specified here of null bytes. Sadly due to bug in their code, if the value is set to 0, we get a violation access error:
+
+_**OpcodeResolver**_
+```
+case 0x813u:
+          WriteToLogFile(v3107, "KoeVolume");
+          v291 = (unsigned __int16)GetNumberFlag((unsigned __int16 *)v3107);
+          v292 = GetNumberFlag((unsigned __int16 *)v3107);
+          *(_BYTE *)(v291 + *(_DWORD *)(v3107 + 820)) = v292;  --> The crash happens here
+          v293 = *(_BYTE *)(*(unsigned __int16 *)(v3107 + 1088) + *(_DWORD *)(v3107 + 820));
+          if ( v293 )
+            sub_6484E0((int)AyameDLL, (unsigned __int16)AudioSlots_Voice, (float)v293);
+          goto LABEL_616;
+```
+```
+.text:00682CC7 mov     ecx, [esp+23DE0h+var_1EC70]     ; jumptable 00681A1A case 2067
+.text:00682CCE push    offset aKoevolume               ; "KoeVolume"
+.text:00682CD3 call    WriteToLogFile
+.text:00682CD8 mov     ecx, [esp+23DE0h+var_1EC70]
+.text:00682CDF call    GetNumberFlag
+.text:00682CE4 mov     ecx, [esp+23DE0h+var_1EC70]
+.text:00682CEB movzx   esi, ax
+.text:00682CEE call    GetNumberFlag
+.text:00682CF3 mov     dl, al
+.text:00682CF5 mov     ecx, esi
+.text:00682CF7 mov     eax, [esp+23DE0h+var_1EC70]
+.text:00682CFE mov     eax, [eax+334h]   --> eax+334h is where this unused variable gets stored during runtime
+.text:00682D04 mov     [ecx+eax], dl   --> The crash happens here
+.text:00682D07 mov     eax, [esp+23DE0h+var_1EC70]
+.text:00682D0E movzx   ecx, word ptr [eax+440h]
+.text:00682D15 mov     eax, [eax+334h]
+.text:00682D1B mov     al, [ecx+eax]
+.text:00682D1E test    al, al
+```
+
 
