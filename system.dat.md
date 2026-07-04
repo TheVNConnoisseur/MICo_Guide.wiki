@@ -851,3 +851,98 @@ case 0x813u:
 ***
 
 
+### Unused part
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+### Bytes to skip
+
+- **Length:** 8 bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+### Bytes to skip
+
+- **Length:** 40 bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+### Bytes to skip (until the next section)
+
+- **Length:** 13644 bytes (or the remaining bytes needed to fill the size of the 2nd section, as indicated in [File structure](#file-structure)
+
+
+
+***
+
+
+## 3rd section
