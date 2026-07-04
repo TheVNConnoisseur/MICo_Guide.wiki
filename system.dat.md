@@ -953,7 +953,7 @@ case 0x813u:
 As any visual novel should do, there are branching paths in the plot. So each option given to the user constitutes a choice box that has to be created.
 
 
-### Choice boxes: text alignment
+#### Choice boxes: text alignment
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
