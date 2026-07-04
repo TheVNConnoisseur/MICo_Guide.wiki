@@ -720,9 +720,9 @@ case 0x813u:
 
 #### Message part: RECT for image (file name)
 
-- **Length:** 2 bytes
-- **Type of value:** signed short
-- **Purpose**: indicates the name of the .mg2 file that corresponds to the background of the message window for the text.
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: indicates the name of the .mg2 file that corresponds to the background of the message window for the text. The game will consider the first null byte to be the end of the string.
 
 
 ***
