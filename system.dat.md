@@ -645,6 +645,9 @@ case 0x813u:
 - **Length:** 1 byte
 
 
+***
+
+
 #### Message part: RECT for image x axis origin
 
 - **Length:** 2 bytes
@@ -652,18 +655,18 @@ case 0x813u:
 - **Purpose**: indicate the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the message part of the dialogue window should be placed at.
 
 
-#### Message part: RECT y axis origin
+#### Message part: RECT for image y axis origin
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: the same as with [Message part: RECT x axis origin](#message-part-rect-for-image-x-axis-origin), but for the y axis.
+- **Purpose**: the same as with [Message part: RECT for image x axis origin](#message-part-rect-for-image-x-axis-origin), but for the y axis.
 
 
 #### Message part: RECT for text x axis origin
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: the same as with [Message part: RECT x axis origin](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
+- **Purpose**: the same as with [Message part: RECT for image x axis origin](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
 
 
 #### Message part: RECT for text y axis origin
@@ -673,7 +676,7 @@ case 0x813u:
 - **Purpose**: the same as with [Message part: RECT for text x axis origin](#message-part-rect-for-text-x-axis-origin), but for the y axis.
 
 
-#### Message part: text width
+#### Message part: RECT for text width
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
