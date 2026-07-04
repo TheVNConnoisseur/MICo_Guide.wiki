@@ -946,3 +946,24 @@ case 0x813u:
 
 
 ## 3rd section
+
+
+### Choice boxes
+
+As any visual novel should do, there are branching paths in the plot. So each option given to the user constitutes a choice box that has to be created.
+
+
+### Choice boxes: text alignment
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: indicates the alignment the text inside the choice box should have. This value should be taken into consideration with what's the value put in [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin).
+
+| Value  | Alignment |
+| :---: | :---: |
+| 0, 3  | Center |
+| 1, 4  | Left |
+| 2, 5  | Right |
+
+(While these values will vary depending on the opcode called in-game, it seems that the only times that this value gets used for, is it for the `SelExLoop` opcode.
+
