@@ -967,3 +967,56 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 (While these values will vary depending on the opcode called in-game, it seems that the only times that this value gets used for, is it for the `SelExLoop` opcode.
 
+
+#### Byte to skip
+
+- **Length:** 1 byte
+
+
+#### Choice boxes: font ID
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: following the explanation given in [Fonts](#fonts), this indicates what font type to use for the choice boxes.
+
+
+#### Choice boxes: custom color (RGB)
+
+- **Length:** 3 bytes
+- **Type of value:** signed bytes
+- **Purpose**: this holds the RGB values that the text inside each choice box will have.
+
+
+#### Choice boxes: enable the background fill
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: exactly the same as for [Message part: enable the background fill](#message-part-enable-the-background-fill), but applied to the choice boxes.
+
+
+#### Choice boxes: RECT for text (x axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text inside the first Choice box.
+
+
+#### Choice boxes: RECT for text (y axis origin)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: the same as with [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin), but for the y axis.
+
+
+#### Choice boxes: RECT for text (width)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: another property of the same background managed in [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Choice boxes: font ID](#choice-boxes-font-id).
+
+
+#### Choice boxes: RECT for text (height)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the same as with [Choice boxes: RECT for text (width)](#choice-boxes-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Choice boxes: font ID](#choice-boxes-font-id).
