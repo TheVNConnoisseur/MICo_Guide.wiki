@@ -994,6 +994,9 @@ As any visual novel should do, there are branching paths in the plot. So each op
 - **Purpose**: exactly the same as for [Message part: enable the background fill](#message-part-enable-the-background-fill), but applied to the choice boxes.
 
 
+***
+
+
 #### Choice boxes: RECT for text (x axis origin)
 
 - **Length:** 2 bytes
@@ -1020,3 +1023,82 @@ As any visual novel should do, there are branching paths in the plot. So each op
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the same as with [Choice boxes: RECT for text (width)](#choice-boxes-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Choice boxes: font ID](#choice-boxes-font-id).
+
+
+***
+
+
+#### Choice boxes: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+#### Choice boxes: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+#### Choice boxes: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+***
+
+
+#### Choice boxes: RECT for the background fill (height)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the background fill created for each Choice box, this parameter indicates their height.
+
+
+#### Choice boxes: RECT for the background fill (width)
+
+- **Length:** 2 bytes
+- **Type of value:** unsigned short
+- **Purpose**: the same as with [Choice boxes: RECT for the background fill (height)](#choice-boxes-rect-for-the-background-fill-height), but in this case this parameter indicates their width.
+
+
+***
+
+#### Choice boxes: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+***
+
+
+#### Choice boxes: margin between each choice box (y axis)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: between each choice box there must be some space, this parameter indicates how much vertical space there should between each of them.
+
+
+#### Choice boxes: margin between the left edge of the game screen and each choice box (x axis)
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: between the left edge of the game's screen and each choice box there should be some space, this parameter determines that.
+
+
+***
+
+#### Choice boxes: unknown
+
+- **Length:** 2 bytes
+- **Type of value:** signed short
+- **Purpose**: not known, it does not seem to do anything at all.
+
+
+***
