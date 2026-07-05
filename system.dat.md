@@ -1315,3 +1315,93 @@ As any visual novel should do, there are branching paths in the plot. So each op
 #### Bytes to skip
 
 - **Length:** 40 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 16 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 40 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 12 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+### Bytes to skip (until the end of the section)
+
+- **Length:** 25952 bytes (or the remaining bytes needed to fill the size of the 3rd section, as indicated in [File structure](#file-structure)
