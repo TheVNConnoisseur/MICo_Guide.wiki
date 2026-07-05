@@ -1145,7 +1145,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
-- **Purpose**: between each choice box there must be some space, this parameter indicates how much vertical space there should between each of them.
+- **Purpose**: between each choice box there must be some space, this parameter indicates how much vertical space there should between each of them. In reality this value what does do is indicate how much distance there should be between the top edge of the game's screen and the center of the image for the latest choice box.
 
 
 #### Choice boxes: margin between the left edge of the game screen and each choice box (x axis)
