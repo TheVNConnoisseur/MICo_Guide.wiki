@@ -4,12 +4,14 @@
 
 Initialize the game system, allowing the developer to modify generic parameters that are not specific to each game release. An example would be the game's resolution, and the position of the message window.
 
+
 ## What engine revisions have it?
 
 | Version number | File present |
 | :---: | :---: |
 | 1 | :x: |
 | 2 | :white_check_mark: |
+
 
 # File structure
 
