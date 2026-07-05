@@ -53,4 +53,8 @@ So, to put in a more organized way, here's what one should do to activate debug 
 DebugKey=
 DebugON=1
 ```
-**3.** Now get the 
+**3.** Now to get the value for `DebugKey`, one must retread the steps indicated in the decompilation above:
+
+**3.1.** Calculate the string lengths of [SDT encrypted key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) and [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key)
+
+**3.2.** 
