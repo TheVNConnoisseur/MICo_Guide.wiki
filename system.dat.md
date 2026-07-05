@@ -32,6 +32,7 @@ CloseHandle(SystemDatFileHandler);
 
 So, we can see that file size of system.dat is hardcoded, and its always `0x2194 + 0x37F0 + 0x6A90 = 0xC414 bytes`, or in decimal, **50196 bytes**.
 
+
 ## 1st section
 
 ### Game identifier
@@ -40,11 +41,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** time_t
 - **Purpose:** the general save file and save states can be interchanged between games, because they only store flags values, so in order to avoid the game from loading saves generated from other games, they include this value in the header in order to let the game know that they are *in theory* valid save files.
 
+
 ### Game system mode
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned int
 - **Purpose:** unused. Maybe it could be used at a later date for setting up demo versions of the game, but at this point in time, they have never created any.
+
 
 ### Exclusive fullscreen mode
 
@@ -57,6 +60,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 | 0  | Disabled |
 | 1  | Enabled |
 
+
 ### Game locale is English
 
 - **Length:** 1 byte
@@ -68,11 +72,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 | 0  | Japanese |
 | 1  | English |
 
+
 ### Game title
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: on all MessageBox windows and in the main window title, this is what it will appear as the game's name. The game will consider the first null byte to be the end of the string.
+
 
 ### DAT key
 
@@ -80,11 +86,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** unsigned byte
 - **Purpose**: used for decryption purposes, primarily for decrypting the .dat files, but also is used for getting the actual SDT key during runtime.
 
+
 ### Window width
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: indicates the width of the game's window.
+
 
 ### Window length
 
@@ -92,12 +100,14 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** unsigned short
 - **Purpose**: indicates the length of the game's window.
 
+
 ### Bytes to skip
 
 - **Length:** 2 bytes
 
 
 ***
+
 
 ### Flags
 
@@ -107,11 +117,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DI` flag slots will be created on boot.
 
+
 #### Amount of DG flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DG` flag slots will be created on boot.
+
 
 #### Amount of DT flags
 
@@ -119,11 +131,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DT` flag slots will be created on boot.
 
+
 #### Amount of SI flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SI` flag slots will be created on boot.
+
 
 #### Amount of SG flags
 
@@ -131,11 +145,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SG` flag slot will be created on boot.
 
+
 #### Amount of ST flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `ST` flag slots will be created on boot.
+
 
 ### Slots
 
@@ -145,11 +161,13 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `obj` slots will be created on boot.
 
+
 #### Amount of MSK slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `MSK` slots will be created on boot.
+
 
 #### Amount of CGB slots
 
@@ -157,17 +175,20 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `CGB` slots will be created on boot.
 
+
 #### Amount of Button slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Button` slots will be created on boot.
 
+
 #### Amount of Box slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Box` slots will be created on boot.
+
 
 #### Size of message log
 
@@ -188,6 +209,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ![](https://github.com/user-attachments/assets/34e1e27b-4b6d-44f2-a49d-b441fd92cccd)
 In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
 
+
 ### obj ID maximum value on initialization
 
 - **Length:** 4 bytes
@@ -197,6 +219,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+
 ### Folder names
 
 #### data06
@@ -205,11 +228,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .sdt files. The game will consider the first null byte to be the end of the string.
 
+
 #### data00
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mg2 files. The game will consider the first null byte to be the end of the string.
+
 
 #### data02
 
@@ -217,11 +242,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mal files. The game will consider the first null byte to be the end of the string.
 
+
 #### data05
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the BGM files. The game will consider the first null byte to be the end of the string.
+
 
 #### data03
 
@@ -229,11 +256,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the voice files. The game will consider the first null byte to be the end of the string.
 
+
 #### data04
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the sound effect files. The game will consider the first null byte to be the end of the string.
+
 
 #### data01
 
@@ -241,11 +270,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .am2 files. The game will consider the first null byte to be the end of the string.
 
+
 #### Unused data folder
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: it is unused, but it would fulfill the same role as the other folder names. The game will consider the first null byte to be the end of the string.
+
 
 ### Save files
 
@@ -255,6 +286,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name to store the save files. The game will consider the first null byte to be the end of the string.
 
+
 #### Main save file name
 
 - **Length:** 260 bytes
@@ -263,6 +295,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 
 ***
+
 
 ### Close game process
 
@@ -277,15 +310,18 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | 1  | MessageBox |
 | Anything else  | Official window |
 
+
 #### Byte to skip
 
 - **Length:** 1 byte
+
 
 #### Close game ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what scene it should go into. For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
+
 
 #### Close game ``Jump`` label
 
@@ -296,6 +332,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ***
 
+
 ### Screen mode process
 
 #### Activate full screen mode ``Seen`` number
@@ -304,17 +341,20 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Close game ``Seen`` number](#close-game-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
 
+
 #### Activate full screen mode ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
 
+
 #### Activate windowed screen mode ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Activate full screen mode ``Seen`` number](#activate-full-screen-mode-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
+
 
 #### Activate windowed screen mode ``Jump`` label
 
@@ -332,11 +372,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: for all text drawn in-game, the game needs to know the name of the font to be used. The game will consider the first null byte to be the end of the string.
 
+
 ### Fonts
 
 - **Length:** 28 bytes * 50 fonts = 1400 bytes
 - **Type of value:** signed int
 - **Purpose**: for all text drawn in-game, the game creates 50 slots, so that different types of fonts are allowed.
+
 
 #### Font height
 
@@ -344,11 +386,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the height of said font.
 
+
 #### Font width
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the width of said font.
+
 
 #### Font weight
 
@@ -356,11 +400,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the weight of said font.
 
+
 #### Drop shadow (horizontal distance from the actual text)
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the distance in the X-axis from the drop shadow to the actual text.
+
 
 #### Drop shadow (vertical distance from the actual text)
 
@@ -368,11 +414,13 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the distance in the Y-axis from the drop shadow to the actual text.
 
+
 #### Drop shadow (RGBA)
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 - **Purpose**: for the current font slot, indicate the color that the drop shadow will have. It assigns 1 byte per color.
+
 
 #### Bytes to skip
 
@@ -380,6 +428,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 
 ***
+
 
 ### Message window 
 
@@ -389,17 +438,20 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 - **Type of value:** string
 - **Purpose**: when a character is speaking, one can assign a custom color to the text that holds its name. This part contains the name of the character that will be assigned to its corresponding RGB values assigned later on. The game will consider the first null byte to be the end of the string.
 
+
 #### Character name part: custom color (RGB)
 
 - **Length:** 50 colors * 3 bytes = 150 bytes
 - **Type of value:** signed bytes
 - **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values assigned for each slot.
 
+
 #### Character name part: default color
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
 - **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values for the characters that do not have any custom color assigned to them.
+
 
 #### Character name part: enable custom colors
 
@@ -412,6 +464,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | 0  | Disabled |
 | 1  | Enabled |
 
+
 #### Message part: default color
 
 - **Length:** 3 bytes
@@ -420,6 +473,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 
 ***
+
 
 ### Background fill
 
@@ -431,6 +485,7 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 - **Type of value:** signed bytes
 - **Purpose**: indicates the color in RGB that will have all of the background fill objects.
 
+
 #### Background fill: opacity
 
 - **Length:** 1 byte
@@ -440,21 +495,25 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 
 ***
 
-### Unused
-
-- **Length:** 1 byte
-- **Type of value:** signed byte
-- **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 ### Unused
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
 - **Purpose**: none, it only gets copied onto the main save file when closing the game.
+
+
+### Unused
+
+- **Length:** 1 byte
+- **Type of value:** signed byte
+- **Purpose**: none, it only gets copied onto the main save file when closing the game.
+
 
 ### Byte to skip
 
 - **Length:** 1 byte
+
 
 ### Unused
 
@@ -531,6 +590,7 @@ These boxes are the ones included inside the game for selecting a choice, or a d
 - **Type of value:** unsigned short
 - **Purpose**: the game needs to know what is going to be the `obj` ID assigned for the first Choice box (the first option the user sees), mostly for the functions that deal with it.
 
+
 #### Choice box - Last `obj` ID
 
 - **Length:** 2 bytes
@@ -550,17 +610,20 @@ The game delegates all sound functions to a custom DLL called Ayame (apparently 
 - **Type of value:** unsigned short
 - **Purpose**: the total amount of instances that Ayame must create at runtime. Any petition to create a sound slot with an ID bigger than the number stated here will throw an error.
 
+
 #### Audio instances: BGM
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the instance ID given to the currently played BGM track.
 
+
 #### Audio instances: voice
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the instance ID given to the currently played voice file.
+
 
 #### Audio instances: unused
 
@@ -750,6 +813,7 @@ case 0x813u:
 
 ***
 
+
 #### Character name part: RECT for image (x axis origin)
 
 - **Length:** 2 bytes
@@ -853,7 +917,6 @@ case 0x813u:
 
 ### Unused part
 
-
 #### Unused variable
 
 - **Length:** 4 bytes
@@ -946,7 +1009,6 @@ case 0x813u:
 
 
 ## 3rd section
-
 
 ### Choice boxes
 
@@ -1068,6 +1130,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 ***
 
+
 #### Choice boxes: unknown
 
 - **Length:** 2 bytes
@@ -1094,6 +1157,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 ***
 
+
 #### Choice boxes: unknown
 
 - **Length:** 2 bytes
@@ -1102,3 +1166,152 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 
 ***
+
+
+#### Choice boxes: image with option not chosen
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the name of the .mg2 file that contains the choice box, but it has not been selected by the user previously. The game will consider the first null byte to be the end of the string.
+
+
+#### Choice boxes: image with option not chosen (hovered)
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the same as with [Choice boxes: image with option not chosen](#choice-boxes-image-with-option-not-chosen), but when the mouse is hovering the choice box.
+
+
+#### Choice boxes: image with option already chosen
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the same as with [Choice boxes: image with option not chosen](#choice-boxes-image-with-option-not-chosen), but when the user has already chosen that option in a previous walkthrough.
+
+
+#### Choice boxes: image with option already chosen (hovered)
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose**: the same as with [Choice boxes: image with option already chosen](#choice-boxes-image-with-option-already-chosen), but when the mouse is hovering the choice box.
+
+
+***
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 4 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 40 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 4 bytes
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+#### Bytes to skip
+
+- **Length:** 40 bytes
