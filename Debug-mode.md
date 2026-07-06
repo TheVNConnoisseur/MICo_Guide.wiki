@@ -123,8 +123,11 @@ It is worth noting, that, albeit not all games have been confirmed, but it seems
 
 # Overview of debug features
 
-## In-game tools
+## Ways to access them
 
 The game features a plethora of tools to work with in-game, which can be accessed by clicking the game's icon in the title window. As per mentioned in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#game-locale-is-english) page, the debug menus have not an English variant.
 
 ![](https://github.com/user-attachments/assets/1011d6b7-3f57-40a1-b91e-2c32ff4def31)
+
+
+Another place where some other debug features lie present, is once again with the file `MICo_Debug.ini` created to unlock the debug mode. In fact, some configurations for the debug windows have to be done through this initialization file.
