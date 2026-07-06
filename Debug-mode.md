@@ -104,8 +104,27 @@ So, the resulting SDT key is `65 14 C4 D2 03 03 73 13`.
 
 `56 41 4C 2D 30 30 37 31` to **VAL-0071**.
 
+**3.5.** Write the obtained value in the subkey called `DebugKey` created in step 2.
+
+
+
+***
+
+You will know when the key is the correct one when **the game's title window includes information about the current .sdt file is being used**, assuming that DebugON is set to 1.
+
+![](https://github.com/user-attachments/assets/0f23bed7-c1fb-4704-b3f2-6efc830f9fac)
+
+
+It is worth noting, that, albeit not all games have been confirmed, but it seems to be that all of their games use their catalogue product number as their respective debug keys, rendering the whole protection kinda pointless. To know which is the catalogue of a specific product of theirs, it is recommended to check [Valkyria's online store page](https://www.ordin-shop.com), or just the game's executable name.
+
 
 ***
 
 
-It is worth noting, that, albeit not all games have been confirmed, but it seems to be that all of their games use their catalogue product number as their respective debug keys, rendering the whole protection kinda pointless. To know which is the catalogue of a specific product of theirs, it is recommended to check [Valkyria's online store page](https://www.ordin-shop.com), or just the game's executable name.
+# Overview of debug features
+
+## In-game tools
+
+The game features a plethora of tools to work with in-game, which can be accessed by clicking the game's icon in the title window. As per mentioned in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#game-locale-is-english) page, the debug menus have not an English variant.
+
+![](https://github.com/user-attachments/assets/1011d6b7-3f57-40a1-b91e-2c32ff4def31)
