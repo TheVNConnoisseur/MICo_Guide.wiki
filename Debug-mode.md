@@ -208,3 +208,106 @@ Enable logging for the flag #1, and can be done up to flag number 255. The **num
 
 - **Default value:** 0
 
+
+***
+
+
+#### Quick access for debug menus
+
+If one so desires, they can make so that when pressing a specific button they configure, to open whatever debug menu(s) they want. The configuration must be done through what Microsoft refers to as [Virtual-Key codes](https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes).
+
+
+##### MICoDebugBT_TextSearchSkip
+
+Open the debug menu called DEBUG_テキストスキップサーチ.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_RepeatSE
+
+Open the debug menu called DEBUG_SEリピート.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_ClipBoard
+
+Open the debug menu called DEBUG_テキストクリップボードコピー.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_RealTimeTextLog
+
+Open the debug menu called DEBUG_テキストログ表示.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_TextLog
+
+Executes the functionality from the debug menu called DEBUG_テキストログ表示, but saves the result to a file called `TextLog.txt` inside the game's root folder.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_RealTimeAll
+
+Open the debug menu called DEBUG_全体情報表示.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_All
+
+Executes the functionality from the debug menu called DEBUG_全体情報表示, but saves the result to a file called `SysData.txt` inside the game's root folder.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_RealTimeFlg
+
+Open the debug menu called DEBUG_フラグ表示.
+
+- **Default value:** 0x00
+
+
+##### MICoDebugBT_Flg
+
+Executes the functionality from the debug menu called DEBUG_フラグ表示, but saves the result to a file called `FlgData.txt` inside the game's root folder.
+
+- **Default value:** 0x00
+
+
+***
+
+
+### Miscellanous
+
+
+##### SeenNo
+
+Enter a specific `data06-/seenXXXX.sdt` scene in boot up. This can be prone to some bugs depending on which scene you enter into, like for example the main menu.
+
+- **Default value:** 0000
+
+
+##### TextLogMax
+
+Indicates the maximum amount of messages that can be logged at the same time inside the DEBUG_テキストログ表示 debug window.
+
+- **Default value:** 5
+- **Maximum value:** 100
+
+
+##### SoundDummyMode
+
+Used for during development, it allows the game to avoid displaying an error in case that the playback of a specific audio file has failed.
+
+| Value | Playback failed reported |
+| :---: | :---: |
+| Even number  | :x: |
+| Odd number and 0  | :white_check_mark: |
+
+- **Default value:** 0
