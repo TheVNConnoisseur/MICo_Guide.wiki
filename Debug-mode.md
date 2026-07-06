@@ -283,7 +283,7 @@ Executes the functionality from the debug menu called DEBUG_フラグ表示, but
 ***
 
 
-### Miscellanous
+#### Miscellanous
 
 
 ##### SeenNo
