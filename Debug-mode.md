@@ -118,16 +118,93 @@ You will know when the key is the correct one when **the game's title window inc
 It is worth noting, that, albeit not all games have been confirmed, but it seems to be that all of their games use their catalogue product number as their respective debug keys, rendering the whole protection kinda pointless. To know which is the catalogue of a specific product of theirs, it is recommended to check [Valkyria's online store page](https://www.ordin-shop.com), or just the game's executable name.
 
 
-***
-
-
-# Overview of debug features
-
-## Ways to access them
+# Ways to access the debug features
 
 The game features a plethora of tools to work with in-game, which can be accessed by clicking the game's icon in the title window. As per mentioned in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#game-locale-is-english) page, the debug menus have not an English variant.
 
 ![](https://github.com/user-attachments/assets/1011d6b7-3f57-40a1-b91e-2c32ff4def31)
 
 
-Another place where some other debug features lie present, is once again with the file `MICo_Debug.ini` created to unlock the debug mode. In fact, some configurations for the debug windows have to be done through this initialization file.
+Another place where some other debug features lie present, is once again with the file `MICo_Debug.ini` created to unlock the debug mode. 
+
+
+## How to configure the debug options?
+
+Every configuration must be done through the `MICo_Debug.ini` file.
+
+### [Debug] section
+
+#### Debug mode status
+
+This section is for debug mode status, and the key to allow said mode to be activated.
+
+##### DebugKey
+
+This allows the activation of the debug mode, if said value is what the game expects based on the parameters given in the system.dat file.
+
+| Value | Outcome |
+| :---: | :---: |
+| Correct  | Allow the activation of debug mode |
+| Incorrect  | Not allow the activation of debug mode |
+
+- **Default value:** _empty string_
+
+
+##### DebugON
+
+This allows the activation of the debug mode, if said value is what the game expects based on the parameters given in the system.dat file.
+
+| Value | Outcome |
+| :---: | :---: |
+| 0  | Deactivate debug mode |
+| 1  | Activate debug mode, if [DebugKey](#debugkey) is correct |
+
+- **Default value:** 0
+
+
+***
+
+#### Logging
+
+All the logging for what happens in-game, which will be done to a file called `MICo_Log1.csv` next to the `MICo_Debug.ini` one.
+
+##### MICoLog
+
+This allows the activation of the debug mode, if said value is what the game expects based on the parameters given in the system.dat file.
+
+| Value | Outcome |
+| :---: | :---: |
+| 0  | Deactivate the logging |
+| 1  | Activate the logging |
+
+- **Default value:** 1
+
+
+##### MICoLogProcNo
+While not that well understood, it seems that this parameter serves to be the way to only log events that get triggered by flags with a specific slot number. This is probably used to ensure that the log file doesn't get filled to the brim with unnecessary information.
+
+| Value | Outcome |
+| :---: | :---: |
+| -1  | Use the `MICoLogProcOutputFlgXX` settings |
+| -2  | Not understood |
+| 0 - 256  | Log only the flags with that number. |
+
+- **Default value:** -1
+
+
+##### MICoLogFileSize
+Indicates the maximum size of the `MICo_Log1.csv` in bits. When exceeded, the log will continue with a file called `MICo_Log2.csv`. If that file gets exceeded in terms of size, the game will stop logging more events.
+
+- **Default value:** 10000000
+
+
+##### MICoLogProcOutputFlgXX
+Enable logging for the flag #1, and can be done up to flag number 255. The **number has to be put in hexadecimal** where the `XX` is in the name key. Its purpose is not well understood yet.
+
+| Value | Outcome |
+| :---: | :---: |
+| 0  | Disable logging for that flag |
+| 1  | Enable logging |
+
+- **Default value:** 0
+
