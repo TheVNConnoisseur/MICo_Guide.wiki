@@ -23,7 +23,7 @@ SDT_Key_Length = strlen(&SDT_Key);
 if ( SDT_Key_Length )
 {
   Dat_Key_Length = strlen(Dat_Key);
-  SDT_Key_ShufflerByte[SDT_Key_Length] += 47 * (Dat_Key_Length / 0x2F) - Dat_Key_Length;  // recalculate the first and last byte of sdt_key based on its length
+  SDT_Key_ShufflerByte[SDT_Key_Length] += 47 * (Dat_Key_Length / 47) - Dat_Key_Length;  // recalculate the first and last byte of sdt_key based on its length
 }
 SDT_Key -= strlen(Dat_Key);                 // recalculate the first byte of the sdt_key based on the length of dat_key
 wsprintfA(::FileName, "%s\\%s\\%s.ini", "", "MICo_Debug", "MICo_Debug");
@@ -53,8 +53,47 @@ So, to put in a more organized way, here's what one should do to activate debug 
 DebugKey=
 DebugON=1
 ```
-**3.** Now to get the value for `DebugKey`, one must retread the steps indicated in the decompilation above:
+**3.** To get the value for `DebugKey`, one must retread the steps indicated in the decompilation above. To make it more easy to understand, we will use these values as an example:
 
-**3.1.** Calculate the string lengths of [SDT encrypted key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) and [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key)
+- [**DAT key**](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key): `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`
+- [**SDT encrypted key**](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-encrypted-key): `93 14 C4 D2 03 03 73 41`
+- [SDT key shuffler byte](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-key-shuffler-byte): `00`
 
-**3.2.** 
+
+**3.1.** Calculate the string lengths of [SDT encrypted key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-encrypted-key) and [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key):
+
+- DAT key length: 46 bytes
+- SDT key length: 8 bytes
+
+**3.2.** Calculate the first and last byte for the SDT key:
+
+`SDT_Key_ShufflerByte[SDT_Key_Length] += 47 * (Dat_Key_Length / 47) - Dat_Key_Length`
+
+Which becomes:
+`SDT_Key_ShufflerByte[8] += 47 * (46 / 47) - 46 = -46 = 0x2E`
+
+Since we know that `SDT_Key_ShufflerByte[8]` is basically the last byte for `SDT_Key`, this ends up **modifying the last byte for the SDT Key**.
+
+Also, since the operation was _+=_, we need to make the addition to the initial byte, which was `0x41`. In this case, we end up doing this **to obtain the last byte for the SDT Key**:
+
+`0x41 - 0x2E = 0x13`
+
+
+***
+
+
+Now, **for the first byte we have to do this**:
+
+`SDT_Key[0] -= Dat_Key_Length`
+
+Or in other words:
+
+`SDT_Key[0] -= 0x93 - 46 bytes = 0x93 - 0x2E = 0x65`
+
+
+***
+
+
+So the resulting SDT key is `65 14 C4 D2 03 03 73 13`
+
+**3.3.** 
