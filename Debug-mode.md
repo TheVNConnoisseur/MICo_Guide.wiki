@@ -344,8 +344,26 @@ Sets the position in-screen for the DEBUG_テキストスキップサーチ wind
 ***
 
 
-### [DebugDefine_FlgLocal] section
+### Flags and slots
 
-#### Debug mode status
+In order to store variables in memory and in the save files, the MICo engine creates something called _flags_. In reality, they are nothing more than just simple variables of different types. Regarding slots, they are simply used to keep track of what objects are in screen and what sound files are currently being executed.
 
-This section is for debug mode status, and the key to allow said mode to be activated.
+All of them are created and managed the same way, each type of flag and slot has its own section, and then we have two keys (at minimum). Here's an example:
+
+```
+## [DebugDefine_Example]
+## DebugList_Example_Kazu=2
+## DebugList_Example_0001=1453:EntryName1        ## Each entry needs to have the ID that the game will keep track off, and separated with an ":", the name of said entry that will show up in the debugger
+## DebugList_Example_0002=0075:EntryName2
+```
+In this case, the key `DebugList_Example_Kazu` indicates the number of variables to keep track (kazu means number in Japanese). It is important that this value is never higher than the amount set in system.dat for that specific type of [flag](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) or [slot](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#slots).
+After that, we need to create **at most** the amount of variables to keep track by creating one key per variable the following way: `DebugList_Example_XXXX`, `XXXX` being an incremental value starting from `0001`.
+The value for said key is the following: `ID of variable to keep track:Name that will show up in debug window`. The idea is that first goes the ID of that variable, and what follows is the name of said variable inside its corresponding debug window.
+
+
+
+
+#### [DebugDefine_FlgLocal] section
+
+- **Name (original):** フラグ（個別セーブファイル）
+- Name (translated)(Flags save-wide, those correspond to the current savegame, and gets reset when exiting the story, called saveXX.odn, XX being the save slot)
