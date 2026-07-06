@@ -311,3 +311,41 @@ Used for during development, it allows the game to avoid displaying an error in 
 | Odd number and 0  | :white_check_mark: |
 
 - **Default value:** 0
+
+
+***
+
+
+#### Debug windows positions
+
+This allows the user to configure the exact positions in-screen for the debug windows that aren't just a single pop-up. If the user moves them around, the values represented in the .ini file will also be updated to reflect those changes.
+
+
+##### DBW_TXT_left, DBW_TXT_top, DBW_TXT_right, DBW_TXT_bottom
+
+Sets the position in-screen for the DEBUG_テキストログ表示 window.
+
+
+##### DBW_ALL_left, DBW_ALL_top, DBW_ALL_right, DBW_ALL_bottom
+
+Sets the position in-screen for the DEBUG_全体情報表示 window.
+
+
+##### DBW_FLG_left, DBW_FLG_top, DBW_FLG_right, DBW_FLG_bottom
+
+Sets the position in-screen for the DEBUG_フラグ表示 window.
+
+
+##### DBW_TextSearchSkip_left, DBW_TextSearchSkip_top, DBW_TextSearchSkip_right, DBW_TextSearchSkip_bottom
+
+Sets the position in-screen for the DEBUG_テキストスキップサーチ window.
+
+
+***
+
+
+### [DebugDefine_FlgLocal] section
+
+#### Debug mode status
+
+This section is for debug mode status, and the key to allow said mode to be activated.
