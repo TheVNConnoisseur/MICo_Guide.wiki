@@ -74,7 +74,7 @@ Which becomes:
 
 Since we know that `SDT_Key_ShufflerByte[8]` is basically the last byte for `SDT_Key`, this ends up **modifying the last byte for the SDT Key**.
 
-Also, since the operation was _+=_, we need to make the addition to the initial byte, which was `0x41`. In this case, we end up doing this **to obtain the last byte for the SDT Key**:
+Also, since the operation was ``+=``, we need to make the addition to the initial byte, which was `0x41`. In this case, we end up doing this **to obtain the last byte for the SDT Key**:
 
 `0x41 - 0x2E = 0x13`
 
