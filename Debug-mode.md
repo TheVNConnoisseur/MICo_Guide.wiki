@@ -94,6 +94,18 @@ Or in other words:
 ***
 
 
-So the resulting SDT key is `65 14 C4 D2 03 03 73 13`
+So, the resulting SDT key is `65 14 C4 D2 03 03 73 13`. 
 
-**3.3.** 
+**3.3.** Proceed to do a nibble swap to all bytes in the SDT key:
+
+`65 14 C4 D2 03 03 73 13` to `56 41 4C 2D 30 30 37 31`
+
+**3.4.** Convert to bytes from the SDT key to an ASCII string:
+
+`56 41 4C 2D 30 30 37 31` to **VAL-0071**.
+
+
+***
+
+
+It is worth noting, that, albeit not all games have been confirmed, but it seems to be that all of their games use their catalogue product number as their respective debug keys, rendering the whole protection kinda pointless. To know which is the catalogue of a specific product of theirs, it is recommended to check [Valkyria's online store page](https://www.ordin-shop.com), or just the game's executable name.
