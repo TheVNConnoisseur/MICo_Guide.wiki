@@ -1,4 +1,5 @@
-![](https://github.com/TheVNConnoisseur/MICo_Guide/blob/main/assets/company-logo.png)
+![](https://github.com/user-attachments/assets/4e9cdfd5-7d4c-4ccb-81f3-8d9f03f199b8)
+
 
 *MICo* is the name for the **propietary** engine produced by visual nover producer [**Valkyria**](https://vndb.org/p765).
 
