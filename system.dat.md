@@ -69,7 +69,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Type of value:** unsigned byte
 - **Purpose**: when clicking the game icon in the top bar, a lot of options will show up, like disabling DirectX, and the speed text. If enabled, the game will load the English version of those options, and some MessageBox calls will also have their message translated to English. It is important to note that all debug menus won't be translated to English.
 
-| Value  | Locale language |
+| Value | Locale language |
 | :---: | :---: |
 | 0  | Japanese |
 | 1  | English |
@@ -1023,7 +1023,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 - **Type of value:** signed byte
 - **Purpose**: indicates the alignment the text inside the choice box should have. This value should be taken into consideration with what's the value put in [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin).
 
-| Value  | Alignment |
+| Value | Alignment |
 | :---: | :---: |
 | 0, 3  | Center |
 | 1, 4  | Left |
