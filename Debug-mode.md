@@ -417,6 +417,6 @@ It also copies all of that information to the clipboard.
 
 ## Show a more detailed message log
 
-It recompiles all of the seen messages, with all of the same metadata that is being recompiled [in the previous option](#show-all-of-the-metadata-about-the-current-message).
+It recompiles all of the seen messages, with all of the same metadata that is being recompiled [in the previous option](#show-all-of-the-metadata-about-the-current-message), and with the addition of being updated in real time.
 
 ![](https://github.com/user-attachments/assets/52d08ba8-fcc8-490a-b30f-e36759f610b5)
