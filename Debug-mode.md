@@ -403,6 +403,9 @@ The same as with the [previous option](#activate-automatic-read-mode-fast), but 
 The same as with the [previous option](#activate-automatic-read-mode-faster), but way faster, and it also skips the animations done with the CGs.
 
 
+***
+
+
 ## Reset the position of all debug windows
 
 Like the title of this section says, this option just does that. In the values for these parameters [inside the .ini file](#debug-windows-positions), if those are not set yet, they will get set to 0 automatically.
@@ -454,3 +457,20 @@ It shows the [metadata of the current message](#show-all-of-the-metadata-about-t
 The same as with the [previous window](#list-the-information-about-all-loaded-objects-and-the-metadata-for-the-current-message), but this time applied to the [`flags`](#flags-and-slots).
 
 ![](https://github.com/user-attachments/assets/c9254b30-1182-4723-977b-f272cc5b5713)
+
+
+***
+
+
+## Copy current message to clipboard and `Seen` file status
+
+Copies to the clipboard the currently loaded message, and where in the currently loaded `Seen` file is this message at.
+
+
+## `Flags` monitor window
+
+Opens a window where the user can keep track of any arbitrary [`flag`](#flags-and-slots) (and change its value), as long as it was created during the bootup process. It is very important that none of the searched indexes is equal or lower than the values specified in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) file.
+
+It also lets the user know at what `Seen` the game is currently at.
+
+![](https://github.com/user-attachments/assets/007adec2-e390-4c59-94a8-7ce4f99419e8l)
