@@ -383,6 +383,26 @@ The value for said key is the following: `ID of variable to keep track:Name that
 
 # Main features
 
+All of the features will be listed in order that they appear in-game:
+
+![](https://github.com/user-attachments/assets/1b4cf333-8101-4381-b61c-9a352b963308)
+
+
+## Activate automatic read mode (fast)
+
+This makes the game increase the **automatic read mode** to be slightly faster than the default one.
+
+
+## Activate automatic read mode (faster)
+
+The same as with the [previous option]#activate-automatic-read-mode-fast), but way faster.
+
+
+## Activate automatic read mode (faster and skipping animations)
+
+The same as with the [previous option]#activate-automatic-read-mode-faster), but way faster, and it also skips the animations done with the CGs.
+
+
 ## Reset the position of all debug windows
 
 Like the title of this section says, this option just does that. In the values for these parameters [inside the .ini file](#debug-windows-positions), if those are not set yet, they will get set to 0 automatically.
