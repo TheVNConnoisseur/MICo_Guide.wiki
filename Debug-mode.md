@@ -395,12 +395,12 @@ This makes the game increase the **automatic read mode** to be slightly faster t
 
 ## Activate automatic read mode (faster)
 
-The same as with the [previous option]#activate-automatic-read-mode-fast), but way faster.
+The same as with the [previous option](#activate-automatic-read-mode-fast), but way faster.
 
 
 ## Activate automatic read mode (faster and skipping animations)
 
-The same as with the [previous option]#activate-automatic-read-mode-faster), but way faster, and it also skips the animations done with the CGs.
+The same as with the [previous option](#activate-automatic-read-mode-faster), but way faster, and it also skips the animations done with the CGs.
 
 
 ## Reset the position of all debug windows
