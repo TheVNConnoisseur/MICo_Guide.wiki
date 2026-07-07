@@ -356,11 +356,28 @@ All of them are created and managed the same way, each type of flag and slot has
 ## DebugList_Example_0001=1453:EntryName1        ## Each entry needs to have the ID that the game will keep track off, and separated with an ":", the name of said entry that will show up in the debugger
 ## DebugList_Example_0002=0075:EntryName2
 ```
-In this case, the key `DebugList_Example_Kazu` indicates the number of variables to keep track (kazu means number in Japanese). It is important that this value is never higher than the amount set in system.dat for that specific type of [flag](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) or [slot](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#slots).
-After that, we need to create **at most** the amount of variables to keep track by creating one key per variable the following way: `DebugList_Example_XXXX`, `XXXX` being an incremental value starting from `0001`.
+In this case, the key `DebugList_Example_Kazu` indicates the number of variables to keep track (__kazu__ means number in Japanese). It is important that this value is never higher than the amount set in system.dat for that specific type of [flag](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) or [slot](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#slots).
+After that, we need to create **at most** the amount of variables specified before to keep track by creating one key per variable the following way: `DebugList_Example_XXXX`, `XXXX` being an incremental value starting from `0001`.
+
 The value for said key is the following: `ID of variable to keep track:Name that will show up in debug window`. The idea is that first goes the ID of that variable, and what follows is the name of said variable inside its corresponding debug window.
 
 
+| Section | Key #1 | Key #2 |
+| :---: | :---: | :---: |
+| [DebugDefine_FlgLocal] | FList_FlgLocal_Kazu | FList_FlgLocal_XXXX |
+| [DebugDefine_FlgGlobal] | FList_FlgGlobal_Kazu | FList_FlgGlobal_XXXX |
+| [DebugDefine_DI] | FList_DI_Kazu | FList_DI_XXXX |
+| [DebugDefine_DG] | FList_DG_Kazu | FList_DG_XXXX |
+| [DebugDefine_DT] | FList_DT_Kazu | FList_DT_XXXX |
+| [DebugDefine_SI] | FList_SI_Kazu | FList_SI_XXXX |
+| [DebugDefine_ST] | FList_ST_Kazu | FList_ST_XXXX |
+| [DebugDefine_SG] | FList_SG_Kazu | FList_SG_XXXX |
+| [DebugDefine_obj] | OList_Kazu | OList_XXXX |
+| [DebugDefine_VOICE] | VOICEList_Kazu | VOICEList_XXXX |
+| [DebugDefine_BGM] | BGMList_Kazu | BGMList_XXXX |
+| [DebugDefine_SE] | SEList_Kazu | SEList_XXXX |
+| [DebugDefine_BGVOICE] | BGVOICEList_Kazu | BGVOICEList_XXXX |
+| [DebugDefine_BGSE] | BGSEList_Kazu | BGSEList_XXXX |
 
 
 #### [DebugDefine_FlgLocal] section
