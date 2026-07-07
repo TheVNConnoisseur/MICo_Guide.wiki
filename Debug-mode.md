@@ -240,14 +240,14 @@ Open the debug menu called DEBUG_テキストクリップボードコピー.
 
 ##### MICoDebugBT_RealTimeTextLog
 
-Open the debug menu called DEBUG_テキストログ表示.
+Open the debug menu called [DEBUG_テキストログ表示](#show-a-more-detailed-message-log).
 
 - **Default value:** 0x00
 
 
 ##### MICoDebugBT_TextLog
 
-Executes the functionality from the debug menu called DEBUG_テキストログ表示, but saves the result to a file called `TextLog.txt` inside the game's root folder.
+Executes the functionality from the debug menu called [DEBUG_テキストログ表示](#show-a-more-detailed-message-log), but saves the result to a file called `TextLog.txt` inside the game's root folder.
 
 - **Default value:** 0x00
 
@@ -295,7 +295,7 @@ Enter a specific `data06-/seenXXXX.sdt` scene in boot up. This can be prone to s
 
 ##### TextLogMax
 
-Indicates the maximum amount of messages that can be logged at the same time inside the DEBUG_テキストログ表示 debug window.
+Indicates the maximum amount of messages that can be logged at the same time inside the [DEBUG_テキストログ表示](#show-a-more-detailed-message-log) debug window.
 
 - **Default value:** 5
 - **Maximum value:** 100
@@ -323,7 +323,7 @@ This allows the user to configure the exact positions in-screen for the debug wi
 
 ##### DBW_TXT_left, DBW_TXT_top, DBW_TXT_right, DBW_TXT_bottom
 
-Sets the position in-screen for the DEBUG_テキストログ表示 window.
+Sets the position in-screen for the [DEBUG_テキストログ表示](#show-a-more-detailed-message-log) window.
 
 
 ##### DBW_ALL_left, DBW_ALL_top, DBW_ALL_right, DBW_ALL_bottom
@@ -400,7 +400,7 @@ The game will automatically skip all dialog in the text until it finds the curre
 The game will show a popup with the current sound effect that is replaying, and so on until it reaches the last one. This is meant to be used inside the main game where sound effects play during specific lines, but this can be applied to things like moving the cursor around a menu and hovering over buttons.
 
 
-## Show all of the metadata about the current message
+## Show all of the metadata about the current message and copy it to clipboard
 
 If the user is inside the game's story, it will show up all of the metadata from the current message. The available information is as follows:
 - **Scenario number:** the Seen file currently loaded.
@@ -410,6 +410,7 @@ If the user is inside the game's story, it will show up all of the metadata from
 - **Character name**: the name of the character that is speaking.
 - **Message text**: the raw text for the message itself. If there is any escape code used, it will be shown here.
 
+It also copies all of that information to the clipboard.
 
 ![](https://github.com/user-attachments/assets/ca879b93-c1d1-4f7e-9002-cd3b4f91c2e6)
 
