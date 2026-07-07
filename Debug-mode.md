@@ -474,3 +474,23 @@ Opens a window where the user can keep track of any arbitrary [`flag`](#flags-an
 It also lets the user know at what `Seen` the game is currently at.
 
 ![](https://github.com/user-attachments/assets/007adec2-e390-4c59-94a8-7ce4f99419e8)
+
+The user first to select the type of flag, which are the following ones:
+
+| First column | Second column |
+| :---: | :---: |
+| DG | SG |
+| DI | SI |
+| DT | ST |
+
+Then, the box below asks the user to input the index of said flag, then press the button on its right, and it will show up in the window like so:
+
+![](https://github.com/user-attachments/assets/e1d315f2-8851-4569-a6e0-e56b379a7501)
+
+
+***
+
+
+## Force game quit
+
+In a case of an emergency, the user can force quit the game in case it is not responding anymore.
