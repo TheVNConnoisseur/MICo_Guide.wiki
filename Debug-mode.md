@@ -412,3 +412,10 @@ If the user is inside the game's story, it will show up all of the metadata from
 
 
 ![](https://github.com/user-attachments/assets/ca879b93-c1d1-4f7e-9002-cd3b4f91c2e6)
+
+
+## Show a more detailed message log
+
+It recompiles all of the seen messages, with all of the same metadata that is being recompiled [in the previous optionxt](#show-all-of-the-metadata-about-the-current-message).
+
+![](https://github.com/user-attachments/assets/52d08ba8-fcc8-490a-b30f-e36759f610b5)
