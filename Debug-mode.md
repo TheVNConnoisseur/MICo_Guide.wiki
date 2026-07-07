@@ -378,3 +378,37 @@ The value for said key is the following: `ID of variable to keep track:Name that
 | [DebugDefine_SE] | SEList_Kazu | SEList_XXXX | Slot | Sound effects |
 | [DebugDefine_BGVOICE] | BGVOICEList_Kazu | BGVOICEList_XXXX | Slot | Background voices |
 | [DebugDefine_BGSE] | BGSEList_Kazu | BGSEList_XXXX | Slot | Background sound effects |
+
+
+
+# Main features
+
+## Reset the position of all debug windows
+
+Like the title of this section says, this option just does that. In the values for these parameters [inside the .ini file](#debug-windows-positions), if those are not set yet, they will get set to 0 automatically.
+
+
+## Automatically skip all dialog text until string matches
+
+The game will automatically skip all dialog in the text until it finds the current message text has any match with the text introduced in the MessageBox. The button on the same window will only reset the query.
+
+![](https://github.com/user-attachments/assets/ee55c5b8-029a-44a9-96b7-73a7286c83cf)
+
+
+## Replay all current sound effects
+
+The game will show a popup with the current sound effect that is replaying, and so on until it reaches the last one. This is meant to be used inside the main game where sound effects play during specific lines, but this can be applied to things like moving the cursor around a menu and hovering over buttons.
+
+
+## Show all of the metadata about the current message
+
+If the user is inside the game's story, it will show up all of the metadata from the current message. The available information is as follows:
+- **Scenario number:** the Seen file currently loaded.
+- **Line number:** the current line of the Seen file that is being loaded to show this message. This makes more sense to understand if one checks the structure of a script file from version 1 of this engine.
+- **Voiced character number:** the game assigns an ID to each character that needs to be voiced, mostly for adjusting the voice of specific characters in the settings menu.
+- **Voice file**: the name of the currently loaded voice file.
+- **Character name**: the name of the character that is speaking.
+- **Message text**: the raw text for the message itself. If there is any escape code used, it will be shown here.
+
+
+![](https://github.com/user-attachments/assets/ca879b93-c1d1-4f7e-9002-cd3b4f91c2e6)
