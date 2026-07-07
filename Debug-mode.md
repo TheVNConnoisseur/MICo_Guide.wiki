@@ -473,4 +473,4 @@ Opens a window where the user can keep track of any arbitrary [`flag`](#flags-an
 
 It also lets the user know at what `Seen` the game is currently at.
 
-![](https://github.com/user-attachments/assets/007adec2-e390-4c59-94a8-7ce4f99419e8l)
+![](https://github.com/user-attachments/assets/007adec2-e390-4c59-94a8-7ce4f99419e8)
