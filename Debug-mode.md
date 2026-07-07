@@ -420,3 +420,17 @@ It also copies all of that information to the clipboard.
 It recompiles all of the seen messages, with all of the same metadata that is being recompiled [in the previous option](#show-all-of-the-metadata-about-the-current-message), and with the addition of being updated in real time.
 
 ![](https://github.com/user-attachments/assets/52d08ba8-fcc8-490a-b30f-e36759f610b5)
+
+
+## List the information about all loaded objects and the metadata for the current message
+
+It shows the [metadata of the current message](#show-all-of-the-metadata-about-the-current-message-and-copy-it-to-clipboard), and the information about the currently loaded elements that occupy [`slots`](#flags-and-slots), which is the name assigned in the `MICo_Debug.ini` alongside the file path to the loaded file (for each slot respectively). This window keeps getting updated in real time.
+
+![](https://github.com/user-attachments/assets/8f91f17f-4d7a-40fa-9b2f-1a733bf461c0)
+
+
+## List the information about all loaded objects and the metadata for the current message
+
+The same as with the [previous window](#list-the-information-about-all-loaded-objects-and-the-metadata-for-the-current-message), but this time applied to the [`flags`](#flags-and-slots).
+
+![](https://github.com/user-attachments/assets/c9254b30-1182-4723-977b-f272cc5b5713)
