@@ -170,7 +170,7 @@ As one can see, the game acts differently depending on the header of the .dat fi
 
 ### Entries metadata
 
-- **Length:** [Index size](#index-size) * 268 bytes
+- **Length:** [Index size](#index-size-1) * 268 bytes
 - **Type of value:** -
 - **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
 
