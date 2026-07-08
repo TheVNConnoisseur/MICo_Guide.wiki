@@ -7,7 +7,7 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 ## What engine revisions have it?
 
-| Version number | Format used | Is possible to avoid using it? |
+| Version number | Format used | Is it possible to avoid using it? |
 | :---: | :---: | :---: |
 | 1 | .odn | :x: |
 | 2 | .dat | :white_check_mark: |
@@ -15,7 +15,7 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 # DAT files
 
-# File structure
+## File structure
 
 According to the following IDA decompilation, this is how any file request that might be inside a .dat file is done.
 
@@ -108,94 +108,102 @@ v14(FileA, &Buffer, 4u, &NumberOfBytesRead, 0);
 
 As one can see, the game acts differently depending on the header of the .dat file, which indicates that games can support both revisions of the .dat container, if they came out when the second revision was out.
 
-## Version 1
+### Version 1
 
-### Index size
+#### Index size
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the size in bytes of the region where the metadata of all the files included the DAT file.
 
 
-### Entries metadata
+#### Entries metadata
 
 - **Length:** [Index size](#index-size) * 268 bytes
 - **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
 
 
-#### Entry name
+##### Entry name
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose:** indicates the name with extension of the file in that entry. A null byte signifies the end of the actual name.
 
 
-#### Entry offset
+##### Entry offset
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the offset where the actual data of that entry starts, assuming that the first byte starts where the metadata of all entries ends.
 
 
-#### Entry size
+##### Entry size
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the size in bytes of that entry.
 
 
-### Entries data
+#### Entries data
 
 - **Length:** sum of all [entries sizes](#entry-size)
 - **Type of value:** unsigned bytes
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-## Version 2
+### Version 2
 
-### Empty bytes
+#### Empty bytes
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates that this is a version 2 .dat file. It must be always 0, otherwise the game will think that it's a version 1 kind of file.
 
 
-### Index size
+***
+What follows is basically _ad verbatim_ the [version 1](#version-1).
+
+
+#### Index size
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the size in bytes of the region where the metadata of all the files included the DAT file.
 
 
-### Entries metadata
+#### Entries metadata
 
 - **Length:** [Index size](#index-size-1) * 268 bytes
 - **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
 
 
-#### Entry name
+##### Entry name
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose:** indicates the name with extension of the file in that entry. A null byte signifies the end of the actual name.
 
 
-#### Entry offset
+##### Entry offset
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the offset where the actual data of that entry starts, assuming that the first byte starts where the metadata of all entries ends.
 
 
-#### Entry size
+##### Entry size
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
 - **Purpose:** indicates the size in bytes of that entry.
 
 
-### Entries data
+#### Entries data
 
 - **Length:** sum of all [entries sizes](#entry-size-1)
 - **Type of value:** unsigned bytes
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
+
+
+
+## Data encryption
