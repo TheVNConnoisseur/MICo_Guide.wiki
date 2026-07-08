@@ -7,10 +7,10 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 ## What engine revisions have it?
 
-| Version number | File present | Format used |
+| Version number | Format used | Is possible to avoid using it? |
 | :---: | :---: | :---: |
-| 1 | :white_check_mark: | .odn |
-| 2 | :white_check_mark: | .dat |
+| 1 | .odn | :x: |
+| 2 | .dat | :white_check_mark: |
 
 
 # DAT files
