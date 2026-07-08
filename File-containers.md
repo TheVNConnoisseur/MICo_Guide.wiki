@@ -150,3 +150,54 @@ As one can see, the game acts differently depending on the header of the .dat fi
 - **Length:** -
 - **Type of value:** unsigned bytes
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
+
+
+## Version 2
+
+### Empty bytes
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates that this is a version 2 .dat file. It must be always 0, otherwise the game will think that it's a version 1 kind of file.
+
+
+### Index size
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the size in bytes of the region where the metadata of all the files included the DAT file.
+
+
+### Entries metadata
+
+- **Length:** [Index size](#index-size) * 268 bytes
+- **Type of value:** -
+- **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
+
+
+#### Entry name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose:** indicates the name with extension of the file in that entry. A null byte signifies the end of the actual name.
+
+
+#### Entry offset
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the offset where the actual data of that entry starts, assuming that the first byte starts where the metadata of all entries ends.
+
+
+#### Entry size
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the size in bytes of that entry.
+
+
+### Entries data
+
+- **Length:** -
+- **Type of value:** unsigned bytes
+- **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
