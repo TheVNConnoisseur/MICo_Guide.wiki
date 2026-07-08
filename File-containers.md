@@ -120,7 +120,6 @@ As one can see, the game acts differently depending on the header of the .dat fi
 ### Entries metadata
 
 - **Length:** [Index size](#index-size) * 268 bytes
-- **Type of value:** -
 - **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
 
 
@@ -147,7 +146,7 @@ As one can see, the game acts differently depending on the header of the .dat fi
 
 ### Entries data
 
-- **Length:** -
+- **Length:** sum of all [entries sizes](#entry-size)
 - **Type of value:** unsigned bytes
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
@@ -171,7 +170,6 @@ As one can see, the game acts differently depending on the header of the .dat fi
 ### Entries metadata
 
 - **Length:** [Index size](#index-size-1) * 268 bytes
-- **Type of value:** -
 - **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
 
 
@@ -198,6 +196,6 @@ As one can see, the game acts differently depending on the header of the .dat fi
 
 ### Entries data
 
-- **Length:** -
+- **Length:** sum of all [entries sizes](#entry-size-1)
 - **Type of value:** unsigned bytes
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
