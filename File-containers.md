@@ -19,24 +19,6 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 According to the following IDA decompilation, this is how any file request that might be inside a .dat file is done.
 
-_**WinMain**_
-```
-DatEntries_Key_Seed = 0;
-  game_title_length = strlen(Dat_Key);          // reads until 0x00 (0x2E is the length)
-  v12 = 0;
-  if ( game_title_length > 0 )
-  {
-    do
-    {
-      *((_BYTE *)&DatEntries_Key_Seed + v12++) += Dat_Key[game_title_length];// calculate a 4-byte checksum based from the DAT key
-      if ( v12 == 4 )
-        v12 = 0;
-      --game_title_length;
-    }
-    while ( game_title_length );
-  }
-```
-
 # _**GetFileFromDAT**_ (POLISH FUNCTION)
 ```
 v14(FileA, &Buffer, 4u, &NumberOfBytesRead, 0);
@@ -123,3 +105,48 @@ v14(FileA, &Buffer, 4u, &NumberOfBytesRead, 0);
             }
             while ( Current_DATEntries < Amount_DATEntries );
 ```
+
+As one can see, the game acts differently depending on the header of the .dat file, which indicates that games can support both revisions of the .dat container, if they came out when the second revision was out.
+
+## Version 1
+
+### Index size
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the size in bytes of the region where the metadata of all the files included the DAT file.
+
+
+### Entries metadata
+
+- **Length:** [Index size](#index-size) * 268 bytes
+- **Type of value:** -
+- **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
+
+
+#### Entry name
+
+- **Length:** 260 bytes
+- **Type of value:** string
+- **Purpose:** indicates the name with extension of the file in that entry. A null byte signifies the end of the actual name.
+
+
+#### Entry offset
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the offset where the actual data of that entry starts, assuming that the first byte starts where the metadata of all entries ends.
+
+
+#### Entry size
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the size in bytes of that entry.
+
+
+### Entries data
+
+- **Length:** -
+- **Type of value:** unsigned bytes
+- **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
