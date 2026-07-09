@@ -205,5 +205,27 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-
 ## Data encryption
+
+### Version 1
+
+**1.** Following the IDA decompilation shown [previously](file-structure), the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
+
+**2.** Once the correct entry has been found, 
+
+```
+ DatEntries_Key_Seed = 0;
+  game_title_length = strlen(Dat_Key);
+  v12 = 0;
+  if ( game_title_length > 0 )
+  {
+    do
+    {
+      *((_BYTE *)&DatEntries_Key_Seed + v12++) += Dat_Key[game_title_length];// calculate a 4-byte checksum based from the DAT key
+      if ( v12 == 4 )
+        v12 = 0;
+      --game_title_length;
+    }
+    while ( game_title_length );
+  }
+```
