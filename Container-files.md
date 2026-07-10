@@ -261,7 +261,7 @@ The second loop would look like this:
 This process gets repeated until `DatEntries_Key_Seed_CurrentIndex` reaches the value **4** (because an integer value only has 4 bytes), and in this case, said value gets set back to **0**.
 Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` is `0x52E992D3 = 52 E9 92 D3`**.
 
-**5.** The entire process indicated in step 4 gets repeated, but with different parameters:
+**5.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
 
 ```
 CurrentEntry_Key = 0;
@@ -277,7 +277,40 @@ do
 while ( Current_FileName_Length );
 ```
 
+| Step 4 | Step 5 | Implications of the changes |
+| :---: | :---: | :---: |
+| DatEntries_Key_Seed | CurrentEntry_Key | The key is only useful for the current entry, cannot be reused |
+| DatEntries_Key_Seed_CurrentIndex | CurrentEntry_Key_CurrentIndex | - |
+| Dat_Key_Length | Current_FileName_Length | Calculated from [here](#entry-name-1l) |
 
+Following the example from before, let's pick an entry that looks like this:
+
+```
+73 79 73 5F 4E 6F 53 6F 75 6E 64 2E 6F 67 67 00
+67 00 00 00 01 00 00 00 0A 00 00 00 50 01 00 01
+A8 7D F4 02 88 7B F4 02 98 99 17 01 11 00 00 00
+88 7B F4 02 44 00 00 00 1D 00 00 1D 7F 00 00 00
+00 00 00 00 28 3F 11 00 00 00 01 00 11 00 00 00
+90 7B F4 02 DA 00 00 00 11 00 00 00 11 00 00 00
+02 00 00 00 08 00 00 00 11 00 00 00 C0 00 F4 02
+03 00 00 00 70 02 F4 02 02 00 00 00 00 00 00 00
+84 F8 37 01 BC F8 37 01 00 23 7A 77 59 9F 75 FE
+FE FF FF FF 98 F8 37 01 8B 29 7B 77 14 02 00 00
+20 02 00 00 9C 65 C3 74 BD 2A 7B 77 14 02 00 00
+00 00 F4 02 14 02 00 00 44 00 00 00 20 02 00 00
+00 00 00 00 10 00 00 00 03 00 00 00 00 00 00 00
+14 02 00 00 E0 92 1F 77 CC F8 37 01 99 F3 75 77
+08 00 00 00 7D D8 C1 88 14 02 00 00 01 00 00 00
+B0 ED 92 75 00 00 00 00 00 00 00 00 00 00 00 00
+D0 F8 37 01 13 60 74 05 E0 74 4F 05
+```
+In this case, we can see that the metadata to obtain from here is as follows:
+
+- **[Entry name](#entry-name-1):** `73 79 73 5F 4E 6F 53 6F 75 6E 64 2E 6F 67 67`, the name being _**sys_NoSound.ogg**_.
+- **[Entry offset](#entry-offset-1):** `13 60 74 05`
+- **[Entry size](#entry-size-1):** `E0 74 4F 05`
+
+If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC`**.
 
 **7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
 
