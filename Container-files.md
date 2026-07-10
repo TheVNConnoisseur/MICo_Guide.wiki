@@ -218,7 +218,7 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 
 ### Version 2
 
-**1.** First, the game will check if it contains an [empty first int](#empty-bytes), signifying that it is a version 2 .dat container.
+**1.** First, the game will check if it contains an [empty first int](#empty-bytes), signifying that it is a version 2 .dat container. If those are not present, the game will fallback to the [first version](#version-1-1) procedure (unless the game was released before that this revision was used).
 
 **2.** Following the IDA decompilation shown [previously](file-structure), the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
 
