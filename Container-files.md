@@ -205,7 +205,7 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-## How the game extracts each file?
+## How the engine extracts each file?
 
 ### Version 1
 
@@ -224,9 +224,9 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 
 **3.** Once the correct entry has been found, the game will obtain the [offset](#entry-offset) and finally, the [size](#entry-size) of said entry.
 
-**4.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+**4.1.** Before sending these values out, **the game needs to obtain the actual offset and size of the entry, since those are encrypted**. At boot up, the game performs the following:
 
-
+**_WinMain_**
 ```
  DatEntries_Key_Seed = 0;
   game_title_length = strlen(Dat_Key);
@@ -243,3 +243,9 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
     while ( game_title_length );
   }
 ```
+
+**4.2.** 
+
+**7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+
+
