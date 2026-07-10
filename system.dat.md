@@ -1406,4 +1406,4 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 #### Bytes to skip (until the end of the section)
 
-- **Length:** 25952 bytes (or the remaining bytes needed to fill the size of the 3rd section, as indicated in [File structure](#file-structure)
+- **Length:** 25952 bytes (or the remaining bytes needed to fill the size of the 3rd section, as indicated in [File structure](#file-structure).
