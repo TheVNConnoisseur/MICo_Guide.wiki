@@ -205,13 +205,27 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-## Data encryption
+## How the game extracts each file?
 
 ### Version 1
 
 **1.** Following the IDA decompilation shown [previously](file-structure), the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
 
-**2.** Once the correct entry has been found, 
+**2.** Once the correct entry has been found, the game will obtain the [offset](#entry-offset) and finally, the [size](#entry-size) of said entry.
+
+**3.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+
+
+### Version 2
+
+**1.** First, the game will check if it contains an [empty first int](#empty-bytes), signifying that it is a version 2 .dat container.
+
+**2.** Following the IDA decompilation shown [previously](file-structure), the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
+
+**3.** Once the correct entry has been found, the game will obtain the [offset](#entry-offset) and finally, the [size](#entry-size) of said entry.
+
+**4.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+
 
 ```
  DatEntries_Key_Seed = 0;
