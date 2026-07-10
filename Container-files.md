@@ -246,7 +246,7 @@ DatEntries_Key_Seed = 0;
 
 **4.2.** If we assume that the [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`, its **length** would be `46`. It is important to remember that [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is 260 bytes long, so the rest of its bytes are `0x00` and thus, it means that `Dat_Key[Dat_Key_Length]` is `0x00`.
 
-**4.3.** `DatEntries_Key_Seed` is an integer value, meaning that its initial value would be `00 00 00 00`. Knowing that, the game what does is add `Dat_Key[Dat_Key_Length]` with the current value `DatEntries_Key_Seed[0]` and write the resulting value in the latter, **then it substracts 1 to the current value of `Dat_Key_Length`**. Also, the game increases by 1 the value of `DatEntries_Key_Seed_CurrentIndex`. This will be repeated until the value of `Dat_Key_Length` is 0.
+**4.3.** `DatEntries_Key_Seed` is an integer value, meaning that its initial value would be `00 00 00 00`. Knowing that, the game what does is add `Dat_Key[Dat_Key_Length]` with the current value `DatEntries_Key_Seed[0]` and write the resulting value in the latter, **then it substracts 1 to the current value of `Dat_Key_Length`**. Also, the game increases by 1 the value of `DatEntries_Key_Seed_CurrentIndex`. This will be repeated until the value of `Dat_Key_Length` is 0, meaning that `Dat_Key[0]` is never processed.
 
 Following the example, the first iteration of this loop would go like this:
 
