@@ -228,23 +228,37 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 
 **_WinMain_**
 ```
- DatEntries_Key_Seed = 0;
-  game_title_length = strlen(Dat_Key);
+DatEntries_Key_Seed = 0;
+  Dat_Key_Length = strlen(Dat_Key);
   v12 = 0;
-  if ( game_title_length > 0 )
+  if ( Dat_Key_Length > 0 )
   {
     do
     {
-      *((_BYTE *)&DatEntries_Key_Seed + v12++) += Dat_Key[game_title_length];// calculate a 4-byte checksum based from the DAT key
-      if ( v12 == 4 )
-        v12 = 0;
-      --game_title_length;
+      *((_BYTE *)&DatEntries_Key_Seed + DatEntries_Key_Seed_CurrentIndex++) += Dat_Key[Dat_Key_Length];
+      if ( DatEntries_Key_Seed_CurrentIndex == 4 )
+        DatEntries_Key_Seed_CurrentIndex = 0;
+      --Dat_Key_Length;
     }
-    while ( game_title_length );
+    while ( Dat_Key_Length );
   }
 ```
 
-**4.2.** 
+**4.2.** If we assume that the [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`, its **length** would be `46`. It is important to remember that [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is 260 bytes long, so the rest of its bytes are `0x00` and thus, it means that `Dat_Key[Dat_Key_Length]` is `0x00`.
+
+**4.3.** `DatEntries_Key_Seed` is an integer value, meaning that its initial value would be `00 00 00 00`. Knowing that, the game what does is add `Dat_Key[Dat_Key_Length]` with the current value `DatEntries_Key_Seed[0]` and write the resulting value in the latter, **then it substracts 1 to the current value of `Dat_Key_Length`**. Also, the game increases by 1 the value of `DatEntries_Key_Seed_CurrentIndex`.
+
+Following the example, the first iteration of this loop would go like this:
+
+- `DatEntries_Key_Seed[DatEntries_Key_Seed_CurrentIndex] += Dat_Key[Dat_Key_Length]` becomes `DatEntries_Key_Seed[0] += Dat_Key[44]`, which means that `DatEntries_Key_Seed[0] = 0x00 + 0x00 = 0x00`
+- `DatEntries_Key_Seed[0] += Dat_Key[44]` becomes `DatEntries_Key_Seed[1] += Dat_Key[43]` for the next loop.
+
+The second loop would look like this:
+
+- `DatEntries_Key_Seed[1] += Dat_Key[43] = 0x00 + 0x60 = 0x60`
+- `DatEntries_Key_Seed[1] += Dat_Key[43]` becomes `DatEntries_Key_Seed[2] += Dat_Key[42]` for the next loop.
+
+This process gets repeated until `DatEntries_Key_Seed_CurrentIndex` reaches the value **4** (because an integer value only has 4 bytes), and in this case, said value gets set back to **0**.
 
 **7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
 
