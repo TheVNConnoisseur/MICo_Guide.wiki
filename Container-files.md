@@ -223,6 +223,7 @@ In this case, we can see that the metadata to obtain from here is as follows:
 - **[Entry size](#entry-size-1):** `E0 74 4F 05`
 
 If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
+
 **6.** Now the game combines both keys obtained in step 4 and 5 doing the following:
 
 **_GetFileFromDAT_**
@@ -246,7 +247,7 @@ HIBYTE(CurrentEntry_Key) += 0x52 = 0xFC + 0x52 = 0x14E; -> 0x14E mod 256 = 0x4E
 ```
 In the end, we obtain the **final value for `CurrentEntry_Key`, which is `0x54F7A4E`**.
 
-**6.** Finally, the game will decrypt both the [offset](#entry-offset-1) and [size](#entry-size-1) of the given file. To do that, the game does the following:
+**7.** Finally, the game will decrypt both the [offset](#entry-offset-1) and [size](#entry-size-1) of the given file. To do that, the game does the following:
 
 ```
 DatFileV2_EncryptedOffsetRequestedFile = *((_DWORD *)Current_FileName + 65);
@@ -262,4 +263,4 @@ Remembering the information obtained previously, the [offset](#entry-offset-1) i
 - **Offset:** `DatFile_IndexSize + (CurrentEntry_Key ^ DatFileV2_EncryptedOffsetRequestedFile) + 4 + 4 = 0x58FC + (0x54F7A4E ^ 0x5746013) + 8 = 0x3B1A5D`
 
 
-**7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+**8.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
