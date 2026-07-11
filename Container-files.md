@@ -335,7 +335,7 @@ HIBYTE(CurrentEntry_Key) += 0x52 = 0xFC + 0x52 = 0x14E; -> 0x14E mod 256 = 0x4E
 ```
 In the end, we obtain the **final value for `CurrentEntry_Key`, which is `0x54F7A4E`**.
 
-
+**6.** 
 
 **7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
 
