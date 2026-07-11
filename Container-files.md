@@ -259,10 +259,11 @@ The second loop would look like this:
 - `DatEntries_Key_Seed[1] += Dat_Key[43]` becomes `DatEntries_Key_Seed[2] += Dat_Key[42]` for the next loop.
 
 This process gets repeated until `DatEntries_Key_Seed_CurrentIndex` reaches the value **4** (because an integer value only has 4 bytes), and in this case, said value gets set back to **0**.
-Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` is `0x52E992D3 = 52 E9 92 D3`**.
+Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` is `0x52E992D3 = D3 92 E9 52`**.
 
 **5.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
 
+**_GetFileFromDAT_**
 ```
 CurrentEntry_Key = 0;
 Current_FileName_Length = strlen(Current_FileName);
@@ -310,7 +311,31 @@ In this case, we can see that the metadata to obtain from here is as follows:
 - **[Entry offset](#entry-offset-1):** `13 60 74 05`
 - **[Entry size](#entry-size-1):** `E0 74 4F 05`
 
-If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC`**.
+If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
+**6.** Now the game combines both keys obtained in step 4 and 5 doing the following:
+
+**_GetFileFromDAT_**
+```
+LOBYTE(CurrentEntry_Key) += HIBYTE(DatEntries_Key_Seed);
+BYTE1(CurrentEntry_Key) += BYTE2(DatEntries_Key_Seed);
+BYTE2(CurrentEntry_Key) += BYTE1(DatEntries_Key_Seed);
+HIBYTE(CurrentEntry_Key) += DatEntries_Key_Seed;
+```
+If we remember, our values here in memory are:
+- **`CurrentEntry_Key`:** `0x32BD91FC = FC 91 BD 32`
+- **`DatEntries_Key_Seed`:** `0x52E992D3 = D3 92 E9 52`
+
+Therefore, since the game is developed for x86 (a little endian architecture), this function transforms to:
+
+```
+LOBYTE(CurrentEntry_Key) += 0xD3 = 0x32 + 0xD3 = 0x105; -> 0x105 mod 256 = 0x05
+BYTE1(CurrentEntry_Key) += 0x92 = 0XBD + 0x92 = 0x14F; -> 0x14F mod 256 = 0x4F
+BYTE2(CurrentEntry_Key) += 0xE9 = 0x91 + 0xE9 = 0x17A; -> 0x17A mod 256 = 0x7A
+HIBYTE(CurrentEntry_Key) += 0x52 = 0xFC + 0x52 = 0x14E; -> 0x14E mod 256 = 0x4E
+```
+In the end, we obtain the **final value for `CurrentEntry_Key`, which is `0x54F7A4E`**.
+
+
 
 **7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
 
