@@ -7,13 +7,15 @@ Initialize the game system, allowing the developer to modify generic parameters 
 
 ## What engine revisions have it?
 
-| Version number | Name of file |
-| :---: | :---: |
-| 1 | system.ini |
-| 2 | system.dat |
+| Version number | Name of file | Comments |
+| :---: | :---: | :---: |
+| 1 | system.ini | - |
+| 2 | system.dat | system.ini is also present, but is unused |
 
 
-# File structure
+# Version 2
+
+## File structure
 
 The file is divided into three parts, according to to the following IDA decompilation:
 
@@ -35,23 +37,23 @@ CloseHandle(SystemDatFileHandler);
 So, we can see that file size of system.dat is hardcoded, and its always `0x2194 + 0x37F0 + 0x6A90 = 0xC414 bytes`, or in decimal, **50196 bytes**.
 
 
-## 1st section
+### 1st section
 
-### Game identifier
+#### Game identifier
 
 - **Length:** 4 bytes
 - **Type of value:** time_t
 - **Purpose:** the general save file and save states can be interchanged between games, because they only store flags values, so in order to avoid the game from loading saves generated from other games, they include this value in the header in order to let the game know that they are *in theory* valid save files.
 
 
-### Game system mode
+#### Game system mode
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned int
 - **Purpose:** unused. Maybe it could be used at a later date for setting up demo versions of the game, but at this point in time, they have never created any.
 
 
-### Exclusive fullscreen mode
+#### Exclusive fullscreen mode
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -63,7 +65,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 | 1  | Enabled |
 
 
-### Game locale is English
+#### Game locale is English
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -75,35 +77,35 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 | 1  | English |
 
 
-### Game title
+#### Game title
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: on all MessageBox windows and in the main window title, this is what it will appear as the game's name. The game will consider the first null byte to be the end of the string.
 
 
-### DAT key
+#### DAT key
 
 - **Length:** 260 bytes
 - **Type of value:** unsigned byte
 - **Purpose**: used for decryption purposes, primarily for decrypting the .dat files, but also is used for getting the actual SDT key during runtime.
 
 
-### Window width
+#### Window width
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: indicates the width of the game's window.
 
 
-### Window length
+#### Window length
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: indicates the length of the game's window.
 
 
-### Bytes to skip
+#### Bytes to skip
 
 - **Length:** 2 bytes
 
@@ -111,88 +113,88 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ***
 
 
-### Flags
+#### Flags
 
-#### Amount of DI flags
+##### Amount of DI flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DI` flag slots will be created on boot.
 
 
-#### Amount of DG flags
+##### Amount of DG flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DG` flag slots will be created on boot.
 
 
-#### Amount of DT flags
+##### Amount of DT flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `DT` flag slots will be created on boot.
 
 
-#### Amount of SI flags
+##### Amount of SI flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SI` flag slots will be created on boot.
 
 
-#### Amount of SG flags
+##### Amount of SG flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `SG` flag slot will be created on boot.
 
 
-#### Amount of ST flags
+##### Amount of ST flags
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `ST` flag slots will be created on boot.
 
 
-### Slots
+#### Slots
 
-#### Amount of obj slots
+##### Amount of obj slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `obj` slots will be created on boot.
 
 
-#### Amount of MSK slots
+##### Amount of MSK slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `MSK` slots will be created on boot.
 
 
-#### Amount of CGB slots
+##### Amount of CGB slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `CGB` slots will be created on boot.
 
 
-#### Amount of Button slots
+##### Amount of Button slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Button` slots will be created on boot.
 
 
-#### Amount of Box slots
+##### Amount of Box slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: indicates the amount of `Box` slots will be created on boot.
 
 
-#### Size of message log
+##### Size of message log
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
@@ -202,7 +204,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 ***
 
 
-### Message window obj ID
+#### Message window obj ID
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
@@ -212,7 +214,7 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that has the image of the message window is the one that will be colored and its opacity changed.
 
 
-### obj ID maximum value on initialization
+#### obj ID maximum value on initialization
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
@@ -222,74 +224,74 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Folder names
+#### Folder names
 
-#### data06
+##### data06
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .sdt files. The game will consider the first null byte to be the end of the string.
 
 
-#### data00
+##### data00
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mg2 files. The game will consider the first null byte to be the end of the string.
 
 
-#### data02
+##### data02
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .mal files. The game will consider the first null byte to be the end of the string.
 
 
-#### data05
+##### data05
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the BGM files. The game will consider the first null byte to be the end of the string.
 
 
-#### data03
+##### data03
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the voice files. The game will consider the first null byte to be the end of the string.
 
 
-#### data04
+##### data04
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the sound effect files. The game will consider the first null byte to be the end of the string.
 
 
-#### data01
+##### data01
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name (or file if compressed) to store the .am2 files. The game will consider the first null byte to be the end of the string.
 
 
-#### Unused data folder
+##### Unused data folder
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: it is unused, but it would fulfill the same role as the other folder names. The game will consider the first null byte to be the end of the string.
 
 
-### Save files
+#### Save files
 
-#### Save data folder name
+##### Save data folder name
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the game uses this value to know what's the folder name to store the save files. The game will consider the first null byte to be the end of the string.
 
 
-#### Main save file name
+##### Main save file name
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -299,9 +301,9 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Close game process
+#### Close game process
 
-#### Close game with MessageBox
+##### Close game with MessageBox
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -313,19 +315,19 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | Anything else  | Official window |
 
 
-#### Byte to skip
+##### Byte to skip
 
 - **Length:** 1 byte
 
 
-#### Close game ``Seen`` number
+##### Close game ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: when closing the game, if [Close game with MessageBox](#close-game-with-messagebox) is ****not**** set to 1, when closing the game it needs to know to what scene it should go into. For example, if the file that contains the exit screen is ``seen0010.sdt``, the value that should be set in system.dat is ``10``.
 
 
-#### Close game ``Jump`` label
+##### Close game ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -335,30 +337,30 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Screen mode process
+#### Screen mode process
 
-#### Activate full screen mode ``Seen`` number
+##### Activate full screen mode ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Close game ``Seen`` number](#close-game-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
 
 
-#### Activate full screen mode ``Jump`` label
+##### Activate full screen mode ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the explanation from [Close game ``Jump`` label](#close-game-jump-label) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button). The game will consider the first null byte to be the end of the string.
 
 
-#### Activate windowed screen mode ``Seen`` number
+##### Activate windowed screen mode ``Seen`` number
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the explanation from [Activate full screen mode ``Seen`` number](#activate-full-screen-mode-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
 
 
-#### Activate windowed screen mode ``Jump`` label
+##### Activate windowed screen mode ``Jump`` label
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -368,63 +370,63 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Font name
+#### Font name
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: for all text drawn in-game, the game needs to know the name of the font to be used. The game will consider the first null byte to be the end of the string.
 
 
-### Fonts
+#### Fonts
 
 - **Length:** 28 bytes * 50 fonts = 1400 bytes
 - **Type of value:** signed int
 - **Purpose**: for all text drawn in-game, the game creates 50 slots, so that different types of fonts are allowed.
 
 
-#### Font height
+##### Font height
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the height of said font.
 
 
-#### Font width
+##### Font width
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the width of said font.
 
 
-#### Font weight
+##### Font weight
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the weight of said font.
 
 
-#### Drop shadow (horizontal distance from the actual text)
+##### Drop shadow (horizontal distance from the actual text)
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the distance in the X-axis from the drop shadow to the actual text.
 
 
-#### Drop shadow (vertical distance from the actual text)
+##### Drop shadow (vertical distance from the actual text)
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: for the current font slot, indicate the distance in the Y-axis from the drop shadow to the actual text.
 
 
-#### Drop shadow (RGBA)
+##### Drop shadow (RGBA)
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 - **Purpose**: for the current font slot, indicate the color that the drop shadow will have. It assigns 1 byte per color.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 4 bytes
 
@@ -432,30 +434,30 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Message window 
+#### Message window 
 
-#### Character name part: custom color (Character name)
+##### Character name part: custom color (Character name)
 
 - **Length:** 50 names * 50 bytes = 2500 bytes
 - **Type of value:** string
 - **Purpose**: when a character is speaking, one can assign a custom color to the text that holds its name. This part contains the name of the character that will be assigned to its corresponding RGB values assigned later on. The game will consider the first null byte to be the end of the string.
 
 
-#### Character name part: custom color (RGB)
+##### Character name part: custom color (RGB)
 
 - **Length:** 50 colors * 3 bytes = 150 bytes
 - **Type of value:** signed bytes
 - **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values assigned for each slot.
 
 
-#### Character name part: default color
+##### Character name part: default color
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
 - **Purpose**: following the explanation given in [Message window (Character name part) custom color - Character name](#message-window-character-name-part-custom-color---character-name), this holds the RGB values for the characters that do not have any custom color assigned to them.
 
 
-#### Character name part: enable custom colors
+##### Character name part: enable custom colors
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -467,7 +469,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 | 1  | Enabled |
 
 
-#### Message part: default color
+##### Message part: default color
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
@@ -477,18 +479,18 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ***
 
 
-### Background fill
+#### Background fill
 
 The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that is linked to specific objects within the game, like the Message window and Choice boxes. Why they were decided to be put in there is not known, since they go completely unused. My guess would be that instead of loading actual images for those two objects, one could make them be 1 solid color, reducing the RAM consumption, although it seems kinda pointless nowadays.
 
-#### Background fill: color
+##### Background fill: color
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
 - **Purpose**: indicates the color in RGB that will have all of the background fill objects.
 
 
-#### Background fill: opacity
+##### Background fill: opacity
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -498,26 +500,26 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 ***
 
 
-### Unused
+#### Unused
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
 - **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 
-### Unused
+#### Unused
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
 - **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 
-### Byte to skip
+#### Byte to skip
 
 - **Length:** 1 byte
 
 
-### Unused
+#### Unused
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -527,9 +529,9 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 ***
 
 
-### Message window
+#### Message window
 
-#### Message part: font ID
+##### Message part: font ID
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
@@ -539,40 +541,40 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 ***
 
 
-#### RECT order: surface for the image
+##### RECT order: surface for the image
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: while not fully understood, it seems that the engine expects to be given the order of layers for each element in screen, the smaller the number being even further behind the other objects on screen. In this case, we have the Surface created to accommodate the entire Message window.
 
 
-#### RECT order: image
+##### RECT order: image
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the image for the Message window itself.
 
 
-#### RECT order: surface for the message text
+##### RECT order: surface for the message text
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the surface that holds the text for the current message.
 
 
-#### RECT order: surface for the character's name text
+##### RECT order: surface for the character's name text
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the surface that holds the text for the current character's name.
 
-#### RECT order: message text
+##### RECT order: message text
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the current message text.
 
-#### RECT order: message text
+##### RECT order: message text
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
@@ -582,18 +584,18 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 ***
 
 
-### Choice box
+#### Choice box
 
 These boxes are the ones included inside the game for selecting a choice, or a different story branch to put in other words.
 
-#### Choice box - First `obj` ID
+##### Choice box - First `obj` ID
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the game needs to know what is going to be the `obj` ID assigned for the first Choice box (the first option the user sees), mostly for the functions that deal with it.
 
 
-#### Choice box - Last `obj` ID
+##### Choice box - Last `obj` ID
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
@@ -602,32 +604,32 @@ These boxes are the ones included inside the game for selecting a choice, or a d
 
 ***
 
-### Audio instances
+#### Audio instances
 
 The game delegates all sound functions to a custom DLL called Ayame (apparently is also used on some games by other companies too), which is dropped on the ``%TEMP%`` folder at runtime.
 
-#### Audio instances: total amount
+##### Audio instances: total amount
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the total amount of instances that Ayame must create at runtime. Any petition to create a sound slot with an ID bigger than the number stated here will throw an error.
 
 
-#### Audio instances: BGM
+##### Audio instances: BGM
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the instance ID given to the currently played BGM track.
 
 
-#### Audio instances: voice
+##### Audio instances: voice
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the instance ID given to the currently played voice file.
 
 
-#### Audio instances: unused
+##### Audio instances: unused
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -670,16 +672,16 @@ case 0x813u:
 ***
 
 
-### SDT key
+#### SDT key
 
-#### SDT key shuffler byte
+##### SDT key shuffler byte
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
 - **Purpose**: for obfuscation purposes, the game uses this byte to shuffle the first and last byte of the actual SDT key, by using the length of the [Dat key](#dat-key).
 
 
-#### SDT encrypted key
+##### SDT encrypted key
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
@@ -689,11 +691,11 @@ case 0x813u:
 ***
 
 
-## 2nd section
+### 2nd section
 
-### Message window
+#### Message window
 
-#### Message part: enable the background fill
+##### Message part: enable the background fill
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -705,7 +707,7 @@ case 0x813u:
 | 1  | Enabled |
 
 
-#### Byte to skip
+##### Byte to skip
 
 - **Length:** 1 byte
 
@@ -713,77 +715,77 @@ case 0x813u:
 ***
 
 
-#### Message part: RECT for image (x axis origin)
+##### Message part: RECT for image (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: indicates the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the message part of the dialogue window should be placed at.
 
 
-#### Message part: RECT for image (y axis origin)
+##### Message part: RECT for image (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but for the y axis.
 
 
-#### Message part: RECT for text (x axis origin)
+##### Message part: RECT for text (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
 
 
-#### Message part: RECT for text (y axis origin)
+##### Message part: RECT for text (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but for the y axis.
 
 
-#### Message part: RECT for text (width)
+##### Message part: RECT for text (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Message part: RECT for text (x axis origin)](#message-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Message part: font ID](#message-part-font-id).
 
 
-#### Message part: RECT for text (height)
+##### Message part: RECT for text (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the same as with [Message part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Message part: font ID](#message-part-font-id).
 
 
-#### Message part: RECT for the background fill (x axis origin)
+##### Message part: RECT for the background fill (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the background fill.
 
 
-#### Message part: RECT for the background fill (y axis origin)
+##### Message part: RECT for the background fill (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for the background fill (x axis origin)](#message-part-rect-for-the-background-fill-x-axis-origin), but for the y axis.
 
 
-#### Message part: RECT for the background fill (width)
+##### Message part: RECT for the background fill (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Message part: RECT for the background fill (x axis origin)](#message-part-rect-for-the-background-fill-x-axis-origin), but in this case this parameter indicates its width.
 
 
-#### Message part: RECT for the background fill (height)
+##### Message part: RECT for the background fill (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the same as with [Message part: RECT for the background fill (width)](#message-part-rect-for-the-background-fill-width), but in this case this parameter indicates its height.
 
 
-#### Message part: RECT for image (file name)
+##### Message part: RECT for image (file name)
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -792,23 +794,23 @@ case 0x813u:
 
 ***
 
-### Character name part
+#### Character name part
 
-#### Character name part: font ID
+##### Character name part: font ID
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: font ID](#message-part-font-id), but for the name of the current character.
 
 
-#### Character name part: enable the background fill
+##### Character name part: enable the background fill
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
 - **Purpose**: exactly the same as for [Message part: enable the background fill](#message-part-enable-the-background-fill), but applied to the character name. When the current message has no character associated to it, the background fill gets removed from the screen too.
 
 
-#### Byte to skip
+##### Byte to skip
 
 - **Length:** 1 byte
 
@@ -816,98 +818,98 @@ case 0x813u:
 ***
 
 
-#### Character name part: RECT for image (x axis origin)
+##### Character name part: RECT for image (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: indicates the coordinate in the x axis of the game screen where the top-left corner of the RECT that contains the image for the character name part of the dialogue window should be placed at.
 
 
-#### Character name part: RECT for image (y axis origin)
+##### Character name part: RECT for image (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but for the y axis.
 
 
-#### Character namesage part: RECT for text (x axis origin)
+##### Character namesage part: RECT for text (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text itself.
 
 
-#### Character name part: RECT for text (y axis origin)
+##### Character name part: RECT for text (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Character name part: RECT for text (x axis origin)](#character-name-part-rect-for-text-x-axis-origin), but for the y axis.
 
 
-#### Character name part: RECT for text (width)
+##### Character name part: RECT for text (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Character name part: RECT for text (x axis origin)](#character-name-part-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Character name part: font ID](#character-name-part-font-id).
 
 
-#### Character name part: RECT for text (height)
+##### Character name part: RECT for text (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the same as with [Character name part: RECT for text (width)](#message-part-rect-for-text-width), but in this case this parameter indicates its height. This should not to be confused with the actual text height, which can be managed through [Character name part: font ID](#message-part-font-id).
 
 
-#### Character name part: RECT for the background fill (x axis origin)
+##### Character name part: RECT for the background fill (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Character name part: RECT for image (x axis origin)](#character-name-part-rect-for-image-x-axis-origin), but applying it for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the background fill.
 
 
-#### Character name part: RECT for the background fill (y axis origin)
+##### Character name part: RECT for the background fill (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Character name part: RECT for the background fill (x axis origin)](#character-name-part-rect-for-the-background-fill-x-axis-origin), but for the y axis.
 
 
-#### Character name part: RECT for the background fill (width)
+##### Character name part: RECT for the background fill (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Character name part: RECT for the background fill (x axis origin)](#character-name-part-rect-for-the-background-fill-x-axis-origin), but in this case this parameter indicates its width.
 
 
-#### Character name part: RECT for the background fill (height)
+##### Character name part: RECT for the background fill (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the same as with [Character name part: RECT for the background fill (width)](#character-name-part-rect-for-the-background-fill-width), but in this case this parameter indicates its height.
 
 
-#### Character name part: unknown
+##### Character name part: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: not known, it does not seem to do anything at all.
 
 
-#### Character name part: unknown
+##### Character name part: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: not known, it does not seem to do anything at all.
 
 
-#### Character name part: unknown
+##### Character name part: unknown
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
 - **Purpose**: not known, it does not seem to do anything at all.
 
 
-#### Character name part: RECT for image (file name)
+##### Character name part: RECT for image (file name)
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -917,91 +919,91 @@ case 0x813u:
 ***
 
 
-### Unused part
+#### Unused part
 
-#### Unused variable
-
-- **Length:** 4 bytes
-- **Type of value:** signed bytes
-
-
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-### Bytes to skip
+##### Unused variable
+
+- **Length:** 4 bytes
+- **Type of value:** signed bytes
+
+
+#### Bytes to skip
 
 - **Length:** 8 bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-### Bytes to skip
+#### Bytes to skip
 
 - **Length:** 40 bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-#### Unused variable
+##### Unused variable
 
 - **Length:** 4 bytes
 - **Type of value:** signed bytes
 
 
-### Bytes to skip (until the next section)
+#### Bytes to skip (until the next section)
 
 - **Length:** 13644 bytes (or the remaining bytes needed to fill the size of the 2nd section, as indicated in [File structure](#file-structure)
 
@@ -1010,14 +1012,14 @@ case 0x813u:
 ***
 
 
-## 3rd section
+### 3rd section
 
-### Choice boxes
+#### Choice boxes
 
 As any visual novel should do, there are branching paths in the plot. So each option given to the user constitutes a choice box that has to be created.
 
 
-#### Choice boxes: text alignment
+##### Choice boxes: text alignment
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -1032,26 +1034,26 @@ As any visual novel should do, there are branching paths in the plot. So each op
 (While these values will vary depending on the opcode called in-game, it seems that the only times that this value gets used for, is it for the `SelExLoop` opcode.
 
 
-#### Byte to skip
+##### Byte to skip
 
 - **Length:** 1 byte
 
 
-#### Choice boxes: font ID
+##### Choice boxes: font ID
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: following the explanation given in [Fonts](#fonts), this indicates what font type to use for the choice boxes.
 
 
-#### Choice boxes: custom color (RGB)
+##### Choice boxes: custom color (RGB)
 
 - **Length:** 3 bytes
 - **Type of value:** signed bytes
 - **Purpose**: this holds the RGB values that the text inside each choice box will have.
 
 
-#### Choice boxes: enable the background fill
+##### Choice boxes: enable the background fill
 
 - **Length:** 1 byte
 - **Type of value:** signed byte
@@ -1061,28 +1063,28 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: RECT for text (x axis origin)
+##### Choice boxes: RECT for text (x axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Message part: RECT for image (x axis origin)](#message-part-rect-for-image-x-axis-origin), but for the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect) that contains the text inside the first Choice box.
 
 
-#### Choice boxes: RECT for text (y axis origin)
+##### Choice boxes: RECT for text (y axis origin)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: the same as with [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin), but for the y axis.
 
 
-#### Choice boxes: RECT for text (width)
+##### Choice boxes: RECT for text (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: another property of the same background managed in [Choice boxes: RECT for text (x axis origin)](#choice-boxes-rect-for-text-x-axis-origin), but in this case this parameter indicates its width. This should not to be confused with the actual text width, which can be managed through [Choice boxes: font ID](#choice-boxes-font-id).
 
 
-#### Choice boxes: RECT for text (height)
+##### Choice boxes: RECT for text (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
@@ -1092,21 +1094,21 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: unknown
+##### Choice boxes: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: not known, it does not seem to do anything at all.
 
 
-#### Choice boxes: unknown
+##### Choice boxes: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: not known, it does not seem to do anything at all.
 
 
-#### Choice boxes: unknown
+##### Choice boxes: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
@@ -1116,14 +1118,14 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: RECT for the background fill (height)
+##### Choice boxes: RECT for the background fill (height)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
 - **Purpose**: the background fill created for each Choice box, this parameter indicates their height.
 
 
-#### Choice boxes: RECT for the background fill (width)
+##### Choice boxes: RECT for the background fill (width)
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
@@ -1133,7 +1135,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: unknown
+##### Choice boxes: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
@@ -1143,14 +1145,14 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: margin between each choice box (y axis)
+##### Choice boxes: margin between each choice box (y axis)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
 - **Purpose**: between each choice box there must be some space, this parameter indicates how much vertical space there should between each of them. In reality this value what does do is indicate how much distance there should be between the top edge of the game's screen and the center of the image for the latest choice box.
 
 
-#### Choice boxes: margin between the left edge of the game screen and each choice box (x axis)
+##### Choice boxes: margin between the left edge of the game screen and each choice box (x axis)
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
@@ -1160,7 +1162,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: unknown
+##### Choice boxes: unknown
 
 - **Length:** 2 bytes
 - **Type of value:** signed short
@@ -1170,28 +1172,28 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: image with option not chosen
+##### Choice boxes: image with option not chosen
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the name of the .mg2 file that contains the choice box, but it has not been selected by the user previously. The game will consider the first null byte to be the end of the string.
 
 
-#### Choice boxes: image with option not chosen (hovered)
+##### Choice boxes: image with option not chosen (hovered)
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the same as with [Choice boxes: image with option not chosen](#choice-boxes-image-with-option-not-chosen), but when the mouse is hovering the choice box.
 
 
-#### Choice boxes: image with option already chosen
+##### Choice boxes: image with option already chosen
 
 - **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the same as with [Choice boxes: image with option not chosen](#choice-boxes-image-with-option-not-chosen), but when the user has already chosen that option in a previous walkthrough.
 
 
-#### Choice boxes: image with option already chosen (hovered)
+##### Choice boxes: image with option already chosen (hovered)
 
 - **Length:** 260 bytes
 - **Type of value:** string
@@ -1201,209 +1203,209 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ***
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 4 bytes
 
 
-#### Choice boxes: unused
-
-- **Length:** 4 bytes
-- **Type of value:** signed int
-- **Purpose**: not used at any point in time, probably created for future games that might use it.
-
-
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+##### Bytes to skip
 
 - **Length:** 40 bytes
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 4 bytes
 
 
-#### Choice boxes: unused
-
-- **Length:** 4 bytes
-- **Type of value:** signed int
-- **Purpose**: not used at any point in time, probably created for future games that might use it.
-
-
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Choice boxes: unused
+
+- **Length:** 4 bytes
+- **Type of value:** signed int
+- **Purpose**: not used at any point in time, probably created for future games that might use it.
+
+
+##### Bytes to skip
 
 - **Length:** 40 bytes
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 16 bytes
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 40 bytes
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip
+##### Bytes to skip
 
 - **Length:** 12 bytes
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Choice boxes: unused
+##### Choice boxes: unused
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
 - **Purpose**: not used at any point in time, probably created for future games that might use it.
 
 
-#### Bytes to skip (until the end of the section)
+##### Bytes to skip (until the end of the section)
 
 - **Length:** 25952 bytes (or the remaining bytes needed to fill the size of the 3rd section, as indicated in [File structure](#file-structure).
