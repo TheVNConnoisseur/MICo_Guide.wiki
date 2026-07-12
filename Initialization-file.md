@@ -7,10 +7,10 @@ Initialize the game system, allowing the developer to modify generic parameters 
 
 ## What engine revisions have it?
 
-| Version number | File present |
+| Version number | Name of file |
 | :---: | :---: |
-| 1 | :x: |
-| 2 | :white_check_mark: |
+| 1 | system.ini |
+| 2 | system.dat |
 
 
 # File structure
