@@ -55,12 +55,12 @@ DebugON=1
 ```
 **3.** To get the value for `DebugKey`, one must retread the steps indicated in the decompilation above. To make it more easy to understand, we will use these values as an example:
 
-- [**DAT key**](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key): `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`
-- [**SDT encrypted key**](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-encrypted-key): `93 14 C4 D2 03 03 73 41`
-- [**SDT key shuffler byte**](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-key-shuffler-byte): `00`
+- [**DAT key**](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#dat-key): `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`
+- [**SDT encrypted key**](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-encrypted-key): `93 14 C4 D2 03 03 73 41`
+- [**SDT key shuffler byte**](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-key-shuffler-byte): `00`
 
 
-**3.1.** Calculate the string lengths of [SDT encrypted key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#sdt-encrypted-key) and [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key):
+**3.1.** Calculate the string lengths of [SDT encrypted key](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-encrypted-key) and [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#dat-key):
 
 - DAT key length: 46 bytes
 - SDT key length: 8 bytes
@@ -120,7 +120,7 @@ It is worth noting, that, albeit not all games have been confirmed, but it seems
 
 # Ways to access the debug features
 
-The game features a plethora of tools to work with in-game, which can be accessed by clicking the game's icon in the title window. As per mentioned in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#game-locale-is-english) page, the debug menus have not an English variant.
+The game features a plethora of tools to work with in-game, which can be accessed by clicking the game's icon in the title window. As per mentioned in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#game-locale-is-english) page, the debug menus have not an English variant.
 
 ![](https://github.com/user-attachments/assets/1011d6b7-3f57-40a1-b91e-2c32ff4def31)
 
@@ -356,7 +356,7 @@ All of them are created and managed the same way, each type of flag and slot has
 ## DebugList_Example_0001=1453:EntryName1        ## Each entry needs to have the ID that the game will keep track off, and separated with an ":", the name of said entry that will show up in the debugger
 ## DebugList_Example_0002=0075:EntryName2
 ```
-In this case, the key `DebugList_Example_Kazu` indicates the number of variables to keep track (__kazu__ means number in Japanese). It is important that this value is never higher than the amount set in system.dat for that specific type of [flag](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) or [slot](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#slots).
+In this case, the key `DebugList_Example_Kazu` indicates the number of variables to keep track (__kazu__ means number in Japanese). It is important that this value is never higher than the amount set in system.dat for that specific type of [flag](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#flags) or [slot](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#slots).
 After that, we need to create **at most** the amount of variables specified before to keep track by creating one key per variable the following way: `DebugList_Example_XXXX`, `XXXX` being an incremental value starting from `0001`.
 
 The value for said key is the following: `ID of variable to keep track:Name that will show up in debug window`. The idea is that first goes the ID of that variable, and what follows is the name of said variable inside its corresponding debug window.
@@ -469,7 +469,7 @@ Copies to the clipboard the currently loaded message, and where in the currently
 
 ## `Flags` monitor window
 
-Opens a window where the user can keep track of any arbitrary [`flag`](#flags-and-slots) (and change its value), as long as it was created during the bootup process. It is very important that none of the searched indexes is equal or lower than the values specified in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#flags) file.
+Opens a window where the user can keep track of any arbitrary [`flag`](#flags-and-slots) (and change its value), as long as it was created during the bootup process. It is very important that none of the searched indexes is equal or lower than the values specified in the [system.dat](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#flags) file.
 
 It also lets the user know at what `Seen` the game is currently at.
 
