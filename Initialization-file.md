@@ -85,6 +85,82 @@ for ( i = 0; i < 48; ++i )
 strcpy_s(WindowName, 0x64u, Game_Title);
 ```
 
+### Catalog number length
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose**: indicates the length of the catalog number string.
+
+
+### Catalog number
+
+- **Length:** [Catalog number length](#catalog-number-length) bytes
+- **Type of value:** string
+- **Purpose**: it does not seem to be used, but its value is the official's catalog number for that product (if it's the digital version that also gets included, like they do in the game's executable name).
+
+
+***
+
+
+### Window title length
+
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose**: indicates the length of the window title string.
+
+
+### Window title
+
+- **Length:** [Window title length](#window-title-length) bytes
+- **Type of value:** string
+- **Purpose**: the title for the game's window.
+
+
+***
+
+
+### Game resolution
+
+- **Length:** [Window title length](#window-title-length) bytes
+- **Type of value:** unsigned byte
+- **Purpose**: the title for the game's window.
+
+| Value  | Resolution |
+| :---: | :---: |
+| 1  | 800x600 |
+| 2  | 1024x768 |
+| Anything else  | 640x480 |
+
+
+***
+
+
+### Number of voice channels
+
+- **Length:** 1 byte
+- **Type of value:** unsigned byte
+- **Purpose**: probably a value used for an unavailable debug mode. The idea is to allow the developer from a [toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/create-toolbars) to activate and deactivate specific sound channels. From the get-go, the BGM and SE channels are already typed out, but for the channels specific to each characters need the names of said characters to create the labels for those buttons.
+
+
+### Voice channels (character names)
+
+- **Length:** [`Number of voice channels`](#voice-channels-character-names) - 48 * 48 bytes = 144 bytes
+- **Type of value:** string
+- **Purpose**: each of the character name for each voice channel. Even though the previous variable does state how many bytes one should read, that never happens, and the game assumes that the 3 slots are occupied. The names are interleaved between themselves.
+
+For example, if we have this array (**the remaining bytes that follow are all 0x00**):
+```
+83 83 00 4A 4A 00 83 83 00 60 60 00 83 83 00 85 85 00 83 83 00 41 41 00
+```
+So, in this case, each of the character names would be:
+
+**- 1st character:** `83 4A 83 60 83 85 83 41` which equals to [**カチュア**](https://vndb.org/c37905).
+
+**- 2nd character:** `83 4A 83 60 83 85 83 41` which equals to [**カチュア**](https://vndb.org/c37905).
+
+**- 3rd character:** `00 00 00 00 00 00 00 00` which equals to an **empty** string.
+
+
 
 # Version 2
 
