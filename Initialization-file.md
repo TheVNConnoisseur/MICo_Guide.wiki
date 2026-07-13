@@ -9,7 +9,7 @@ Initialize the game system, allowing the developer to modify generic parameters 
 
 | Version number | Name of file | Comments |
 | :---: | :---: | :---: |
-| 1 | system.ini | - |
+| 1 | system.ini | Introduced in [Princess Knight☆Catue -Ochita Ryuuki Hime-](https://vndb.org/v5067) |
 | 2 | system.dat | system.ini is also present, but is unused |
 
 
