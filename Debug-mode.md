@@ -2,7 +2,7 @@
 
 ## Purpose of this feature
 
-Help the developers debug any possible in-game, and have an exact idea of what function calls the game is using and with what parameters.
+Help the developers debug any possible issue in-game, and have an exact idea of what function calls the game is using and with what parameters.
 
 
 ## What engine revisions have it?
