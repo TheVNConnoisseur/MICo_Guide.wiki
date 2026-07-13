@@ -19,7 +19,71 @@ Initialize the game system, allowing the developer to modify generic parameters 
 
 The file is structured in 4 main parts, according to the following IDA decompilation:
 
-
+**_ReadSystemIniFile_**
+```
+LengthFirstEncryptedString = 0;
+PendingPreviousBytesToRead_LengthFirstString = 4;// indicate that the game wants to read the first 4 bytes of the file
+do
+{
+  --PendingPreviousBytesToRead_LengthFirstString;
+  LengthFirstEncryptedString = fgetc(Stream) + 10 * LengthFirstEncryptedString - 48;
+}
+while ( PendingPreviousBytesToRead_LengthFirstString );
+if ( LengthFirstEncryptedString > 0 )
+{
+  do
+    CatalogNumber[PendingPreviousBytesToRead_LengthFirstString++] = fgetc(Stream) ^ 0xD1;
+  while ( PendingPreviousBytesToRead_LengthFirstString < LengthFirstEncryptedString );
+}
+LengthSecondEncryptedString = 0;
+CatalogNumber[PendingPreviousBytesToRead_LengthFirstString] = 0;
+PendingPreviousBytesToRead_LengthSecondString = 4;
+do
+{
+  --PendingPreviousBytesToRead_LengthSecondString;
+  LengthSecondEncryptedString = fgetc(Stream) + 10 * LengthSecondEncryptedString - 48;
+}
+while ( PendingPreviousBytesToRead_LengthSecondString );
+if ( LengthSecondEncryptedString > 0 )
+{
+  do
+    Game_Title[PendingPreviousBytesToRead_LengthSecondString++] = fgetc(Stream) ^ 0xD1;
+  while ( PendingPreviousBytesToRead_LengthSecondString < LengthSecondEncryptedString );
+}
+v10 = Stream;
+Game_Title[PendingPreviousBytesToRead_LengthSecondString] = 0;
+GameResolution = fgetc(v10);
+if ( GameResolution )
+{
+  if ( GameResolution == 1 )
+  {
+    Game_Width_1 = 800;
+    Game_Height_1 = 600;
+  }
+  else if ( GameResolution == 2 )
+  {
+    Game_Width_1 = 1024;
+    Game_Height_1 = 768;
+  }
+}
+else
+{
+  Game_Width_1 = 640;
+  Game_Height_1 = 480;
+}
+Game_Width = Game_Width_1;
+Game_Height = Game_Height_1;
+NumberOfVoiceChannels = fgetc(Stream) - 48;
+for ( i = 0; i < 48; ++i )
+{
+  FirstVoiceCharacterName[i] = fgetc(Stream);
+  v8 = fgetc(Stream);
+  v9 = Stream;
+  SecondVoiceCharacterName[i] = v8;
+  ThirdVoiceCharacterName[i] = fgetc(v9);
+}
+strcpy_s(WindowName, 0x64u, Game_Title);
+```
 
 
 # Version 2
