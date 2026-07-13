@@ -89,7 +89,25 @@ strcpy_s(WindowName, 0x64u, Game_Title);
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: indicates the length of the catalog number string.
+- **Purpose**: indicates the length of the catalog number string. To obtain the actual value, one can take two approaches.
+
+Let's use the value `30 30 31 32` as an example:
+
+#### Method 1
+
+Convert the value to an ASCII string.
+
+`30 30 31 32` becomes 0012. If we trim the initial zeros, we get **12**.
+
+#### Method 2
+
+Do the following operation 4 times, and making sure that **`LengthFirstEncryptedString` and `IterationNumber` are 0 during the first iteration**:
+
+`LengthFirstEncryptedString = CatalogNumberLength[IterationNumber] + 10 * LengthFirstEncryptedString - 48`
+
+Also, **after each iteration, remember to increase by 1 the value of `IterationNumber`**.
+
+After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 
 ### Catalog number
@@ -106,7 +124,7 @@ strcpy_s(WindowName, 0x64u, Game_Title);
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: indicates the length of the window title string.
+- **Purpose**: indicates the length of the window title string. To calculate its exact value, one must follow the steps specified in the [catalog number length](#catalog-number-length) section.
 
 
 ### Window title
