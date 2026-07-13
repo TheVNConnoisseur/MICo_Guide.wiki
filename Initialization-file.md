@@ -13,6 +13,15 @@ Initialize the game system, allowing the developer to modify generic parameters 
 | 2 | system.dat | system.ini is also present, but is unused |
 
 
+# Version 1
+
+## File structure
+
+The file is structured in 4 main parts, according to the following IDA decompilation:
+
+
+
+
 # Version 2
 
 ## File structure
