@@ -114,7 +114,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 - **Length:** [Catalog number length](#catalog-number-length) bytes
 - **Type of value:** string
-- **Purpose**: it does not seem to be used, but its value is the official's catalog number for that product (if it's the digital version that also gets included, like they do in the game's executable name).
+- **Purpose**: it does not seem to be used, but its value is the official's catalog number for that product (if it's the digital version that also gets included, like they do in the game's executable name). To decode each of the bytes successfully, **one must XOR each byte by `0xD1`**.
 
 
 ***
@@ -131,7 +131,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 - **Length:** [Window title length](#window-title-length) bytes
 - **Type of value:** string
-- **Purpose**: the title for the game's window.
+- **Purpose**: the title for the game's window. To decode each of the bytes successfully, **one must XOR each byte by `0xD1`**.
 
 
 ***
