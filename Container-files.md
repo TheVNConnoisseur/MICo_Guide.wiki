@@ -13,6 +13,25 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 | 2 | .dat | :white_check_mark: |
 
 
+# ODN files
+
+## File structure (TO BE DONE)
+
+TO BE DONE
+
+## How the engine extracts each file?
+
+**1.** For each .odn file, it will XOR all of its bytes following this little loop:
+
+_**DecryptData02Data03ODN**_
+```
+DataODN_CurrentOffset = 0;
+for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
+  *((_BYTE *)DataODN_Buffer + DataODN_CurrentOffset++) = i ^ DataODN_Buffer[DataODN_CurrentOffset];
+```
+
+**2.** 
+
 # DAT files
 
 ## File structure
