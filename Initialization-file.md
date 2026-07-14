@@ -141,7 +141,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 - **Length:** [Window title length](#window-title-length) bytes
 - **Type of value:** unsigned byte
-- **Purpose**: the title for the game's window.
+- **Purpose**: the size of the game's window. Sadly due to how the engine assigns memory to each process, modifying said value causes adverse situations.
 
 | Value  | Resolution |
 | :---: | :---: |
