@@ -52,9 +52,7 @@ The game will act depending on the type of files stored in said container, which
 | data04.odn, data05.odn | Audios |
 
 
-### Script containers
-
-**1.** On these containers, since they are encrypted, it will XOR all of its bytes following this little loop:
+**1.** On containers **that include scripts**, since they are encrypted, it will XOR all of its bytes following this little loop:
 
 _**DecryptData02Data03ODN**_
 ```
