@@ -15,9 +15,31 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 # ODN files
 
-## File structure (TO BE DONE)
+## File structure
 
-TO BE DONE
+### Entries
+
+- **Length:** `NumberofEntries` * (8 + 8) bytes
+- **Type of value:** -
+- **Purpose:** includes the list of names for each file, alongside their respective offsets. The amount of entries is not stated anywhere, so the latest entry must always follow a specific pattern.
+
+#### Entry name
+
+- **Length:** 8 bytes
+- **Type of value:** string
+- **Purpose:** includes the name of the file.
+
+#### Entry offset
+
+- **Length:** 8 bytes
+- **Type of value:** string
+- **Purpose:** indicates the position where the actual data for said file starts, assuming that the first byte is the [start of the area where the data of all entries is located](#entry-offset).
+
+### Entries raw data
+
+- **Length:** -
+- **Type of value:** signed bytes
+- **Purpose:** hold the actual data for each entry, in the order where they are stated in the [index](#entries).
 
 ## How the engine extracts each file?
 
