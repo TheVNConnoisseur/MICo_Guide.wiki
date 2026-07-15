@@ -21,6 +21,15 @@ TO BE DONE
 
 ## How the engine extracts each file?
 
+The game will act depending on the type of files stored in said container, which the game assumes based on the container's name:
+
+| Name | Type of files |
+| :---: | :---: | :---: |
+| data00.odn, data01.odn, data07.odn, data08.odn | Images |
+| data02.odn, data03.odn, data06.odn | Scripts |
+| data04.odn, data05.odn | Audios |
+
+
 **1.** For each .odn file, it will XOR all of its bytes following this little loop:
 
 _**DecryptData02Data03ODN**_
