@@ -63,7 +63,27 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
   *((_BYTE *)DataODN_Buffer + DataODN_CurrentOffset++) = i ^ DataODN_Buffer[DataODN_CurrentOffset];
 ```
 
-**2.** 
+**2.** When loading any function that requires reading any of these files, the game will already say which entry number to load. Thus, the game will jump onto the correct line that holds the [offset](#entry-offset) of said entry.
+
+```
+Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x30;
+  if ( Entry_Metadata1 >= 0x31 )
+    Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x57;
+```
+
+**3.** Following the code from the previous section, the current byte of said offset gets converted from an ASCII character to a byte that can be interpreted by assembly code, hence why we **deduct `0x30` from the given byte**. In case the value is still **equal or higher than 0x31**, which in ASCII is the number 1, the operation gets repeated but **deducing `0x57` from the given byte**; this will only happen with characters that were not initially numbers.
+
+Once that's done, **repeat the same process for the remaining 7 bytes** of the offset.
+
+**4.** To obtain the file size of the current entry, it needs to check the offset of the following entry. For that, the game will first jump onto the next entry offset, by skipping 16 bytes from the previous' entry offset. Once there, it will **repeat the exact same process detailed in step 3**.
+
+After finally obtaining said offset, the actual file size of the desired file will be obtained like so:
+
+`EntrySize = NextEntry_Offset - DesiredEntry_Offset`
+
+**5.** Once obtained the entry's size, it needs to know where the [actual data for each entry](#entries-raw-data) starts. To do that, it keeps repeating the same process indicated in step 4, but once it sees an **entry that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`) , it will assume that the end of the index has been reached**.
+
+While only the offset is required to be this way, sometimes the developers also put those same bytes inside the [entry's name](#entry-name).
 
 # DAT files
 
