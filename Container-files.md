@@ -85,6 +85,15 @@ While only the offset is required to be this way, sometimes the developers also 
 
 # DAT files
 
+## History
+
+| Version | Initial game |
+| :---: | :---: |
+| 1 | [Kangokujou -Ingyaku no Shihai-](https://vndb.org/v20364) |
+| 2 | - |
+| 3 | [Bitch Switch ☆ Revolution -Houkago Gyaru Bitch Sakusei Playlist-](https://vndb.org/v59025) |
+
+
 ## File structure
 
 The game acts differently depending on the header of the .dat file, which indicates that games can support both revisions of the .dat container, if they came out when the second revision was out.
