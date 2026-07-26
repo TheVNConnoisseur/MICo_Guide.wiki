@@ -110,7 +110,7 @@ So, the resulting SDT key is `65 14 C4 D2 03 03 73 13`.
 
 ***
 
-You will know when the key is the correct one when **the game's title window includes information about the current .sdt file is being used**, assuming that DebugON is set to 1.
+You will know when the key is the correct one when **the game's title window includes information about the current .sdt file that is being used**, assuming that DebugON is set to 1.
 
 ![](https://github.com/user-attachments/assets/0f23bed7-c1fb-4704-b3f2-6efc830f9fac)
 
