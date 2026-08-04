@@ -33,7 +33,7 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 - **Length:** 8 bytes
 - **Type of value:** string
-- **Purpose:** indicates the position where the actual data for said file starts, assuming that the first byte is the [start of the area where the data of all entries is located](#entry-offset).
+- **Purpose:** indicates the position where the actual data for said file starts, assuming that the first byte is the [start of the area where the data of all entries is located](#entries-raw-data).
 
 ### Entries raw data
 
