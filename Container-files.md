@@ -143,11 +143,11 @@ The game acts differently depending on the header of the .dat file, which indica
 
 ### Version 2
 
-#### Empty bytes
+#### Encrypted container version
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose:** indicates that this is a version 2 .dat file. It must be always 0, otherwise the game will think that it's a version 1 kind of file.
+- **Purpose:** indicates the version of the encryption used. For being the 1st iteration of an encrypted .dat file, the value here must be a 0.
 
 
 ***
@@ -208,7 +208,7 @@ What follows is basically _ad verbatim_ the [version 1](#version-1).
 
 ### Version 2
 
-**1.** First, the game will check if it contains an [empty first int](#empty-bytes), signifying that it is a version 2 .dat container. If those are not present, the game will fallback to the [first version](#version-1-1) procedure (unless the game was released before that this revision was used).
+**1.** First, the game will check if it's an [encrypted container](#encrypted-container-version) and if so, check if the value given here is a 0. If the value is not a 0, the game will check the other possible revisions before defaulting back to an [unencrypted file analysis](#version-1-1l).
 
 **2.** Now, the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
 
