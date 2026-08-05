@@ -43,7 +43,7 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 ## How the engine extracts each file?
 
-The game will act depending on the type of files stored in said container, which the game assumes based on the container's name:
+The game will act depending on the type of files stored in said container, which the game assumes based on the container's name. While there's no consensus between all of the games, one of the most common combinations would be this one:
 
 | Name | Type of files |
 | :---: | :---: |
