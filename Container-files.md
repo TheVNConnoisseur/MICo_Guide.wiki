@@ -90,7 +90,7 @@ While only the offset is required to be this way, sometimes the developers also 
 | Version | Initial game |
 | :---: | :---: |
 | 1 | [Kangokujou -Ingyaku no Shihai-](https://vndb.org/v20364) |
-| 2 | - |
+| 2 | [Masou no Ka no Snow White: Snow White and the Seven Emotions](https://vndb.org/v54503) |
 | 3 | [Bitch Switch ☆ Revolution -Houkago Gyaru Bitch Sakusei Playlist-](https://vndb.org/v59025) |
 
 
