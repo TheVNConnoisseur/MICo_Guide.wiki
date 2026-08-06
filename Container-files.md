@@ -96,7 +96,7 @@ While only the offset is required to be this way, sometimes the developers also 
 
 ## File structure
 
-The game acts differently depending on the header of the .dat file, which indicates that games can support both revisions of the .dat container, if they came out when the second revision was out.
+The game acts differently depending on the header of the .dat file, which can indicate how many revisions of the .dat format the game supports.
 
 ### Version 1
 
