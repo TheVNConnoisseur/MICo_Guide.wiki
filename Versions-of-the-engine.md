@@ -4,8 +4,8 @@ At the date of writing this page, there have been 2 main revisions of the engine
 
 | Version number | [Containers](/TheVNConnoisseur/MICo_Guide/wiki/Container-files) | Images | Scripts
 | :---: | :---: | :---: | :---: |
-| 1 | .odn | No extension | Raw text
-| 2 | .dat | .mg2 and .mal | Encrypted
+| 1 | .odn | No extension | Raw text |
+| 2 | .dat | .mg2 and .mal | Compiled |
 
 
 ## Version 1
