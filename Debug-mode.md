@@ -170,7 +170,7 @@ All the logging for what happens in-game, which will be done to a file called `M
 
 ##### MICoLog
 
-This allows the activation of the debug mode, if said value is what the game expects based on the parameters given in the system.dat file.
+This controls the status of the logging of the game session onto a file.
 
 | Value | Outcome |
 | :---: | :---: |
