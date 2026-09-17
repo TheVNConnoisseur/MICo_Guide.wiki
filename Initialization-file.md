@@ -162,7 +162,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 ### Voice channels (character names)
 
-- **Length:** [`Number of voice channels`](#voice-channels-character-names) - 48 * 48 bytes = 144 bytes
+- **Length:** 145 bytes
 - **Type of value:** string
 - **Purpose**: each of the character name for each voice channel. Even though the previous variable does state how many bytes one should read, that never happens, and the game assumes that the 3 slots are occupied. The names are interleaved between themselves.
 
