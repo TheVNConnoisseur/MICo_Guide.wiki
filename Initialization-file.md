@@ -157,7 +157,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 - **Length:** 1 byte
 - **Type of value:** unsigned byte
-- **Purpose**: probably a value used for an unavailable debug mode. The idea is to allow the developer from a [toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/create-toolbars) to activate and deactivate specific sound channels. From the get-go, the BGM and SE channels are already typed out, but for the channels specific to each characters need the names of said characters to create the labels for those buttons.
+- **Purpose**: probably a value used for an unavailable debug mode. The idea is to allow the developer from a [toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/create-toolbars) to activate and deactivate specific sound channels. From the get-go, the BGM and SE channels are already typed out, but for the channels specific to each characters need the names of said characters to create the labels for those buttons. To calculate its exact value, one must follow the steps specified in the [catalog number length](#catalog-number-length) section.
 
 
 ### Voice channels (character names)
