@@ -114,7 +114,7 @@ After doing the 4 loops, `30 30 31 32` becomes the number **12**.
 
 - **Length:** [Catalog number length](#catalog-number-length) bytes
 - **Type of value:** string
-- **Purpose**: it does not seem to be used, but its value is the official's catalog number for that product (if it's the digital version that also gets included, like they do in the game's executable name). To decode each of the bytes successfully, **one must XOR each byte by `0xD1`**.
+- **Purpose**: it does not seem to be used, but its value is the official's catalog number for that product (if it's the digital version that also gets included, like they do in the game's executable name). To decode each of the bytes successfully, **one must XOR each byte by `0xD1`**. From what it seems, it's not exactly the catalog number but rather, the executable's name. That can be inferred based on what the earlier games did with this variable.
 
 
 ***
