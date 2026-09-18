@@ -385,7 +385,7 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
-- **Purpose**: indicates the biggest ID for any obj that will be accepted on boot. This seems to be used because some images, like the one used to change the game from windowed to fullscreen mode can have value higher than the one accepted here, but at no point this image gets loaded on boot.
+- **Purpose**: indicates the biggest ID for any obj that will be accepted on boot. This seems to be used because some images, like the one used to change the game from windowed to fullscreen mode can have a value higher than the one accepted here, but at no point this image gets loaded on boot.
 
 
 ***
