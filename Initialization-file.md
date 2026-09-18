@@ -265,11 +265,11 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 - **Purpose**: indicates the width of the game's window.
 
 
-#### Window length
+#### Window height
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: indicates the length of the game's window.
+- **Purpose**: indicates the height of the game's window.
 
 
 #### Bytes to skip
