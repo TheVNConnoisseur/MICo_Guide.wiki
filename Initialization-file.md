@@ -508,8 +508,8 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ##### Activate full screen mode ``Seen`` number
 
-- **Length:** 2 bytes
-- **Type of value:** unsigned short
+- **Length:** 4 bytes
+- **Type of value:** unsigned int
 - **Purpose**: the explanation from [Close game ``Seen`` number](#close-game-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be full screen (when pressing the SCREEN button).
 
 
@@ -522,8 +522,8 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 
 ##### Activate windowed screen mode ``Seen`` number
 
-- **Length:** 2 bytes
-- **Type of value:** unsigned short
+- **Length:** 4 bytes
+- **Type of value:** unsigned int
 - **Purpose**: the explanation from [Activate full screen mode ``Seen`` number](#activate-full-screen-mode-seen-number) applies here too, but here it's for the game knowing what to do when the user decides to make the game be in a window (when pressing the SCREEN button).
 
 
