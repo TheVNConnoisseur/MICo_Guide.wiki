@@ -741,7 +741,7 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 - **Type of value:** unsigned short
 - **Purpose**: following the explanation from [RECT order: surface for the image](#rect-order-surface-for-the-image), but in this case applied to the current message text.
 
-##### RECT order: message text
+##### RECT order: character name text
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
