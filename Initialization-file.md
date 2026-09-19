@@ -753,20 +753,20 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 
 #### Choice box
 
-These boxes are the ones included inside the game for selecting a choice, or a different story branch to put in other words.
+These boxes are the ones included inside the game for selecting a choice, or a different story branch to put in other words. For the most part, it is better to leave these values untouched.
 
 ##### Choice box - First `obj` ID
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: the game needs to know what is going to be the `obj` ID assigned for the first Choice box (the first option the user sees), mostly for the functions that deal with it.
+- **Purpose**: the game needs to know what is going to be the `obj` ID assigned for all of the choice boxes, so it needs to know the first slot number.
 
 
 ##### Choice box - Last `obj` ID
 
 - **Length:** 2 bytes
 - **Type of value:** unsigned short
-- **Purpose**: like with [Choice box - First `obj` ID](#choice-box---first-obj-id), but in this case for the last `obj` ID (the last option the user sees). It seems to be that the game only allows for two Choice boxes at the same time, so this would represent the second branching path the user can be offered at the same time.
+- **Purpose**: like with [Choice box - First `obj` ID](#choice-box---first-obj-id), but in this case for the last `obj` ID. This lets the game know how many slots in total needs to assign for the choice boxes, since this determines the last ID reserved for choice boxes.
 
 
 ***
