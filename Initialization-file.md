@@ -688,8 +688,8 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 
 #### Unused
 
-- **Length:** 1 byte
-- **Type of value:** signed byte
+- **Length:** 2 bytes
+- **Type of value:** signed bytes
 - **Purpose**: none, it only gets copied onto the main save file when closing the game.
 
 
