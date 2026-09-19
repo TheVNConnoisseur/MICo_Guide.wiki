@@ -753,7 +753,7 @@ The game does allow to create a [RECT](learn.microsoft.com/en-us/windows/win32/a
 
 #### Choice box
 
-These boxes are the ones included inside the game for selecting a choice, or a different story branch to put in other words. For the most part, it is better to leave these values untouched.
+These boxes are the ones included inside the game for selecting a choice, or a different story branch to put in other words (each choice box has 4 `obj` assigned to them).
 
 ##### Choice box - First `obj` ID
 
