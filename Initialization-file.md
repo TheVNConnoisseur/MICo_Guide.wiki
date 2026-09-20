@@ -1362,12 +1362,16 @@ As any visual novel should do, there are branching paths in the plot. So each op
 
 ##### Choice boxes: image with option already chosen (hovered)
 
-- **Length:** 262 bytes
+- **Length:** 260 bytes
 - **Type of value:** string
 - **Purpose**: the same as with [Choice boxes: image with option already chosen](#choice-boxes-image-with-option-already-chosen), but when the mouse is hovering the choice box.
 
 
 ***
+
+#### Bytes to skip
+
+- **Length:** 2 bytes
 
 
 ##### Choice boxes: unused
