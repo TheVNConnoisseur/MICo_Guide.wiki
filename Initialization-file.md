@@ -1209,7 +1209,7 @@ As any visual novel should do, there are branching paths in the plot. So each op
 ##### Choice boxes: font ID
 
 - **Length:** 2 bytes
-- **Type of value:** signed short
+- **Type of value:** unsigned short
 - **Purpose**: following the explanation given in [Fonts](#fonts), this indicates what font type to use for the choice boxes.
 
 
