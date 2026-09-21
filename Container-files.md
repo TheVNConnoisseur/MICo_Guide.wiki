@@ -79,7 +79,7 @@ After finally obtaining said offset, the actual file size of the desired file wi
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
-**5.** Once obtained the entry's size, it needs to know where the [actual data for each entry](#entries-raw-data) starts. To do that, it keeps repeating the same process indicated in step 4, but once it sees an **entry that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`) , it will assume that the end of the index has been reached**.
+**5.** Once obtained the entry's size, it needs to know where the [actual data for each entry](#entries-raw-data) starts. Depending on how what was the offset of the first entry, there are two ways to know the end of the index. If the **offset of the 1st entry is not `00000000`**, said offset will be delimiter of the index. **In case the offset of the 1st entry is `00000000`**, it will keep repeating the same process indicated in step 4, but once it sees an entry that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`) , it will assume that the end of the index has been reached.
 
 While only the offset is required to be this way, sometimes the developers also put those same bytes inside the [entry's name](#entry-name).
 
