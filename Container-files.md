@@ -15,6 +15,22 @@ Protect and encrypt the assets, to ensure that those cannot be tampered with.
 
 # ODN files
 
+Sadly, due to the spaghetti code mess IDA generates when analyzing the latest game that features this format, it is safe to assume that there might be edge cases not taken into consideration here. Knowing that, it is better to analyze each possible type of ODN file, because some of them have their own special quirks to them. To make it easier to distinguish most of these differences, here is a table that puts every file in comparison:
+
+| Path | Type of files | Encrypted | Differences with standard index structure |
+| :---: | :---: | :---: | :---: |
+| data00.odn | Images (Without alpha layer) | :x: | - |
+| data01.odn| Images (With alpha layer) | :x: | Offset is relative to entire ODN |
+| data02.odn | Scripts (System configuration) | :white_check_mark: | - |
+| data03.odn | Scripts (In-game story) | :white_check_mark: | - |
+| data04.odn | Audios (SE) | :x: | Offset is relative to entire ODN |
+| data05.odn | Audios (BGM) | :x: | Offset is relative to entire ODN |
+| data06.odn | Scripts (Menus) | :white_check_mark: | - |
+| data07.odn | Images (Mask) | :x: | - |
+| data08.odn | Images (Character names in dialog window) | :x: | Offset is relative to entire ODN |
+| snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is relative to entire ODN |
+| snd/`{last ODN file}` | Videos | :x: | :grey_question:  |
+
 ## File structure
 
 ### Entries
