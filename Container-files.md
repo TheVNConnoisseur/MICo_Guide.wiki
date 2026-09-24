@@ -29,7 +29,7 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | data07.odn | Images (Mask) | :x: | - |
 | data08.odn | Images (Character names in dialog window) | :x: | Offset is relative to entire ODN |
 | snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is relative to entire ODN |
-| snd/`{last ODN file}` | Videos | :x: | :grey_question:  |
+| snd/`{last ODN file}` | Videos | :x: | :grey_question: |
 
 It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG files, those simply have their extension changed to `odn`, probably to confuse modders.
 
