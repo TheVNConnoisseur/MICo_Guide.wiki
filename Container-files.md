@@ -31,6 +31,8 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is relative to entire ODN |
 | snd/`{last ODN file}` | Videos | :x: | :grey_question:  |
 
+It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG files, those simply have their extension changed to `odn`, probably to confuse modders.
+
 ## File structure
 
 ### Entries
