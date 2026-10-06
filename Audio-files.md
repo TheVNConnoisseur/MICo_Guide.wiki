@@ -1,0 +1,68 @@
+# Main characteristics
+
+## Version 1
+
+| | Specifications | Hardcoded | Notes |
+| :---: | :---: | :---: | :---: |
+| **Container** | OGG Vorbis | :white_check_mark: | - |
+| **Bits per sample** | 16 | :white_check_mark: | - |
+| **Sample rate** | 44.1 KHz | :white_check_mark: | It is possible that some games might use a different sample rate. |
+| **Number of channels** | 1 | :white_check_mark: | - |
+| **Encoder** | [aoTuV Beta5.7](https://ao-yumi.github.io/aotuv_web/) | - | - |
+| **Decoder** | Main game executable function | - | - |
+
+## Version 2
+
+| | Specifications | Hardcoded | Notes |
+| :---: | :---: | :---: | :---: |
+| **Container** | OGG Vorbis | :x: | The DLL used also supports WAV files. |
+| **Bits per sample** | 16 | :white_check_mark: | - |
+| **Sample rate** | 44.1 KHz | :x: | - |
+| **Number of channels** | 1-2 | :white_check_mark: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
+| **Encoder** | External DLL | - | - |
+
+# Decoding process
+
+## Version 1
+
+Once finished the [process of obtaining the file](/TheVNConnoisseur/MICo_Guide/wiki/Container-files#container-with-audio-files-1) inside the ODN file, the same function will contain a function to decode the OGG file itself.
+To do that, it will create a [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) to create the PCM stream:
+
+**PlayVoice_SNDDataXX**
+```c
+waveFormat[0] = 0x10001;                      // this and what comes below is for WAVEFORMATEX, wFormatTag=1 (PCM) in low word, nChannels=1 (mono) in high word
+blockAlignAndBitDepth = 0x100002;             // nBlockAlign=2 (16-bit mono) in low word, wBitsPerSample=16 in high word
+v26 = 0;
+v28 = 0;
+v29 = 0;
+v30 = 0;
+v31 = 0;
+pWaveFormat = waveFormat;
+waveFormat[1] = 44100;                        // nSamplesPerSec
+avgBytesPerSec = 88200;                       // nAvgBytesPerSec = 44100 * 2
+cbSize = 18;
+bufferDesc[0] = 36;                           // dwSize = sizeof(DSBUFFERDESC). this and what comes below is basically for building DSBUFFERDESC on the stack
+bufferDesc[1] = 98760;                        // dwFlags (DSBCAPS flags)
+dsbufferSize = pcmByteLength + 16;            // dwBufferBytes = decoded PCM size + header slack for DirectSound
+```
+
+## Version 2
+
+For this engine, the game uses a custom DLL called Ayame, version 6. Apparently it seems to be used with game from other companies, but no information about it has surfaced. The DLL itself is pretty complex, and it handles everything needed for audio playback.
+In this case, if it detects the file not being a WAVE file, it will try to load it as an OGG one, and if successful, it will try to create the following [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) to create the PCM stream:
+
+**COggFileReader::ParseOgg**
+```c
+  *(_WORD *)(WAVEFORMATEX_struct + 8) = 1;      // wFormatTag (the actual struct starts at 0x08)
+  *(_WORD *)(WAVEFORMATEX_struct + 10) = *(_WORD *)(v4 + 4);// nChannels
+  v5 *= 2;
+  *(_DWORD *)(WAVEFORMATEX_struct + 12) = *(_DWORD *)(v4 + 8);// nSamplesPerSec
+  v6 = v5 * *(_DWORD *)(v4 + 8);
+  *(_WORD *)(WAVEFORMATEX_struct + 20) = v5;    // nBlockAlign
+  *(_DWORD *)(WAVEFORMATEX_struct + 16) = v6;   // nAvgBytesPerSec
+  *(_WORD *)(WAVEFORMATEX_struct + 22) = 16;    // wBitsPerSample
+```
+
+While the resulting struct is more confusing than the one shown in the first version of the engine, what matters from here is that it only hardcodes the *bits per sample* rate, the rest is inferred from the sound file.
+
+To close of this, in order to load the DLL it has to store it somewhere. First, it will try to load it in the **game's directory root**. If that fails, it will copy it from the game's executable resources (you can obtain the DLL through any tool like [Resource Hacker](https://www.angusj.com/resourcehacker/)) and try to save it *temporarily* in the %TEMP% folder (which is what happens) or if that path is locked, inside game's root path.
