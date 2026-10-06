@@ -34,29 +34,55 @@ It is worth mention that inside the `snd` folder, there are some ODN files that 
 
 ## File structure
 
-### Entries
+In order to avoid cluttering the page with duplicated information, for the edge cases, only the differences with the [standard](#standard) index will be mentioned.
 
-- **Length:** `NumberofEntries` * (8 + 8) bytes
+### Standard
+
+#### Entries
+
+- **Length:** `Number of Entries` * ([`Entry name`](#entry-name) + [`Entry offset`](#entry-offset)) bytes
 - **Type of value:** -
-- **Purpose:** includes the list of names for each file, alongside their respective offsets. The amount of entries is not stated anywhere, so the latest entry must always follow a specific pattern.
+- **Purpose:** give the most basic information for obtaining and utilizing each of the files inside the container.
 
-#### Entry name
-
-- **Length:** 8 bytes
-- **Type of value:** string
-- **Purpose:** includes the name of the file, its only purpose seems to help know any ODN creator know the order of the files.
-
-#### Entry offset
+##### Entry name
 
 - **Length:** 8 bytes
-- **Type of value:** string
-- **Purpose:** indicates the position where the actual data for said file starts, assuming that the first byte is the [start of the area where the data of all entries is located](#entries-raw-data).
+- **Type of value:** ASCII string
+- **Purpose:** unused, probably just kept there for helping the developers debug any malformed ODN file. None of them include any extension, just a description-less name.
 
-### Entries raw data
+##### Entry offset
+
+- **Length:** 8 bytes
+- **Type of value:** ASCII string (unsigned integer when decoded)
+- **Purpose:** indicate the position where the actual data for said entry starts, omitting the bytes that conform the entire [index of entries](#entries).
+
+#### Entries raw data
 
 - **Length:** -
-- **Type of value:** signed bytes
-- **Purpose:** hold the actual data for each entry, in the order where they are stated in the [index](#entries).
+- **Type of value:** unsigned bytes
+- **Purpose:** hold the actual data for each entry.
+
+### Entries offsets relative to ODN
+
+##### Entry offset
+
+- **Length:** 8 bytes
+- **Type of value:** ASCII string (unsigned integer when decoded)
+- **Purpose:** indicate the position where the actual data for said entry starts, without omitting any byte from the ODN file.
+
+### ODN with audio files
+
+#### Entries
+
+- **Length:** `Number of Entries` * ([`Entry name`](#entry-name) + [`Entry offset`](#entry-offset) + [Entry PCM length](#entry-pcm-length)) bytes
+- **Type of value:** -
+- **Purpose:** give the most basic information for obtaining and utilizing each of the files inside the container.
+
+##### Entry PCM length
+
+- **Length:** 8 bytes
+- **Type of value:** ASCII string (unsigned integer when decoded)
+- **Purpose:** indicate the size in bytes of the PCM stream, which lets the game know how long the audio file is.
 
 ## How the engine extracts each file?
 
