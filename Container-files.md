@@ -102,9 +102,11 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
 
 **2.** When loading any function that requires reading any file, they always contain as a parameter the entry number. Thus, the game will jump to the offset of the desired entry.
 
-**3.** Since all of the information of each entry is stored as an ASCII string, the game converts the value inside that string to its hexadecimal equivalent.
+**3.** Since all of the information of each entry is stored as an ASCII string, the game converts the value inside that string to its hexadecimal equivalent, which will be the [offset](#entry-offset) of that entry.
 
-**4.** To obtain the file size of the current entry, it needs to check the offset of the following entry. For that, the game **repeat the exact same process detailed in step 3**, but for the next entry. After finally obtaining said offset, the actual file size of the desired file will be obtained like so:
+**4.** After obtaining the offset of desired entry, the game repeats step 3 for the next 8 bytes, which include the [PCM length](#entry-pcm-length) for that entry.
+
+**5.** To obtain the file size of the current entry, it needs to check the offset of the following entry. For that, the game **repeat the exact same process detailed in step 3**, but for the next entry. After finally obtaining said offset, the actual file size of the desired file will be obtained like so:
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
@@ -115,9 +117,9 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
 
 ### Standard case
 
-**5.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will keep repeating the information detailed in step 4 (but only to know the entry offset), until it reaches one that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`).
+**5.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will start skipping all entries until it reaches one that has an offset of `ffffffff` (in ASCII). Once reached that offset, the game will skip the remaining bytes left to read from the current entry's metadata.
 
-**6.** Finally, to get to the start of the entry's data, starting from the offset obtain in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset).
+**6.** Finally, to get to the start of the entry's data, starting from the offset reached in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset) (the one obtained during step 3).
 
 
 # DAT files
@@ -184,7 +186,7 @@ The game acts differently depending on the header of the .dat file, which can in
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose:** indicates the version of the encryption used. This value is set to 0 if it's version 2, and increments by 1 for each subsequent version.
+- **Purpose:** indicates the version of the encryption used. This value is set to 0 if it is version 2, and increments by 1 for each subsequent version.
 
 
 ***
