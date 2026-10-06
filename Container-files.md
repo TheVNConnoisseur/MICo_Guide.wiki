@@ -82,7 +82,7 @@ In order to avoid cluttering the page with duplicated information, for the edge 
 
 - **Length:** 8 bytes
 - **Type of value:** ASCII string (unsigned integer when decoded)
-- **Purpose:** indicate the size in bytes of the PCM stream, which lets the game know how long the audio file is.
+- **Purpose:** indicate the size in bytes of the file when decoded to a PCM stream, which lets the game know how long the audio file is.
 
 ## How the engine extracts each file?
 
