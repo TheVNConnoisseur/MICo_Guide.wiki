@@ -14,7 +14,7 @@
 
 | | Specifications | Hardcoded | Notes |
 | :---: | :---: | :---: | :---: |
-| **Container** | OGG Vorbis | :white_check_mark: | The DLL used also supports WAV files. |
+| **Container** | OGG Vorbis | :x: | The DLL used also supports WAV files. |
 | **Bits per sample** | 16 | :white_check_mark: | - |
 | **Sample rate** | 44.1 KHz | :x: | - |
 | **Number of channels** | 1-2 | :white_check_mark: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
