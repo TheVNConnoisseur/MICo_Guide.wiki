@@ -158,58 +158,17 @@ The game acts differently depending on the header of the .dat file, which can in
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-### Version 2
+### Version 2 and 3
 
 #### Encrypted container version
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose:** indicates the version of the encryption used. For being the 1st iteration of an encrypted .dat file, the value here must be a 0.
+- **Purpose:** indicates the version of the encryption used. This value is set to 0 if it's version 2, and increments by 1 for each subsequent version.
 
 
 ***
-What follows is basically _ad verbatim_ the [version 1](#version-1).
-
-
-#### Index size
-
-- **Length:** 4 bytes
-- **Type of value:** unsigned integer
-- **Purpose:** indicates the size in bytes of the region where the metadata of all the files included the DAT file.
-
-
-#### Entries metadata
-
-- **Length:** [Index size](#index-size-1) * 268 bytes
-- **Purpose:** indexes all of the files that are in the container, and includes all of the necessary information to extract their corresponding data.
-
-
-##### Entry name
-
-- **Length:** 260 bytes
-- **Type of value:** string
-- **Purpose:** indicates the name with extension of the file in that entry. A null byte signifies the end of the actual name.
-
-
-##### Entry offset
-
-- **Length:** 4 bytes
-- **Type of value:** unsigned integer
-- **Purpose:** indicates the offset where the actual data of that entry starts, assuming that the first byte starts where the metadata of all entries ends.
-
-
-##### Entry size
-
-- **Length:** 4 bytes
-- **Type of value:** unsigned integer
-- **Purpose:** indicates the size in bytes of that entry.
-
-
-#### Entries data
-
-- **Length:** sum of all [entries sizes](#entry-size-1)
-- **Type of value:** unsigned bytes
-- **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
+After that, we have a [version 1](#version-1) header (but encrypted).
 
 
 ## How the engine extracts each file?
