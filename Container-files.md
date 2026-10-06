@@ -215,7 +215,7 @@ After that, we have a [version 1](#version-1) header (but encrypted).
 **4.1.** Before sending these values out, **the game needs to obtain the actual offset and size of the entry, since those are encrypted**. At boot up, the game performs the following:
 
 **_WinMain_**
-```
+```c
 DatEntries_Key_Seed = 0;
 Dat_Key_Length = strlen(Dat_Key);
 v12 = 0;
@@ -252,7 +252,7 @@ Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` i
 **5.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
 
 **_GetFileFromDAT_**
-```
+```c
 CurrentEntry_Key = 0;
 Current_FileName_Length = strlen(Current_FileName);
 CurrentEntry_Key_CurrentIndex = 0;
@@ -304,7 +304,7 @@ If we repeat the steps stated in the entire step 4, the **resulting value for `C
 **6.** Now the game combines both keys obtained in step 4 and 5 doing the following:
 
 **_GetFileFromDAT_**
-```
+```c
 LOBYTE(CurrentEntry_Key) += HIBYTE(DatEntries_Key_Seed);
 BYTE1(CurrentEntry_Key) += BYTE2(DatEntries_Key_Seed);
 BYTE2(CurrentEntry_Key) += BYTE1(DatEntries_Key_Seed);
@@ -316,7 +316,7 @@ If we remember, our values here in memory are:
 
 Therefore, since the game is developed for x86 (a little endian architecture), this function transforms to:
 
-```
+```c
 LOBYTE(CurrentEntry_Key) += 0xD3 = 0x32 + 0xD3 = 0x105; -> 0x105 mod 256 = 0x05
 BYTE1(CurrentEntry_Key) += 0x92 = 0XBD + 0x92 = 0x14F; -> 0x14F mod 256 = 0x4F
 BYTE2(CurrentEntry_Key) += 0xE9 = 0x91 + 0xE9 = 0x17A; -> 0x17A mod 256 = 0x7A
@@ -326,7 +326,7 @@ In the end, we obtain the **final value for `CurrentEntry_Key`, which is `0x54F7
 
 **7.** Finally, the game will decrypt both the [offset](#entry-offset-1) and [size](#entry-size-1) of the given file. To do that, the game does the following:
 
-```
+```c
 DatFileV2_EncryptedOffsetRequestedFile = *((_DWORD *)Current_FileName + 65);
 DatFileV2_SizeRequestedFile = DatFile_CurrentOffset;
 *DatFileV2_OffsetRequestedFile = DatFile_IndexSize + (CurrentEntry_Key ^ DatFileV2_EncryptedOffsetRequestedFile) + 4;
