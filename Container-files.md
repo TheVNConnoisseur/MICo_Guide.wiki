@@ -44,7 +44,7 @@ It is worth mention that inside the `snd` folder, there are some ODN files that 
 
 - **Length:** 8 bytes
 - **Type of value:** string
-- **Purpose:** includes the name of the file.
+- **Purpose:** includes the name of the file, its only purpose seems to help know any ODN creator know the order of the files.
 
 #### Entry offset
 
@@ -60,27 +60,30 @@ It is worth mention that inside the `snd` folder, there are some ODN files that 
 
 ## How the engine extracts each file?
 
-The game will act depending on the type of files stored in said container, which the game assumes based on the container's name.
+The game will act depending on the type of files stored in said container, which the game assumes based on the container's name. All of the steps will be listed in order so that it covers all edge cases at once. If any step number gets repeated, it means that for the type of ODN currently being mentioned it replaces the previously explained step with that same number.
 
+### Encrypted files
 
-**1.** On containers **that include scripts**, since they are encrypted, it will XOR all of its bytes following this little loop:
+**1.** XOR all of its bytes following this little loop:
 
 _**DecryptData02Data03ODN**_
-```
+```c
 DataODN_CurrentOffset = 0;
 for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
   *((_BYTE *)DataODN_Buffer + DataODN_CurrentOffset++) = i ^ DataODN_Buffer[DataODN_CurrentOffset];
 ```
 
+### Standard case
+
 **2.** When loading any function that requires reading any of these files, the game will already say which entry number to load. Thus, the game will jump onto the correct line that holds the [offset](#entry-offset) of said entry.
 
-```
+```c
 Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x30;
   if ( Entry_Metadata1 >= 0x31 )
     Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x57;
 ```
 
-**3.** Following the code from the previous section, the current byte of said offset gets converted from an ASCII character to a byte that can be interpreted by assembly code, hence why we **deduct `0x30` from the given byte**. In case the value is still **equal or higher than 0x31**, which in ASCII is the number 1, the operation gets repeated but **deducing `0x57` from the given byte**; this will only happen with characters that were not initially numbers.
+**3.** Following the code from the previous step, the current byte of said offset gets converted from an ASCII character to a byte that can be interpreted by assembly code, hence why we **deduct `0x30` from the given byte**. In case the value is still **equal or higher than 0x31**, which in ASCII is the number 1, the operation gets repeated but **deducing `0x57` from the given byte**; this will only happen with characters that were not initially numbers.
 
 Once that's done, **repeat the same process for the remaining 7 bytes** of the offset.
 
@@ -90,9 +93,17 @@ After finally obtaining said offset, the actual file size of the desired file wi
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
-**5.** Once obtained the entry's size, it needs to know where the [actual data for each entry](#entries-raw-data) starts. Depending on how what was the offset of the first entry, there are two ways to know the end of the index. If the **offset of the 1st entry is not `00000000`**, said offset will be delimiter of the index. **In case the offset of the 1st entry is `00000000`**, it will keep repeating the same process indicated in step 4, but once it sees an entry that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`) , it will assume that the end of the index has been reached.
+**5.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will keep repeating the information detailed in step 4 (but only to know the entry offset), until it reaches one that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`).
 
-While only the offset is required to be this way, sometimes the developers also put those same bytes inside the [entry's name](#entry-name).
+**6.** Finally, to get to the start of the entry's data, starting from the offset obtain in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset).
+
+
+### Audio files [WIP]
+
+### Entries offsets relative to ODN
+
+**5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
+
 
 # DAT files
 
