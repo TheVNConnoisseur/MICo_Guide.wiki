@@ -1,1 +1,4 @@
-The files are encoded using **aoTuV Beta5.7**, from https://ao-yumi.github.io/aotuv_web/.
+## Main characteristics
+
+**Container**: OGG Vorbis
+**Encoder:** **[aoTuV Beta5.7](https://ao-yumi.github.io/aotuv_web/)**
