@@ -70,11 +70,11 @@ In order to avoid cluttering the page with duplicated information, for the edge 
 - **Type of value:** ASCII string (unsigned integer when decoded)
 - **Purpose:** indicate the position where the actual data for said entry starts, without omitting any byte from the ODN file.
 
-### ODN with audio files
+### Container with audio files
 
 #### Entries
 
-- **Length:** `Number of Entries` * ([`Entry name`](#entry-name) + [`Entry offset`](#entry-offset) + [Entry PCM length](#entry-pcm-length)) bytes
+- **Length:** `Number of Entries` * ([`Entry name`](#entry-name) + [`Entry offset`](#entry-offset) + [`Entry PCM length`](#entry-pcm-length)) bytes
 - **Type of value:** -
 - **Purpose:** give the most basic information for obtaining and utilizing each of the files inside the container.
 
@@ -98,27 +98,17 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
   *((_BYTE *)DataODN_Buffer + DataODN_CurrentOffset++) = i ^ DataODN_Buffer[DataODN_CurrentOffset];
 ```
 
-### Audio files [WIP]
+### Container with audio files
 
-### Entries offsets relative to ODN
+**2.** When loading any function that requires reading any file, they always contain as a parameter the entry number. Thus, the game will jump to the offset of the desired entry.
 
-**2.** When loading any function that requires reading any of these files, the game will already say which entry number to load. Thus, the game will jump onto the correct line that holds the [offset](#entry-offset) of said entry.
+**3.** Since all of the information of each entry is stored as an ASCII string, the game converts the value inside that string to its hexadecimal equivalent.
 
-```c
-Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x30;
-  if ( Entry_Metadata1 >= 0x31 )
-    Entry_Metadata1 = Data06_Buffer[16 * NumberEntryRequested + 8] - 0x57;
-```
-
-**3.** Following the code from the previous step, the current byte of said offset gets converted from an ASCII character to a byte that can be interpreted by assembly code, hence why we **deduct `0x30` from the given byte**. In case the value is still **equal or higher than 0x31**, which in ASCII is the number 1, the operation gets repeated but **deducing `0x57` from the given byte**; this will only happen with characters that were not initially numbers.
-
-Once that's done, **repeat the same process for the remaining 7 bytes** of the offset.
-
-**4.** To obtain the file size of the current entry, it needs to check the offset of the following entry. For that, the game will first jump onto the next entry offset, by skipping 16 bytes from the previous' entry offset. Once there, it will **repeat the exact same process detailed in step 3**.
-
-After finally obtaining said offset, the actual file size of the desired file will be obtained like so:
+**4.** To obtain the file size of the current entry, it needs to check the offset of the following entry. For that, the game **repeat the exact same process detailed in step 3**, but for the next entry. After finally obtaining said offset, the actual file size of the desired file will be obtained like so:
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
+
+### Entries offsets relative to ODN
 
 **5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
 
