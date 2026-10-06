@@ -30,7 +30,7 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | data08.odn | Images (Character names in dialog window) | :x: | Offset is relative to entire ODN |
 | snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is relative to entire ODN |
 
-It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG files, those simply have their extension changed to `odn`, probably to confuse modders.
+It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG-1 and WMV3 files, those simply have their extension changed to `odn`, probably to confuse modders.
 
 ## File structure
 
@@ -66,14 +66,15 @@ The game will act depending on the type of files stored in said container, which
 
 **1.** XOR all of its bytes following this little loop:
 
-_**DecryptData02Data03ODN**_
 ```c
 DataODN_CurrentOffset = 0;
 for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
   *((_BYTE *)DataODN_Buffer + DataODN_CurrentOffset++) = i ^ DataODN_Buffer[DataODN_CurrentOffset];
 ```
 
-### Standard case
+### Audio files [WIP]
+
+### Entries offsets relative to ODN
 
 **2.** When loading any function that requires reading any of these files, the game will already say which entry number to load. Thus, the game will jump onto the correct line that holds the [offset](#entry-offset) of said entry.
 
@@ -93,16 +94,14 @@ After finally obtaining said offset, the actual file size of the desired file wi
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
+**5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
+
+
+### Standard case
+
 **5.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will keep repeating the information detailed in step 4 (but only to know the entry offset), until it reaches one that has an offset of `66 66 66 66` (in ASCII this translates to `ff ff ff ff`).
 
 **6.** Finally, to get to the start of the entry's data, starting from the offset obtain in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset).
-
-
-### Audio files [WIP]
-
-### Entries offsets relative to ODN
-
-**5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
 
 
 # DAT files
