@@ -20,7 +20,7 @@ Initialize the game system, allowing the developer to modify generic parameters 
 The file is structured in 4 main parts, according to the following IDA decompilation:
 
 **_ReadSystemIniFile_**
-```
+```c
 LengthFirstEncryptedString = 0;
 PendingPreviousBytesToRead_LengthFirstString = 4;// indicate that the game wants to read the first 4 bytes of the file
 do
@@ -187,7 +187,7 @@ So, in this case, each of the character names would be:
 The file is divided into three parts, according to to the following IDA decompilation:
 
 _**WinMain**_
-```
+```c
 wsprintfA(FileName, "%s\\system.dat", "");
 SystemDatFileHandler = CreateFileA(FileName, 0x80000000, 1u, 0, 3u, 0x80u, 0);
 if ( SystemDatFileHandler == (HANDLE)-1 )
@@ -803,7 +803,7 @@ The game delegates all sound functions to a custom DLL called Ayame (apparently 
 - **Purpose**: this variable comes out unused. It only ends up writing at the end of the main save file the amount specified here of null bytes. Sadly due to bug in their code, if the value is set to 0, we get a violation access error:
 
 _**OpcodeResolver**_
-```
+```c
 case 0x813u:
           WriteToLogFile(v3107, "KoeVolume");
           v291 = (unsigned __int16)GetNumberFlag((unsigned __int16 *)v3107);
