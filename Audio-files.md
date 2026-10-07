@@ -81,7 +81,7 @@ According to the author, called _Haniwa_, designed a library for DirectX [for ma
 
 Sadly, according to this [post](https://w.gpgstudy.com/forum/viewtopic.php?p=32533#p32522) from 2005, the link for the original version of that tool is long gone, alongside all of the tools made for it. The only thing that remains is the source code for the engine that succeeded Luna, called [Selene](http://www.twin-tail.jp/selene/), which does include some header files for Ayame.
 
-After 2011, he decided to [leave the programming scene for good](http://blog.livedoor.jp/haniwa_life/), and subsequently, took down his website around that same date (or maybe left his domain expire).
+After 2011, he decided to [leave the programming scene for good](http://blog.livedoor.jp/haniwa_life/), and subsequently, took down his website around that same date (or maybe let his domain expire).
 
 ---
 
