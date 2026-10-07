@@ -20,7 +20,7 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | Path | Type of files | Encrypted | Differences with standard index structure |
 | :---: | :---: | :---: | :---: |
 | data00.odn | Images (Without alpha layer) | :x: | - |
-| data01.odn| Images (With alpha layer) | :x: | Offset is absolute |
+| data01.odn| Images (With alpha layer) | :x: | Offset is not relative to raw data |
 | data02.odn | Scripts (System configuration) | :white_check_mark: | - |
 | data03.odn | Scripts (In-game story) | :white_check_mark: | - |
 | data04.odn | Audios (SE) | :x: | Offset is not relative to raw data |
