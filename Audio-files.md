@@ -46,6 +46,13 @@ bufferDesc[1] = 98760;                        // dwFlags (DSBCAPS flags)
 dsbufferSize = pcmByteLength + 16;            // dwBufferBytes = decoded PCM size + header slack for DirectSound
 ```
 
+After finishing the decoding process, if the user has activated the function to **wait for the previous voice line to end in order to play the next**, the game will calculate the duration of the audio file by using the [PCM length](/TheVNConnoisseur/MICo_Guide/wiki/Container-files#entry-pcm-length). To do that, it will perform the following operation: 
+
+```
+PCM length (bytes) * 16 (bits/sample) / 441000 (samples/second)
+```
+This will compute the amount of **seconds** the audio track does play for.
+
 ## Version 2
 
 For this engine, the game uses a custom DLL called Ayame, version 6. Apparently it seems to be used with game from other companies, but no information about it has surfaced. The DLL itself is pretty complex, and it handles everything needed for audio playback.
