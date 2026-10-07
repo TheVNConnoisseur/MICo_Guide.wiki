@@ -18,7 +18,7 @@
 | **Container** | OGG Vorbis | :x: | The DLL used also supports WAV files. |
 | **Bits per sample** | 16 | :white_check_mark: | - |
 | **Sample rate** | 44.1 KHz | :x: | - |
-| **Number of channels** | 1-2 | :white_check_mark: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
+| **Number of channels** | 1-2 | :x: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
 | **Encoder** | [aoTuV Beta5.7](https://ao-yumi.github.io/aotuv_web/) | - | - |
 | **Decoder** | External DLL | - | - |
 
