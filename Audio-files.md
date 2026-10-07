@@ -74,3 +74,8 @@ In this case, if it detects the file not being a WAVE file, it will try to load 
 While the resulting struct is more confusing than the one shown in the first version of the engine, what matters from here is that it only hardcodes the *bits per sample* rate, the rest is inferred from the sound file.
 
 To close of this, in order to load the DLL it has to store it somewhere. First, it will try to load it in the **game's directory root**. If that fails, it will copy it from the game's executable resources (you can obtain the DLL through any tool like [Resource Hacker](https://www.angusj.com/resourcehacker/)) and try to save it temporarily in the *%TEMP%* folder (which is what happens) or if that path is locked, inside game's root path.
+
+### History of the Ayame library
+As expected, the library they used for audio decoding is open source, and it is called Ayame.
+According to the author, called Naniwa, designed a library for DirectX [for making the programming of Windows programs more approachable](http://www.twin-tail.jp/contents/luna/luna.htm) called Luna, and **Ayame is the part that handles audio processing**.
+Sadly, according to this [post](https://w.gpgstudy.com/forum/viewtopic.php?p=32533#p32522) from 2005, the link for the original version of that tool is long gone, alongside all of the tools made for it. The only thing that remains is the source code for the engine that preceded Luna, called [Selene](http://www.twin-tail.jp/selene/). 
