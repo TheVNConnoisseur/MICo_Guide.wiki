@@ -15,7 +15,7 @@
 
 | | Specifications | Hardcoded | Notes |
 | :---: | :---: | :---: | :---: |
-| **Container** | OGG Vorbis | :x: | The DLL used also supports WAV files. |
+| **Container** | OGG Vorbis | :x: | The DLL used also supports WAV files, and MP3. |
 | **Bits per sample** | 16 | :white_check_mark: | - |
 | **Sample rate** | 44.1 KHz | :x: | - |
 | **Number of channels** | 1-2 | :x: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
@@ -56,22 +56,22 @@ This will compute the amount of **seconds** the audio track does play for.
 
 ## Version 2
 
-For this engine, the game uses a custom DLL called Ayame, version 6. Apparently it seems to be used with game from other companies, but no information about it has surfaced. The DLL itself is pretty complex, and it handles everything needed for audio playback.
-In this case, if it detects the file not being a WAVE file, it will try to load it as an OGG one, and if successful, it will try to create the following [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) to create the PCM stream:
+For this engine, the game uses an open source DLL called Ayame. Since the program is open source, everything can be seen without any kind of obfuscation. Like with version 1, it makes use of the [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) to create a PCM stream:
 
-**COggFileReader::ParseOgg**
+**COggFileReader::CreateInstance**
 ```c
-  *(_WORD *)(WAVEFORMATEX_struct + 8) = 1;      // wFormatTag (the actual struct starts at 0x08)
-  *(_WORD *)(WAVEFORMATEX_struct + 10) = *(_WORD *)(v4 + 4);// nChannels
-  v5 *= 2;
-  *(_DWORD *)(WAVEFORMATEX_struct + 12) = *(_DWORD *)(v4 + 8);// nSamplesPerSec
-  v6 = v5 * *(_DWORD *)(v4 + 8);
-  *(_WORD *)(WAVEFORMATEX_struct + 20) = v5;    // nBlockAlign
-  *(_DWORD *)(WAVEFORMATEX_struct + 16) = v6;   // nAvgBytesPerSec
-  *(_WORD *)(WAVEFORMATEX_struct + 22) = 16;    // wBitsPerSample
+pReader->m_WaveFormat.wFormatTag      = WAVE_FORMAT_PCM;
+pReader->m_WaveFormat.nChannels       = (unsigned short)info->channels;
+pReader->m_WaveFormat.nSamplesPerSec  = info->rate;
+pReader->m_WaveFormat.nAvgBytesPerSec = info->rate * blockAlign;
+pReader->m_WaveFormat.nBlockAlign     = (unsigned short)blockAlign;
+pReader->m_WaveFormat.wBitsPerSample  = sampleBits;
+
+pReader->m_totalSamples = (unsigned long)ov_pcm_total(&vf, -1);
+pReader->m_terminated   = false;
 ```
 
-While the resulting struct is more confusing than the one shown in the first version of the engine, what matters from here is that it only hardcodes the *bits per sample* rate, the rest is inferred from the sound file.
+From the resulting struct, only the *bits per sample* rate gets hardcoded, the rest is inferred from the sound file (it is still constrained to the limits imposed by the *WAVEFORMATEX* structure).
 
 To close of this, in order to load the DLL it has to store it somewhere. First, it will try to load it in the **game's directory root**. If that fails, it will copy it from the game's executable resources (you can obtain the DLL through any tool like [Resource Hacker](https://www.angusj.com/resourcehacker/)) and try to save it temporarily in the *%TEMP%* folder (which is what happens) or if that path is locked, inside game's root path.
 
