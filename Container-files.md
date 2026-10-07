@@ -23,12 +23,12 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | data01.odn| Images (With alpha layer) | :x: | Offset is not relative to raw data |
 | data02.odn | Scripts (System configuration) | :white_check_mark: | - |
 | data03.odn | Scripts (In-game story) | :white_check_mark: | - |
-| data04.odn | Audios (SE) | :x: | Offset is not relative to raw data |
-| data05.odn | Audios (BGM) | :x: | Offset is not relative to raw data |
+| data04.odn | Audios (SE) | :x: | Offset is not relative to raw data, last entry contains no data |
+| data05.odn | Audios (BGM) | :x: | Offset is not relative to raw data, last entry contains no data |
 | data06.odn | Scripts (Menus) | :white_check_mark: | - |
 | data07.odn | Images (Mask) | :x: | - |
 | data08.odn | Images (Character names in dialog window) | :x: | Offset is not relative to raw data |
-| snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is not relative to raw data |
+| snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is not relative to raw data, last entry contains no data |
 
 It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG-1 and WMV3 files, those simply have their extension changed to `odn`, probably to confuse modders.
 
