@@ -20,7 +20,7 @@
 | **Sample rate** | 44.1 KHz | :x: | - |
 | **Number of channels** | 1-2 | :x: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
 | **Encoder** | [aoTuV Beta5.7](https://ao-yumi.github.io/aotuv_web/) | - | - |
-| **Decoder** | External DLL | - | - |
+| **Decoder** | External DLL | - | Also used by [SPLUSH WAVE](https://vndb.org/p4565) |
 
 # Decoding process
 
