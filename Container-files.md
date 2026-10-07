@@ -131,18 +131,27 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
 
 ## History
 
-| Version | Initial game |
+| Encryption version | Initial game |
 | :---: | :---: |
-| 1 | [Kangokujou -Ingyaku no Shihai-](https://vndb.org/v20364) |
-| 2 | [Masou no Ka no Snow White: Snow White and the Seven Emotions](https://vndb.org/v54503) |
-| 3 | [Bitch Switch ☆ Revolution -Houkago Gyaru Bitch Sakusei Playlist-](https://vndb.org/v59025) |
+| - | [Kangokujou -Ingyaku no Shihai-](https://vndb.org/v20364) |
+| 1 | [Masou no Ka no Snow White: Snow White and the Seven Emotions](https://vndb.org/v54503) |
+| 2 | [Bitch Switch ☆ Revolution -Houkago Gyaru Bitch Sakusei Playlist-](https://vndb.org/v59025) |
 
 
 ## File structure
 
-The game acts differently depending on the header of the .dat file, which can indicate how many revisions of the .dat format the game supports.
+#### Encryption version
 
-### Version 1
+- **Length:** 4 bytes
+- **Type of value:** unsigned integer
+- **Purpose:** indicates the version of the encryption used.
+
+| Encryption version | Value used |
+| :---: | :---: |
+| - | Value not present |
+| 1 | 0 |
+| 2 | 1 |
+
 
 #### Index size
 
@@ -185,22 +194,7 @@ The game acts differently depending on the header of the .dat file, which can in
 - **Purpose:** the actual data of all entries. They are in the same order that the metadata index holds each entry.
 
 
-### Version 2 and 3
-
-#### Encrypted container version
-
-- **Length:** 4 bytes
-- **Type of value:** unsigned integer
-- **Purpose:** indicates the version of the encryption used. This value is set to 0 if it is version 2, and increments by 1 for each subsequent version.
-
-
-***
-After that, we have a [version 1](#version-1) header (but encrypted).
-
-
 ## How the engine extracts each file?
-
-### Version 1
 
 **1.** First of all, the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
 
@@ -209,15 +203,17 @@ After that, we have a [version 1](#version-1) header (but encrypted).
 **3.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
 
 
-### Version 2
+### DAT decryption
 
-**1.** First, the game will check if it's an [encrypted container](#encrypted-container-version) and if so, check if the value given here is a 0. If the value is not a 0, the game will check the other possible revisions before defaulting back to an [unencrypted file analysis](#version-1-1l).
+The way the security is implemented in these files is *incremental*, which means that **a game that supports a specific revision of the encryption scheme will support the previous ones too**, including files that offer no protection.
 
-**2.** Now, the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
+#### Version 1
 
-**3.** Once the correct entry has been found, the game will obtain the [offset](#entry-offset) and finally, the [size](#entry-size) of said entry.
+**1.** Now, the game will try to obtain the array of all the metadata that corresponds to the desired entry. That is accomplished by **comparing the name of the file in that entry with the name of the wanted file**, going one by one from the file.
 
-**4.1.** Before sending these values out, **the game needs to obtain the actual offset and size of the entry, since those are encrypted**. At boot up, the game performs the following:
+**2.** Once the correct entry has been found, the game will obtain the [offset](#entry-offset) and finally, the [size](#entry-size) of said entry.
+
+**3.1.** Before sending these values out, **the game needs to obtain the actual offset and size of the entry, since those are encrypted**. At boot up, the game performs the following:
 
 **_WinMain_**
 ```c
@@ -237,9 +233,9 @@ if ( Dat_Key_Length > 0 )
 }
 ```
 
-**4.2.** If we assume that the [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`, its **length** would be `46`. It is important to remember that [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is 260 bytes long, so the rest of its bytes are `0x00` and thus, it means that `Dat_Key[Dat_Key_Length]` is `0x00`.
+**3.2.** If we assume that the [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is `93 F1 94 FC 95 50 82 CC 83 7D 83 8A 83 49 83 6C 83 62 83 67 81 60 8D 82 8B 4D 82 C8 82 E9 8E 6F 96 85 82 CC 91 B8 8C B5 95 F6 89 F3 81 60`, its **length** would be `46`. It is important to remember that [DAT key](/TheVNConnoisseur/MICo_Guide/wiki/system.dat#dat-key) is 260 bytes long, so the rest of its bytes are `0x00` and thus, it means that `Dat_Key[Dat_Key_Length]` is `0x00`.
 
-**4.3.** `DatEntries_Key_Seed` is an integer value, meaning that its initial value would be `00 00 00 00`. Knowing that, what the game does is add `Dat_Key[Dat_Key_Length]` with the current value `DatEntries_Key_Seed[0]` and write the resulting value in the latter, **then it **substracts 1** to the current value of `Dat_Key_Length`**. Also, the game **increases by 1** the value of `DatEntries_Key_Seed_CurrentIndex`. This will be repeated until the value of `Dat_Key_Length` is 0, meaning that `Dat_Key[0]` is never processed.
+**3.3.** `DatEntries_Key_Seed` is an integer value, meaning that its initial value would be `00 00 00 00`. Knowing that, what the game does is add `Dat_Key[Dat_Key_Length]` with the current value `DatEntries_Key_Seed[0]` and write the resulting value in the latter, **then it **substracts 1** to the current value of `Dat_Key_Length`**. Also, the game **increases by 1** the value of `DatEntries_Key_Seed_CurrentIndex`. This will be repeated until the value of `Dat_Key_Length` is 0, meaning that `Dat_Key[0]` is never processed.
 
 Following the example, the first iteration of this loop would go like this:
 
@@ -254,7 +250,7 @@ The second loop would look like this:
 This process gets repeated until `DatEntries_Key_Seed_CurrentIndex` reaches the value **4** (because an integer value only has 4 bytes), and in this case, said value gets set back to **0**.
 Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` is `0x52E992D3 = D3 92 E9 52`**.
 
-**5.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
+**4.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
 
 **_GetFileFromDAT_**
 ```c
@@ -271,7 +267,7 @@ do
 while ( Current_FileName_Length );
 ```
 
-| Step 4 | Step 5 | Implications of the changes |
+| Step 3 | Step 4 | Implications of the changes |
 | :---: | :---: | :---: |
 | DatEntries_Key_Seed | CurrentEntry_Key | The key is only useful for the current entry, cannot be reused |
 | DatEntries_Key_Seed_CurrentIndex | CurrentEntry_Key_CurrentIndex | - |
@@ -306,7 +302,7 @@ In this case, we can see that the metadata to obtain from here is as follows:
 
 If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
 
-**6.** Now the game combines both keys obtained in step 4 and 5 doing the following:
+**5.** Now the game combines both keys obtained in step 4 and 5 doing the following:
 
 **_GetFileFromDAT_**
 ```c
@@ -329,7 +325,7 @@ HIBYTE(CurrentEntry_Key) += 0x52 = 0xFC + 0x52 = 0x14E; -> 0x14E mod 256 = 0x4E
 ```
 In the end, we obtain the **final value for `CurrentEntry_Key`, which is `0x54F7A4E`**.
 
-**7.** Finally, the game will decrypt both the [offset](#entry-offset-1) and [size](#entry-size-1) of the given file. To do that, the game does the following:
+**6.** Finally, the game will decrypt both the [offset](#entry-offset-1) and [size](#entry-size-1) of the given file. To do that, the game does the following:
 
 ```c
 DatFileV2_EncryptedOffsetRequestedFile = *((_DWORD *)Current_FileName + 65);
@@ -345,4 +341,4 @@ Remembering the information obtained previously, the [offset](#entry-offset-1) i
 - **Offset:** `DatFile_IndexSize + (CurrentEntry_Key ^ DatFileV2_EncryptedOffsetRequestedFile) + 4 + 4 = 0x58FC + (0x54F7A4E ^ 0x5746013) + 8 = 0x3B1A5D`
 
 
-**8.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
+**7.** The corresponding game function that was called will utilize the parameters obtained in the previous step to extract the actual raw data of the requested file from the .dat container, and load it into memory.
