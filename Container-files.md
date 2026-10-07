@@ -20,15 +20,15 @@ Sadly, due to the spaghetti code mess IDA generates when analyzing the latest ga
 | Path | Type of files | Encrypted | Differences with standard index structure |
 | :---: | :---: | :---: | :---: |
 | data00.odn | Images (Without alpha layer) | :x: | - |
-| data01.odn| Images (With alpha layer) | :x: | Offset is relative to entire ODN |
+| data01.odn| Images (With alpha layer) | :x: | Offset is absolute |
 | data02.odn | Scripts (System configuration) | :white_check_mark: | - |
 | data03.odn | Scripts (In-game story) | :white_check_mark: | - |
-| data04.odn | Audios (SE) | :x: | Offset is relative to entire ODN |
-| data05.odn | Audios (BGM) | :x: | Offset is relative to entire ODN |
+| data04.odn | Audios (SE) | :x: | Offset is not relative to raw data |
+| data05.odn | Audios (BGM) | :x: | Offset is not relative to raw data |
 | data06.odn | Scripts (Menus) | :white_check_mark: | - |
 | data07.odn | Images (Mask) | :x: | - |
-| data08.odn | Images (Character names in dialog window) | :x: | Offset is relative to entire ODN |
-| snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is relative to entire ODN |
+| data08.odn | Images (Character names in dialog window) | :x: | Offset is not relative to raw data |
+| snd/`{first ODN files}` | Audios (Voice) | :x: | Offset is not relative to raw data |
 
 It is worth mention that inside the `snd` folder, there are some ODN files that are straight out MPEG-1 and WMV3 files, those simply have their extension changed to `odn`, probably to confuse modders.
 
@@ -62,7 +62,7 @@ In order to avoid cluttering the page with duplicated information, for the edge 
 - **Type of value:** unsigned bytes
 - **Purpose:** hold the actual data for each entry.
 
-### Entries offsets relative to ODN
+### Entries offsets not relative to raw data
 
 ##### Entry offset
 
@@ -110,7 +110,7 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
-### Entries offsets relative to ODN
+### Entries offsets not relative to raw data
 
 **5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
 
