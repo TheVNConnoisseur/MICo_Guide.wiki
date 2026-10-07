@@ -20,7 +20,7 @@
 | **Sample rate** | 44.1 KHz | :x: | - |
 | **Number of channels** | 1-2 | :x: | The [WAVEFORMATEX structure](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/ns-mmeapi-waveformatex) does not support more than 2 channels. |
 | **Encoder** | [aoTuV Beta5.7](https://ao-yumi.github.io/aotuv_web/) | - | - |
-| **Decoder** | External DLL | - | Also used by [SPLUSH WAVE](https://vndb.org/p4565) |
+| **Decoder** | Ayame 6.0.0 | - | Also used by [SPLUSH WAVE](https://vndb.org/p4565). Check the [history of this library](#history-of-the-ayame-library) to know where it came from. |
 
 # Decoding process
 
@@ -77,5 +77,14 @@ To close of this, in order to load the DLL it has to store it somewhere. First, 
 
 ### History of the Ayame library
 As expected, the library they used for audio decoding is open source, and it is called Ayame.
-According to the author, called Naniwa, designed a library for DirectX [for making the programming of Windows programs more approachable](http://www.twin-tail.jp/contents/luna/luna.htm) called Luna, and **Ayame is the part that handles audio processing**.
-Sadly, according to this [post](https://w.gpgstudy.com/forum/viewtopic.php?p=32533#p32522) from 2005, the link for the original version of that tool is long gone, alongside all of the tools made for it. The only thing that remains is the source code for the engine that preceded Luna, called [Selene](http://www.twin-tail.jp/selene/). 
+According to the author, called _Haniwa_, designed a library for DirectX [for making the programming of Windows programs more approachable](http://www.twin-tail.jp/contents/luna/luna.htm) called Luna, and **Ayame is the part that handles audio processing**.
+
+Sadly, according to this [post](https://w.gpgstudy.com/forum/viewtopic.php?p=32533#p32522) from 2005, the link for the original version of that tool is long gone, alongside all of the tools made for it. The only thing that remains is the source code for the engine that succeeded Luna, called [Selene](http://www.twin-tail.jp/selene/), which does include some header files for Ayame.
+
+After 2011, he decided to [leave the programming scene for good](http://blog.livedoor.jp/haniwa_life/), and subsequently, took down his website around that same date (or maybe left his domain expire).
+
+---
+
+In 2010, an user called [mirichi](https://mirichi.hatenadiary.org/entry/20100227/p1) decided to port and maintain until 2016 a wrapper for the Luna library for the game engine called [DXRuby](http://dxruby.osdn.jp/). This time [nothing was backed up from this wrapper](http://dxruby.osdn.jp/files/), and it's lost completely to time.
+
+According to this [blog](https://ayame-lib.blog.ss-blog.jp/), in 2014, a user called [Sazanta](http://www003.upp.so-net.ne.jp/sazanta/) decided to release an updated version of the Ayame library, that'd being [version 6.0.0](http://www003.upp.so-net.ne.jp/sazanta/entertainment/Luna/Ayame.htm). It's not super clear if he was already maintaining it by his own given the README included in the tool, but a theory is that the Luna engine is what offers version 1.0.0 of the Ayame dll, and Sazanta decided to update that library by himself.
