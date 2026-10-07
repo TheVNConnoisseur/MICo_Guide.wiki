@@ -110,16 +110,21 @@ for ( i = 0xFF; DataODN_CurrentOffset < DataODN_Size; --i )
 
 `EntrySize = NextEntry_Offset - DesiredEntry_Offset`
 
+**6.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
+
+
 ### Entries offsets not relative to raw data
 
-**5.** Once obtained the entry's size, since it does not need to know where the index of entries ends, the game can already jump to the offset where the [actual data for the **desired entry** resides](#entries-raw-data). To know that, it simply jumps to the offset indicated in the entry's [offset](#entry-offset).
+*The same as with the [previous case](#container-with-audio-files-1), but skipping step 4.*
 
 
 ### Standard case
 
-**5.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will start skipping all entries until it reaches one that has an offset of `ffffffff` (in ASCII). Once reached that offset, the game will skip the remaining bytes left to read from the current entry's metadata.
+*Step 4 from the [second case](#container-with-audio-files-1) gets skipped.*
 
-**6.** Finally, to get to the start of the entry's data, starting from the offset reached in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset) (the one obtained during step 3).
+**6.** Once obtained the entry's size, it needs to know where the [actual data for **all entries**](#entries-raw-data) starts. To know that, it will start skipping all entries until it reaches one that has an offset of `ffffffff` (in ASCII). Once reached that offset, the game will skip the remaining bytes left to read from the current entry's metadata.
+
+**7.** Finally, to get to the start of the entry's data, starting from the offset reached in step 5, the game skips the number of bytes indicated in the entry's [offset](#entry-offset) (the one obtained during step 3).
 
 
 # DAT files
