@@ -60,6 +60,9 @@ For this engine, the game uses an open source DLL called Ayame. Since the progra
 
 **COggFileReader::CreateInstance**
 ```c
+const	vorbis_info*	info = ov_info(&vf, -1);
+const	int				sampleBits = 16;	//デコードする量子化ビット数は16で固定
+const	int				blockAlign = info->channels * (sampleBits / 8);	//1ブロックのバイト数
 pReader->m_WaveFormat.wFormatTag      = WAVE_FORMAT_PCM;
 pReader->m_WaveFormat.nChannels       = (unsigned short)info->channels;
 pReader->m_WaveFormat.nSamplesPerSec  = info->rate;
