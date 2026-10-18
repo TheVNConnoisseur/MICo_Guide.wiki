@@ -219,7 +219,7 @@ If one so desires, they can make so that when pressing a specific button they co
 
 ##### MICoDebugBT_TextSearchSkip
 
-Open the debug menu called DEBUG_テキストスキップサーチ.
+Open the debug menu called [DEBUG_テキストスキップサーチ](#automatically-skip-all-dialog-text-until-string-matches).
 
 - **Default value:** 0x00
 
