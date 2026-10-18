@@ -250,7 +250,7 @@ The second loop would look like this:
 This process gets repeated until `DatEntries_Key_Seed_CurrentIndex` reaches the value **4** (because an integer value only has 4 bytes), and in this case, said value gets set back to **0**.
 Once finished the entire loop, **the resulting value for `DatEntries_Key_Seed` is `0x52E992D3 = D3 92 E9 52`**.
 
-**4.** The entire **process indicated in step 4 gets repeated**, but with different parameters:
+**4.** The entire **process indicated in step 3 gets repeated**, but with different parameters:
 
 **_GetFileFromDAT_**
 ```c
@@ -300,7 +300,7 @@ In this case, we can see that the metadata to obtain from here is as follows:
 - **[Entry offset](#entry-offset-1):** `13 60 74 05`
 - **[Entry size](#entry-size-1):** `E0 74 4F 05`
 
-If we repeat the steps stated in the entire step 4, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
+If we repeat the steps stated in the entire step, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
 
 **5.** Now the game combines both keys obtained in step 4 and 5 doing the following:
 
