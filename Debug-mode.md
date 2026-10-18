@@ -18,7 +18,7 @@ Help the developers debug any possible issue in-game, and have an exact idea of 
 According to the following IDA decompilation:
 
 _**WinMain**_
-```
+```c
 SDT_Key_Length = strlen(&SDT_Key);
 if ( SDT_Key_Length )
 {
