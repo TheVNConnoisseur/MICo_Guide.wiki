@@ -233,7 +233,7 @@ Open the debug menu called DEBUG_SEリピート.
 
 ##### MICoDebugBT_ClipBoard
 
-Open the debug menu called DEBUG_テキストクリップボードコピー.
+Open the debug menu called [DEBUG_テキストクリップボードコピー](#show-all-of-the-metadata-about-the-current-message-and-copy-it-to-clipboard).
 
 - **Default value:** 0x00
 
