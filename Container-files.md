@@ -302,7 +302,7 @@ In this case, we can see that the metadata to obtain from here is as follows:
 
 If we repeat the steps stated in the entire step, the **resulting value for `CurrentEntry_Key` is `0x32BD91FC = FC 91 BD 32`**.
 
-**5.** Now the game combines both keys obtained in step 4 and 5 doing the following:
+**5.** Now the game combines both keys obtained in step 3 and 4 doing the following:
 
 **_GetFileFromDAT_**
 ```c
