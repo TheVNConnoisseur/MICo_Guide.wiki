@@ -226,7 +226,7 @@ Open the debug menu called DEBUG_テキストスキップサーチ.
 
 ##### MICoDebugBT_RepeatSE
 
-Open the debug menu called DEBUG_SEリピート.
+Open the debug menu called [DEBUG_SEリピート](#replay-all-current-sound-effects).
 
 - **Default value:** 0x00
 
