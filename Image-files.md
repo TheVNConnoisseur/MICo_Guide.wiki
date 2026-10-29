@@ -9,4 +9,4 @@ When loading the required image, it will assume its resolution and pixel format 
 | Type of image | Pixel format | How to obtain the resolution |
 | :---: | :---: | :---: |
 | Background, CG, UI, character sprites | BGR24 | [system.ini](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#game-resolution) |
-| data01.odn | BGRA32 | In the system-related script files, there's a function called *SetNameSystem* that sets these values. All in all, the game always reuses the same values across multiple games. |
+| Character names | BGRA32 | In the system-related script files, there's a function called *SetNameSystem* that sets these values. All in all, the game always reuses the same values across multiple games. |
