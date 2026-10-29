@@ -4,7 +4,7 @@
 
 | | Specifications | Hardcoded | Notes |
 | :---: | :---: | :---: | :---: |
-| **Container** | OGG Vorbis | :white_check_mark: | - |
+| **Container** | OGG Vorbis | :white_check_mark: | According to the script files, all files originally were in .WAV. |
 | **Bits per sample** | 16 | :white_check_mark: | - |
 | **Sample rate** | 44.1 KHz | :white_check_mark: | It is possible that some games might use a different sample rate. |
 | **Number of channels** | 1 | :white_check_mark: | - |
