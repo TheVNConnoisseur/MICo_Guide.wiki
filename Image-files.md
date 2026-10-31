@@ -13,4 +13,45 @@ When loading the required image, **it will assume its resolution and pixel forma
 | Character names | BGRA32 | In the system-related script files, there's a function called *SetNameSystem* that sets these values. All in all, the game always reuses the same values across multiple games. |
 
 
+### Decoding the image
 
+Once called a function that will try to load the file, first it'll try to [obtain the data](/TheVNConnoisseur/MICo_Guide/wiki/Container-files#odn-files) related to said image.
+
+After all of that process has completed, the engine will decode the image using the [**run-length encoding**](https://en.wikipedia.org/wiki/Run-length_encoding) scheme. Like explained before, Microsoft supports a stream of a bitmap encoded with the RLE, but that is not quite the case here, here's a C# implementation of a RLE loop the engine does:
+
+```csharp
+int maxSizeFile;
+if (HasAlphaLayer) 
+    maxSizeFile = 4 * game_width * game_height; //The pixel format is BGRA32
+else
+    maxSizeFile = 3 * game_width * game_height; //The pixel format is BGR24, so no alpha byte is present
+
+byte rle_Control = encodedImage[currentOffset++]; //This byte determines for the next 8 pixels if they get repeated or not
+for (int bit_index = 0; bit_index < 8; bit_index++)
+{
+    byte pixel_B = encodedImage[currentOffset++];
+    byte pixel_G = encodedImage[currentOffset++];
+    byte pixel_R = encodedImage[currentOffset++];
+    byte pixel_A = 0;
+    if (hasAlphaLayer)
+        pixel_A = encodedImage[currentOffset++];
+
+    //Get the bit that corresponding to the current pixel, and if it's a 1, it means that the pixel gets repeated
+    bool rle_HasRun = ((rle_Control >> bit_index) & 1) != 0;
+    int rle_Length = 0;
+    if (rle_HasRun)
+        rle_Length = (encodedImage[currentOffset++] << 8) + encodedImage[currentOffset++]; //The RLE length is in big-endian 16-bit
+    
+    //Write the pixel to the output as many times as the rle_Length variable specifies. Note that the pixel will be drawn at least 1 time no matter what.
+    for (int i = 0; i <= rle_Length; i++)
+    {
+        if (hasAlphaLayer)
+            decodedImage.AddRange(pixel_B, pixel_G, pixel_R, pixel_A);
+        else
+            decodedImage.AddRange(pixel_B, pixel_G, pixel_R);
+
+        if (decodedImage.Count >= maxSizeFile) //Ensure that the image does not exceed the expected file size bounds
+            break;
+    }
+}
+```
