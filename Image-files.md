@@ -22,9 +22,9 @@ After all of that process has completed, the engine will decode the image using 
 ```csharp
 int maxSizeFile;
 if (HasAlphaLayer) 
-    maxSizeFile = 4 * game_width * game_height; //The pixel format is BGRA32
+    maxSizeFile = 4 * width * height; //The pixel format is BGRA32
 else
-    maxSizeFile = 3 * game_width * game_height; //The pixel format is BGR24, so no alpha byte is present
+    maxSizeFile = 3 * width * height; //The pixel format is BGR24, so no alpha byte is present
 
 byte rle_Control = encodedImage[currentOffset++]; //This byte determines for the next 8 pixels if they get repeated or not
 for (int bit_index = 0; bit_index < 8; bit_index++)
@@ -78,3 +78,24 @@ To know what pixel correspond to each bit, we have to read them in little endian
 | 6 | 0 | :x: |
 | 7 | 1 | :white_check_mark: |
 | 8 | 0 | :x: |
+
+---
+
+*The following steps are now going to be repeated 8 times, one per each pixel in 1 RLE loop.*
+
+### Case 1: pixel does not repeat
+
+**2.** Copy the next **3 bytes** (4 if the image is BGRA32) to the output of the decoded image.
+
+**3.** Check if the decoded image has the same or higher size than the expected size for the type of image it is. These are the calculations done per [each type of image](#version-1):
+
+
+| Pixel format | Expected resolution (bytes) |
+| :---: | :---: |
+| BGR24 | `3 * Game width * Game height` |
+| BGRA32 | `4 * Game width * Game height` |
+| BGRA32 (character names) | `4 * SetNameSystem_Width * SetNameSystem_Height` |
+
+### Case 2: pixel does repeat
+
+**2.**
