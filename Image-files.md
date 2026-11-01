@@ -55,7 +55,7 @@ for (int bit_index = 0; bit_index < 8; bit_index++)
     }
 }
 ```
-## CHECK IF THE ARRAY COVERS EVERYTHING To make this code understandable, we'll use this as an example: `4A FF FD FD FF FE FE 00 02 FF FF FF FF FE FE 00 02 FF FB FB FF FF FF FF FE FE 00 02 FF FB FB 12 FF FF FF FF FE FE 00`
+To make this code understandable, we'll use this as an example: `4A FF FD FD FF FE FE 00 02 FF`
 
 **1.1.** The first thing to do, is to obtain the byte that will indicate of the following 8 pixels, which ones will be repeated, in this case being `4A`. If we convert this number to binary, we get `01001010`.
 
@@ -79,23 +79,28 @@ To know what pixel correspond to each bit, we have to read them in little endian
 | 7 | 1 | :white_check_mark: |
 | 8 | 0 | :x: |
 
----
+**2.** Copy the next **3 bytes** (4 if the pixel format is BGRA32) to the decoded image. In this case the output would be `FF FD FD` or `FF FD FD FF`.
 
-### Case 1: pixel does not repeat
-
-**2.** Copy the next **3 bytes** (4 if the pixel format is BGRA32) to the output of the decoded image. In this case the output would be `FF FD FD` or `FF FD FD FF`.
-
-### Case 2: pixel does repeat
-
-**3.** Copy the next **3 bytes** (4 if the pixel format is BGRA32) to the output of the decoded image. In this case the following pixel would be `FF FE FE` or `FF FE FE 00`.
-
-**4.** Since we know from *step 1.2* that this pixel can repeat, we check the values of the next two bytes, `00 02` (`02 FF` if the pixel format is BGRA32), these being the HIGH and LOW parts of the RLE count, respectively. To now obtain the RLE count, we make this operation: `rle_Length = (rle_HIGH << 8) + rle_LOW`. This bit swap is done because the RLE count is a big endian value in this implementation of this compression scheme. Following the example, the operation would be `(0x00 << 8) + 0x02 = 2` or `(0x02 << 8) + 0xFF = 767` if the pixel format is BGRA32).
-
-
-**6.** Check if the decoded image has the same or higher size than the expected size for the type of image it is. These are the calculations done per [each type of image](#version-1):
+**3.** Check if the decoded image has the same or higher size than the expected size for the type of image it is. These are the calculations done per [each type of image](#version-1):
 
 | Pixel format | Expected resolution (bytes) |
 | :---: | :---: |
 | BGR24 | `3 * Game width * Game height` |
 | BGRA32 | `4 * Game width * Game height` |
 | BGRA32 (character names) | `4 * SetNameSystem_Width * SetNameSystem_Height` |
+
+If the condition is met, no more bytes from the encoded image are processed.
+
+**4.** Copy the next **3 bytes** (4 if the pixel format is BGRA32) to the decoded image. In this case the following pixel would be `FF FE FE` or `FF FE FE 00`.
+
+**5.** Since we know from *step 1.2* that this pixel can repeat, we check the values of the next two bytes, `00 02` (`02 FF` if the pixel format is BGRA32), these being the HIGH and LOW parts of the RLE count, respectively. To now obtain the RLE count, we make this operation: `rle_Length = (rle_HIGH << 8) + rle_LOW`. This bit swap is done because the RLE count is a big endian value in this implementation of this compression scheme. Following the example, the operation would be `(0x00 << 8) + 0x02 = 2` or `(0x02 << 8) + 0xFF = 767` if the pixel format is BGRA32).
+
+*The following steps must be repeated for the number of times obtained in **step 5**, unless a condition is met during step 7.*
+
+**6.** Copy the bytes from the current pixel to the decoded image, which are the same from **step 3**, one time.
+
+**7.** This step is the same as **step 3**, but with the addition that if the condition is met, the remaining repetitions for this pixel **are skipped**.
+
+---
+
+*The remaining thing to do is analyze the following 6 pixels, and then repeat the whole process again for the next 8 pixels.*
