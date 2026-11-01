@@ -87,15 +87,17 @@ To know what pixel correspond to each bit, we have to read them in little endian
 
 **2.** Copy the next **3 bytes** (4 if the image is BGRA32) to the output of the decoded image.
 
-**3.** Check if the decoded image has the same or higher size than the expected size for the type of image it is. These are the calculations done per [each type of image](#version-1):
+### Case 2: pixel does repeat
 
+**2.**
+
+
+
+
+**6.** Check if the decoded image has the same or higher size than the expected size for the type of image it is. These are the calculations done per [each type of image](#version-1):
 
 | Pixel format | Expected resolution (bytes) |
 | :---: | :---: |
 | BGR24 | `3 * Game width * Game height` |
 | BGRA32 | `4 * Game width * Game height` |
 | BGRA32 (character names) | `4 * SetNameSystem_Width * SetNameSystem_Height` |
-
-### Case 2: pixel does repeat
-
-**2.**
