@@ -55,4 +55,15 @@ for (int bit_index = 0; bit_index < 8; bit_index++)
     }
 }
 ```
-To make this code understandable, we'll use this as an example:
+## CHECK IF THE ARRAY COVERS EVERYTHING To make this code understandable, we'll use this as an example: `4A FF FD FD FF FE FE 00 02 FF FF FF FF FE FE 00 02 FF FB FB FF FF FF FF FE FE 00 02 FF FB FB 12 FF FF FF FF FE FE 00 01 FF FF FF FF FB FB FF FE FE 00 02 FF FF FF FF FB FB FF FE FE`
+
+**1.1.** The first thing to do, is to obtain the byte that will indicate of the following 8 pixels, which ones will be repeated, in this case being `4A`. If we convert this number to binary, we get `01001010`.
+
+**1.2.** To analyze the given number, this is how it's done:
+
+| Number | Outcome |
+| :---: | :---: |
+| 0 | Does not repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+
+To know what pixel correspond to each bit, we have to read them in little endian order (the games are built using the x86 architecture).
