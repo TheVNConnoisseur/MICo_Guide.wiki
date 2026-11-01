@@ -2,7 +2,7 @@ At the date of writing this page, there have been 2 main revisions of the engine
 
 ## Main differences
 
-| Version number | [Containers](/TheVNConnoisseur/MICo_Guide/wiki/Container-files) | Images | Scripts
+| Version number | [Containers](/TheVNConnoisseur/MICo_Guide/wiki/Container-files) | [Images](/TheVNConnoisseur/MICo_Guide/wiki/Image-files) | Scripts
 | :---: | :---: | :---: | :---: |
 | 1 | .odn | No extension | Raw text |
 | 2 | .dat | .mg2 and .mal | Compiled |
