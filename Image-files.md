@@ -66,14 +66,15 @@ for (int bit_index = 0; bit_index < 8; bit_index++)
 | 0 | Does not repeat |
 | 1 | Depending on the result of later steps, it might repeat |
 
-To know what pixel correspond to each bit, we have to read them in little endian order (the games are built using the x86 architecture). So the result here would be as follows:
+To know what pixel correspond to each bit, we have to read them in little endian order (the games are built using the x86 architecture). So the result here would be as follows (remember the `rle_Control` value obtained from step 1.1 is `01001010`) :
 
-| Pixel | Can it repeat? |
-| :---: | :---: |
-| 0 | Does not repeat |
-| 1 | Depending on the result of later steps, it might repeat |
-| 1 | Depending on the result of later steps, it might repeat |
-| 1 | Depending on the result of later steps, it might repeat |
-| 1 | Depending on the result of later steps, it might repeat |
-| 1 | Depending on the result of later steps, it might repeat |
-| 1 | Depending on the result of later steps, it might repeat |
+| Pixel | Bit in `rle_Control` | Can it repeat? |
+| :---: | :---: | :---: |
+| 1 | 0 | :x: |
+| 2 | 1 | :white_check_mark: |
+| 3 | 0 | :x: |
+| 4 | 1 | :white_check_mark: |
+| 5 | 0 | :x: |
+| 6 | 0 | :x: |
+| 7 | 1 | :white_check_mark: |
+| 8 | 0 | :x: |
