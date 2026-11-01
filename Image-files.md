@@ -66,4 +66,14 @@ for (int bit_index = 0; bit_index < 8; bit_index++)
 | 0 | Does not repeat |
 | 1 | Depending on the result of later steps, it might repeat |
 
-To know what pixel correspond to each bit, we have to read them in little endian order (the games are built using the x86 architecture).
+To know what pixel correspond to each bit, we have to read them in little endian order (the games are built using the x86 architecture). So the result here would be as follows:
+
+| Pixel | Can it repeat? |
+| :---: | :---: |
+| 0 | Does not repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+| 1 | Depending on the result of later steps, it might repeat |
+| 1 | Depending on the result of later steps, it might repeat |
