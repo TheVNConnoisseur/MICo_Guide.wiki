@@ -97,7 +97,7 @@ If the condition is met, no more bytes from the encoded image are processed.
 
 *The following steps must be repeated for the number of times obtained in **step 5**, unless a condition is met during step 7.*
 
-**6.** Copy the bytes from the current pixel to the decoded image, which are the same from **step 3**, one time.
+**6.** Copy the bytes from the current pixel to the decoded image, which are the same from **step 4**, one time.
 
 **7.** This step is the same as **step 3**, but with the addition that if the condition is met, the remaining repetitions for this pixel **are skipped**.
 
