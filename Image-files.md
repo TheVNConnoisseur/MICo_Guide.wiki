@@ -12,6 +12,8 @@ When loading the required image, **it will assume its resolution and pixel forma
 | Background, CG, UI, character sprites | BGR24 | [system.ini](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#game-resolution) |
 | Character names | BGRA32 | In the system-related script files, there's a function called *SetNameSystem* that sets these values. All in all, the game always reuses the same values across multiple games. |
 
+Something worth noting, is that these images **before being encoded**, they were in [BMP](https://learn.microsoft.com/en-us/windows/win32/gdi/bitmaps) format.
+
 
 ### Decoding the image
 
