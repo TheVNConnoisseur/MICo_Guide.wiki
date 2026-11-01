@@ -11,7 +11,7 @@ At the date of writing this page, there have been 2 main revisions of the engine
 ## Version 1
 
 The initial version of `MICo`, was used starting from the game [Imouto Ninshin](https://vndb.org/v2354), up till the release of [Netoraren'ai -Ai Suru Kanojo ga Musunda Midara na Keiyaku-](https://vndb.org/v19908).
-Nothing too much out of the ordinary seems to be with this revision, since it seems to be very robust, albeit very rigid in terms of customization. The file paths for the data containers is hardcoded inside the game's executable, and the rest is probably hardcoded too.
+This iteration of the MICo engine reeks of spaghetti code, everything is hardcoded to oblivion and there are a ton of unused functions that get replaced with functions that do the same with minute changes, even functions that plainly ignore the output done by previous functions. It makes you wonder how these games don't break down the minute something unexpected happens.
 
 The script files are simple text files, with developer comments included, because those don't get compiled at all, simply stored inside their corresponding .odn containers.
 
