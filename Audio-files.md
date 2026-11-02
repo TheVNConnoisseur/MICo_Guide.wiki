@@ -76,7 +76,7 @@ pReader->m_terminated   = false;
 
 From the resulting struct, only the *bits per sample* rate gets hardcoded, the rest is inferred from the sound file (it is still constrained to the limits imposed by the *WAVEFORMATEX* structure).
 
-To close of this, in order to load the DLL it has to store it somewhere. First, it will try to load it in the **game's directory root**. If that fails, it will copy it from the game's executable resources (you can obtain the DLL through any tool like [Resource Hacker](https://www.angusj.com/resourcehacker/)) and try to save it temporarily in the *%TEMP%* folder (which is what happens) or if that path is locked, inside game's root path.
+To close of this, in order to load the DLL it has to store it somewhere. First, it will try to load it in the **game's directory root**. If that fails, it will copy it from the game's executable resources (you can obtain the DLL through any tool like [Resource Hacker](https://www.angusj.com/resourcehacker/)) and try to save it temporarily in the *%TEMP%* folder (which is what happens) or if that path is locked, inside the game's root path.
 
 ### History of the Ayame library
 As expected, the library they used for audio decoding is open source, and it is called Ayame.
