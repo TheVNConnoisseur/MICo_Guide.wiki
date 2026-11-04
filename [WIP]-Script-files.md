@@ -36,7 +36,7 @@
 
 #### `Jump` label index
 
-- **Length:** [`Jump` label count](#jump-label-count) * (`Jump` label name + `Jump` label offset) bytes
+- **Length:** [`Jump` label count](#jump-label-count) * ([`Jump` label name](#jump-label-name) + [`Jump` label offset](#jump-label-offset)) bytes
 - **Type of value:** -
 - **Purpose**: is where the metadata of all labels for the SDT file resides.
 
@@ -115,8 +115,28 @@ To work out this code, let's do an example with the following parameters:
 - [**SDT encrypted key**](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-encrypted-key): `93 14 C4 D2 03 03 73 41`
 - [**SDT key shuffler byte**](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-key-shuffler-byte): `00`
 
-Since we know that this piece of code goes after the WinMain function, which is a process described for the [debug mode](/TheVNConnoisseur/MICo_Guide/wiki/Debug-mode#how-to-activate-it), we can already know that **the decrypted SDT key is going to be** `65 14 C4 D2 03 03 73 13`.
+For the script file, let's use the following one:
+
+- **File size**: 0xFF6 bytes
+- **Encrypted SDT offset**: 0x115
+
+Since we know that this piece of code goes after the *WinMain* function, which is a process described for the [debug mode](/TheVNConnoisseur/MICo_Guide/wiki/Debug-mode#how-to-activate-it), we can already know that **the decrypted SDT key is going to be** `65 14 C4 D2 03 03 73 13`.
 
 :warning: **The SDT key is not *VAL-0071*** for this example, that's just the value that with the proper bit swapping, resulted in the decrypted SDT key.
+
+        for ( n = 0; n < strlen(&g_SDT_Key); ++n )
+          currentSDT_SDTKey[n] -= LOBYTE(currentSDT->pDataSize);// the LSB of the sdt file size is used for the first step of decrypting the SDT key
+        LengthSDTKey = strlen(&g_SDT_Key);
+        if ( LengthSDTKey )
+        {
+          LengthDATKey = strlen(g_DAT_Key);
+          currentSDT_SDTKey[LengthSDTKey - 1] += 47 * (LengthDATKey / 47) - LengthDATKey;
+        }
+        *currentSDT_SDTKey -= strlen(g_DAT_Key);// the entire process of validating the SDT keys from the SDT files is pretty similar with the debug key
+
+**1.** The first thing to is obtain the offset of the [encrypted SDT key](#sdt-key-offset) for that particular SDT file. Once that's obtained, we must calculate its length, which is **8 bytes**. If we take a look at the file, this is the byte array that we get: `89 0A BA C8 F9 F9 69 37`.
+
+**2.** Now, for each byte of said array we do the following operation: `currentSDT_SDTKey[n] -= LOBYTE(currentSDT->pDataSize)`
+
 
 
