@@ -117,4 +117,6 @@ To work out this code, let's do an example with the following parameters:
 
 Since we know that this piece of code goes after the WinMain function, which is a process described for the [debug mode](/TheVNConnoisseur/MICo_Guide/wiki/Debug-mode#how-to-activate-it), we can already know that **the decrypted SDT key is going to be** `65 14 C4 D2 03 03 73 13`.
 
-:warning: **The SDT key is not *VAL-0071*** for this example, that's just the value one had to introduce in order to obtain the actual SDT key.
+:warning: **The SDT key is not *VAL-0071*** for this example, that's just the value that with the proper bit swapping, resulted in the decrypted SDT key.
+
+
