@@ -62,7 +62,7 @@ First of all, we need to define the structure of the script file the way it load
 
 ### ADD MISSING ENTRIES, PROPER NAMES TO NOT UNDERSTOOD FIELDS AND COMMENTS
 
-```
+```c
 struct Seen_Entry
 {
      Seen_Entry *pNextEntry;             // offset where the next SDT entry resides
