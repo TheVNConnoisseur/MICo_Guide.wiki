@@ -136,3 +136,46 @@ Since we know that this piece of code goes after the *WinMain* function, which i
 
 **5.** If the resulting SDT key (**the one shown in step 2**) is the same as with the one obtained during the ***WinMain*** function, the SDT file gets validated, and added onto the struct of SDT files, which in this case, it does.
 
+
+### How are script files stored?
+
+In order to avoid making a long and winded explanation on how it does it, we'll keep it short and simple. If you recall the struct called *Seen_Entry*, the first element was a pointer called **pNextEntry*. Its job is basically to keep the offset of where the next Seen_Entry is in line, because these files are not being read every time they are called for, just once and then kept inside this array mentioned earlier.
+
+Going back to the function called ***InitializeGame***, we have the following decompilation:
+
+```c
+currentSDT = 0;
+    do
+    {
+      nextSDT = (Seen_Entry *)operator new(0x2Cu);// an SDT entry metadata consists of 44 bytes
+      if ( currentSDT )
+      {
+        currentSDT->pNextEntry = nextSDT;       // save the pointer of the next entry in the first int of CurrentSDTEntry
+        currentSDT = nextSDT;
+      }
+      else                                      // the currentSDT is the first one
+      {
+        currentSDT = nextSDT;
+        *((_DWORD *)this + 1) = nextSDT;        // the array of SDT_Entries is located at edi+4
+      }
+```
+This code is an interpretation of the following assembly code:
+
+```assembly
+loc_DA97E0:                             ; CODE XREF: InitializeGame+83E↓j
+.text:00DA97E0 push    2Ch ; ','                       ; Size
+.text:00DA97E2 call    ??2@YAPAXI@Z                    ; operator new(uint)
+.text:00DA97E7 add     esp, 4
+.text:00DA97EA test    esi, esi
+.text:00DA97EC jz      short loc_DA97F4
+.text:00DA97EE mov     [esi], eax
+.text:00DA97F0 mov     esi, eax
+.text:00DA97F2 jmp     short loc_DA97F9
+.text:00DA97F4 ; ---------------------------------------------------------------------------
+.text:00DA97F4
+.text:00DA97F4 loc_DA97F4:                             ; CODE XREF: InitializeGame+60C↑j
+.text:00DA97F4 mov     esi, eax
+.text:00DA97F6 mov     [edi+4], esi
+```
+
+As one can see, **the first SDT entry is located at the stack *[edi+4]***, and the following entries can be found by going one by one through each of the SDT entries through the **pNextEntry* field.
