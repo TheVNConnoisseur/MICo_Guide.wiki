@@ -28,11 +28,11 @@
 - **Type of value:** unsigned integer
 - **Purpose**: indicates how many Jump labels are in the file.
 
-#### SDT validation key offset
+#### SDT key offset
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: indicates the offset where the key for validating the SDT file resides.
+- **Purpose**: indicates the offset where the key for validating the SDT file resides. It is fundamentally the same as this [one key](/TheVNConnoisseur/MICo_Guide/wiki/Initialization-file#sdt-encrypted-key).
 
 #### `Jump` label index
 
