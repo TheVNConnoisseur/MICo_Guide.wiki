@@ -4,11 +4,11 @@
 
 ### Header
 
-#### Unknown 1
+#### Header size
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: unknown.
+- **Purpose**: indicates the size in bytes of this section.
 
 #### Unknown 2 count
 
@@ -52,6 +52,12 @@
 - **Type of value:** unsigned integer
 - **Purpose**: indicates the relative offset of the current label. 
 ## (STILL NOT KNOWN RELATIVE TO WHAT)
+
+#### SDT key
+
+- **Length:** -
+- **Type of value:** string
+- **Purpose**: used for validating the file before allowing it to be parsed, it is null terminated.
 
 
 ## How to validate a script file?
@@ -139,7 +145,7 @@ Since we know that this piece of code goes after the *WinMain* function, which i
 
 ### How are script files stored?
 
-In order to avoid making a long and winded explanation on how it does it, we'll keep it short and simple. If you recall the struct called *Seen_Entry*, the first element was a pointer called **pNextEntry*. Its job is basically to keep the offset of where the next Seen_Entry is in line, because these files are not being read every time they are called for, just once and then kept inside this array mentioned earlier.
+In order to avoid making a long and winded explanation on how it does it, we'll keep it short and simple. If you recall the struct called *Seen_Entry*, the first element was a pointer called **pNextEntry*. Its job is basically to keep the offset of where the next *Seen_Entry* is in line, because these files are not being read every time they are called for, just once and then kept inside this array mentioned earlier.
 
 Going back to the function called ***InitializeGame***, we have the following decompilation:
 
@@ -178,4 +184,7 @@ loc_DA97E0:                             ; CODE XREF: InitializeGame+83E↓j
 .text:00DA97F6 mov     [edi+4], esi
 ```
 
-As one can see, **the first SDT entry is located at the stack *[edi+4]***, and the following entries can be found by going one by one through each of the SDT entries through the **pNextEntry* field.
+As one can see, **the first SDT entry is located at the stack *[edi+4]***, and the following entries can be found by going one by one through each of the SDT entries through the corresponding **pNextEntry* fields.
+
+## Where are SDT files used?
+
