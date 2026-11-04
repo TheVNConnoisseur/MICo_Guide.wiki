@@ -128,7 +128,7 @@ Since we know that this piece of code goes after the *WinMain* function, which i
 
 **1.** The first thing to is obtain the offset of the [encrypted SDT key](#sdt-key-offset) for that particular SDT file. Once that's obtained, we must calculate its length, which is **8 bytes** (this means that in the SDT file, said string is null terminated). For the sake of our example, this is the byte array that we have: `89 0A BA C8 F9 F9 69 37`.
 
-**2.** Now, for each byte of said array we do the following operation: `currentSDT_SDTKey[n] -= LOBYTE(currentSDT->pDataSize)`. For our example, this operation would be `currentSDT_SDTKey[n] -= LOBYTE(0x115) = 0x15`, giving us the byte array `93 14 C4 D2 03 03 73 41`.
+**2.** Now, for each byte of said array we do the following operation: `currentSDT_SDTKey[n] -= LOBYTE(currentSDT->pDataSize)`. For our example, this operation would be `currentSDT_SDTKey[n] -= LOBYTE(0xFF6) = 0xF6`, giving us the byte array `93 14 C4 D2 03 03 73 41`.
 
 **3.** After that, we **obtain the length of the DAT key**, which if we remember it is 46 bytes. With this in mind, we proceed to do the following operation: `currentSDT_SDTKey[LengthSDTKey - 1] += 47 * (LengthDATKey / 47) - LengthDATKey`, which in this example would be come `currentSDT_SDTKey[46] += 47 * (46 / 47) - 46`, or in other words, `currentSDT_SDTKey[46] -= 46`. As one can see, **this step is largely pointless with the values used by the developers**, because the length of the SDT key is not large enough to be affected by this change.
 
