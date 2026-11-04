@@ -118,11 +118,13 @@ To work out this code, let's do an example with the following parameters:
 For the script file, let's use the following one:
 
 - **File size**: 0xFF6 bytes
-- **Encrypted SDT offset**: 0x115
+- [**Encrypted SDT offset**](#sdt-key-offset): 0x115
 
 Since we know that this piece of code goes after the *WinMain* function, which is a process described for the [debug mode](/TheVNConnoisseur/MICo_Guide/wiki/Debug-mode#how-to-activate-it), we can already know that **the decrypted SDT key is going to be** `65 14 C4 D2 03 03 73 13`.
 
 :warning: **The SDT key is not *VAL-0071*** for this example, that's just the value that with the proper bit swapping, resulted in the decrypted SDT key.
+
+---
 
 **1.** The first thing to is obtain the offset of the [encrypted SDT key](#sdt-key-offset) for that particular SDT file. Once that's obtained, we must calculate its length, which is **8 bytes**. For the sake of our example, this is the byte array that we have: `89 0A BA C8 F9 F9 69 37`.
 
@@ -132,5 +134,5 @@ Since we know that this piece of code goes after the *WinMain* function, which i
 
 **4.** Following the trend of not important steps, there's this operation to do: `*currentSDT_SDTKey -= strlen(g_DAT_Key)`, or `*currentSDT_SDTKey -= strlen(46)`. Once again, **this step can be safely ignored**.
 
-**5.** If the resulting SDT key (the one shown in step 2) is the same as with the one obtained during the WinMain function, the SDT file gets validated, and added onto the struct of SDT files, which in this case, it does.
+**5.** If the resulting SDT key (**the one shown in step 2**) is the same as with the one obtained during the ***WinMain*** function, the SDT file gets validated, and added onto the struct of SDT files, which in this case, it does.
 
