@@ -4,11 +4,11 @@
 
 ### Header
 
-#### Header size
+#### Data offset
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: indicates the size in bytes of this section.
+- **Purpose**: indicates the offset where the region of the SDT opcodes does start.
 
 #### Unknown 2 count
 
