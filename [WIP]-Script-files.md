@@ -49,14 +49,19 @@
 
 - **Length:** 4 bytes
 - **Type of value:** unsigned integer
-- **Purpose**: indicates the relative offset of the current label. 
-## (STILL NOT KNOWN RELATIVE TO WHAT)
+- **Purpose**: indicates the offset of the current label, which is relative to the [opcode region](#opcodes).
 
 ### SDT key
 
 - **Length:** -
 - **Type of value:** string
 - **Purpose**: used for validating the file before allowing it to be parsed, it is null terminated.
+
+### Opcodes
+
+- **Length:** -
+- **Type of value:** -
+- **Purpose**: the region where the main instructions of the `Seen` file are processed.
 
 
 ## How to validate a script file?
