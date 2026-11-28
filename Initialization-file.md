@@ -852,7 +852,7 @@ case 0x813u:
 
 ##### SDT encrypted key
 
-- **Length:** 1 byte
+- **Length:** 260 bytes
 - **Type of value:** unsigned byte
 - **Purpose**: the actual key the game to decrypt all .sdt files and to keep debug mode secured.
 
