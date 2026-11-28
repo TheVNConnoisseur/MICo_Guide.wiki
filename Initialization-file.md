@@ -596,6 +596,8 @@ In this image, the [RECT](https://learn.microsoft.com/en-us/windows/win32/api/wi
 ##### Bytes to skip
 
 - **Length:** 4 bytes
+- **Type of value:** HFONT
+- **Purpose**: not loaded from the file itself, in memory it is used as a place to store the resulting Windows font handle.
 
 
 ***
