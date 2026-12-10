@@ -337,14 +337,14 @@ So, we can see that file size of system.dat is hardcoded, and its always `0x2194
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
-- **Purpose**: indicates the amount of `MSK` slots will be created on boot.
+- **Purpose**: indicates the amount of `MSK` (mask image files) slots will be created on boot.
 
 
 ##### Amount of CGB slots
 
 - **Length:** 4 bytes
 - **Type of value:** signed int
-- **Purpose**: indicates the amount of `CGB` slots will be created on boot.
+- **Purpose**: indicates the amount of `CGB` (CG buffer) slots will be created on boot.
 
 
 ##### Amount of Button slots
